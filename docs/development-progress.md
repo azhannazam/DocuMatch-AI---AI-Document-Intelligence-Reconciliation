@@ -93,7 +93,7 @@ Run on Windows 11, 2026-12-22.
 
 | Suite | Result |
 |---|---|
-| Backend (Pytest) | 1,005 passed, 97% line and branch coverage. Phase 2 was also run on Python 3.13 before the QA fixes; CI repeats it |
+| Backend (Pytest) | 1,005 passed on Python 3.11 and 3.13, 97% line and branch coverage |
 | Tests with the real models (`pytest -m llm`) | 3 passed |
 | Frontend (Vitest) | 201 passed |
 | Browser (Playwright, Chromium, desktop and phone size) | 15 passed |

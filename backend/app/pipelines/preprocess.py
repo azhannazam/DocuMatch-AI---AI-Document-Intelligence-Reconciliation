@@ -84,7 +84,7 @@ def _to_rgb(opened: Image.Image) -> Image.Image:
     image: Image.Image = opened
     if image.mode.startswith("I") or image.mode == "F":
         values = np.asarray(image, dtype=np.float32)
-        top = float(values.max()) if values.size else 0.0
+        top = float(np.max(values)) if values.size else 0.0
         # 16-bit scans use the range up to 65535.
         scale = _WHITE / 65535 if top > _WHITE else 1.0
         image = Image.fromarray(np.clip(values * scale, 0, _WHITE).astype(np.uint8))
@@ -140,7 +140,7 @@ def _even_out_light(gray: Image.Image) -> Image.Image:
     # The brightest value nearby is paper, unless the area is one large dark block.
     paper = small.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(8))
     values = np.asarray(paper, dtype=np.float32)
-    if float(values.min()) >= 235:  # noqa: PLR2004 - already white all over
+    if float(np.min(values)) >= 235:  # noqa: PLR2004 - already white all over
         return gray
     floor = np.maximum(values, 60)
     background = Image.fromarray(floor.astype(np.uint8)).resize(
