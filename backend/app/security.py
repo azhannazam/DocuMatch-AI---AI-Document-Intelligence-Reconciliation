@@ -6,7 +6,6 @@ import logging
 import os
 import secrets
 import subprocess
-import sys
 import threading
 import time
 from collections import OrderedDict, deque
@@ -170,7 +169,8 @@ def load_or_create_secret(path: Path) -> str:
 
 def _restrict_to_owner_on_windows(path: Path) -> None:
     """Windows ignores the mode given to ``os.open``, so set an access list instead."""
-    if sys.platform != "win32":
+    # os.name, not sys.platform: mypy treats code behind the latter as unreachable on Linux.
+    if os.name != "nt":
         return
     system_root = os.environ.get("SYSTEMROOT", r"C:\Windows")
     icacls = str(Path(system_root) / "System32" / "icacls.exe")
