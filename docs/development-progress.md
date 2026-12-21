@@ -4,7 +4,7 @@ Updated 2026-12-21. Phases follow section 16 of the specification.
 
 | Phase | Milestone | State |
 |---|---|---|
-| 1 Foundation | M1 | Built and tested. Waiting for the checks marked "open" below |
+| 1 Foundation | M1 | Built, tested, CI green. One open check: a real phone |
 | 2 AI integration | M2 | Not started |
 | 3 Intelligent processing | M3 | Not started |
 | 4 Engineering quality | M4 | Not started |
@@ -23,7 +23,7 @@ Updated 2026-12-21. Phases follow section 16 of the specification.
 | Authentication and authorisation | Pass | Automated role matrix, repeated by hand in QA |
 | Layouts at 390 px and 1440 px | Pass | Automated overflow checks and visual review; QA also covered 360, 768 and 1024 px |
 | Automated tests | Pass | See below |
-| GitHub Actions CI green | **Open** | Runs on the first push |
+| GitHub Actions CI green | Pass | All five jobs, on Linux with Python 3.11 and 3.13. The first run failed on a type-check that behaves differently on Linux; fixed |
 
 ## Phase 1 tasks
 
