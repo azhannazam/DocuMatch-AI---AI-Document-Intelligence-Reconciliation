@@ -10,7 +10,7 @@ import pypdfium2 as pdfium
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from PIL import Image
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from app.config import Settings
 from app.db import Database
@@ -37,6 +37,8 @@ def make_settings(data_dir: Path, **overrides: Any) -> Settings:
         "session_secret": "test-secret-" * 4,
         "ollama_base_url": "http://127.0.0.1:9",
         "log_level": "WARNING",
+        # Tests run jobs step by step with Env.run_jobs.
+        "job_workers": 0,
     }
     return Settings(_env_file=None, **(values | overrides))
 
@@ -135,5 +137,58 @@ def chain_status(db: Database) -> ChainStatus:
         return verify_chain(session)
 
 
+def table(*rows: str) -> bytes:
+    return "\n".join(rows).encode() + b"\n"
+
+
+# Every column is recognisable and no date is ambiguous.
+CLEAR_CSV = table(
+    "Date,Description,Debit,Credit,Balance",
+    "2026-01-05,Northwind INV-1,100.00,,900.00",
+    "2026-01-06,Customer deposit,,50.00,950.00",
+    "2026-01-07,Bank fee,2.50,,947.50",
+)
+# Nobody can tell what these columns mean.
+UNCLEAR_CSV = table("Col A,Col B,Col C", "2026-01-05,Northwind,100.00", "2026-01-06,Fee,-2.50")
+
+
 def files_under(directory: Path) -> list[Path]:
     return [path for path in directory.rglob("*") if path.is_file()]
+
+
+def detail(client: TestClient, document_id: int = 1) -> dict[str, Any]:
+    response = client.get(f"/documents/{document_id}")
+    assert response.status_code == 200, response.text
+    body: dict[str, Any] = response.json()
+    return body
+
+
+def batch_status(client: TestClient, batch_id: int) -> str:
+    return str(client.get(f"/batches/{batch_id}").json()["status"])
+
+
+def verify(client: TestClient, version: int, document_id: int = 1) -> Any:
+    return client.post(f"/documents/{document_id}/verify", json={"version": version})
+
+
+def reprocess(client: TestClient, version: int, document_id: int = 1) -> Any:
+    return client.post(f"/documents/{document_id}/reprocess", json={"version": version})
+
+
+RESULT_TABLES = (
+    "document_pages",
+    "extraction_runs",
+    "invoices",
+    "invoice_line_items",
+    "receipts",
+    "bank_transactions",
+    "field_values",
+)
+
+
+def row_counts(db: Database) -> dict[str, int]:
+    with db.read() as session:
+        return {
+            name: session.scalar(text(f"SELECT count(*) FROM {name}")) or 0
+            for name in RESULT_TABLES
+        }

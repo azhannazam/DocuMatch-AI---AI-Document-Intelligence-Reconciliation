@@ -10,6 +10,8 @@ export type UploadItem = {
   /** 0 to 1. At 1 the server is still checking the file. */
   progress: number;
   message: string | null;
+  /** The stored document, once the state is `done`. */
+  documentId: number | null;
 };
 
 const MAX_PARALLEL = 2;
@@ -58,6 +60,7 @@ export class UploadQueue {
         state: problem ? "invalid" : "ready",
         progress: 0,
         message: problem,
+        documentId: null,
       };
     });
     this.set([...this.items, ...added]);
@@ -114,8 +117,8 @@ export class UploadQueue {
         signal: abort.signal,
         onProgress: (progress) => this.patch(id, { progress }),
       });
-      if (accepted.length > 0) {
-        this.patch(id, { state: "done", progress: 1 });
+      if (accepted[0]) {
+        this.patch(id, { state: "done", progress: 1, documentId: accepted[0].document_id });
         this.onStored();
       } else {
         const message = rejected[0]?.message ?? "The server gave no result for this file.";

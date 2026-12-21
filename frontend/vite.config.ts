@@ -35,7 +35,16 @@ export default defineConfig(({ mode }) => {
             if ("headersSent" in response && !response.headersSent) {
               response.writeHead(502, { "Content-Type": "text/plain" });
               response.end("The backend is not reachable.");
+            } else {
+              response.destroy();
             }
+          });
+          // If the backend stops in the middle of an answer, the browser has to notice. Otherwise
+          // the live connection stays open for ever and never reconnects.
+          proxy.on("proxyRes", (answer, _request, response) => {
+            answer.on("close", () => {
+              if (!answer.complete) response.destroy();
+            });
           });
         },
       },

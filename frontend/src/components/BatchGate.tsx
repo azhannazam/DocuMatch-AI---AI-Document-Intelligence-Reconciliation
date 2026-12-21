@@ -2,14 +2,14 @@ import { Fragment, type ReactNode } from "react";
 import { ApiError, errorMessage } from "../api/client";
 import { useBatch } from "../api/hooks";
 import type { BatchDetail } from "../api/types";
-import { useBatchIdParam } from "../lib/route";
+import { useIdParam } from "../lib/route";
 import { NotFoundPage } from "../pages/not-found/NotFoundPage";
 import { ErrorBanner } from "./ErrorBanner";
 import { Loading } from "./Loading";
 
 /** Loads the batch in the address and handles the ways that can go wrong. */
 export function BatchGate({ children }: { children: (batch: BatchDetail) => ReactNode }) {
-  const id = useBatchIdParam();
+  const id = useIdParam();
   const { data, error, refetch } = useBatch(id);
 
   if (id === undefined || (error instanceof ApiError && error.status === 404)) {

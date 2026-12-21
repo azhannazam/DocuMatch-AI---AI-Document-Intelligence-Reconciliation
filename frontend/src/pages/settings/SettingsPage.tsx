@@ -1,5 +1,6 @@
 import { PageHeader } from "../../components/Page";
 import { usePermissions, useUser } from "../../components/userContext";
+import { useShortcutsEnabled } from "../../hooks/useShortcuts";
 import { formatDateTime } from "../../lib/format";
 import { roles } from "../../lib/labels";
 import { UsersSection } from "./UsersSection";
@@ -7,6 +8,7 @@ import { UsersSection } from "./UsersSection";
 export function SettingsPage() {
   const user = useUser();
   const can = usePermissions();
+  const [shortcuts, setShortcuts] = useShortcutsEnabled();
   return (
     <div className="flex flex-col gap-8">
       <PageHeader title="Settings" />
@@ -32,6 +34,20 @@ export function SettingsPage() {
             {roles[user.role].description} To change your name, password or role, ask an admin.
           </p>
         )}
+      </section>
+      <section aria-labelledby="keyboard">
+        <h2 id="keyboard" className="mb-1 text-lg font-semibold">
+          Keyboard
+        </h2>
+        <label className="flex min-h-9 items-center gap-2.5 max-md:min-h-11 pointer-coarse:min-h-11">
+          <input
+            type="checkbox"
+            checked={shortcuts}
+            onChange={(event) => setShortcuts(event.target.checked)}
+            className="size-4.5 shrink-0 accent-accent"
+          />
+          <span>Use J and K to move between documents in this browser</span>
+        </label>
       </section>
       {can.manageUsers && <UsersSection />}
     </div>

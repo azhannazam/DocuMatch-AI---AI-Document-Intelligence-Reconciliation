@@ -5,6 +5,7 @@ from typing import Annotated, Any
 from pydantic import BaseModel, BeforeValidator, StringConstraints
 
 from app.models.enums import BatchStatus, DocStatus, DocType
+from app.pipelines.types import DateOrder
 from app.schemas.common import PrintableText, RequestModel, UserRef, reject_null
 
 BatchName = Annotated[PrintableText, StringConstraints(min_length=1, max_length=120)]
@@ -28,12 +29,14 @@ class BatchCreate(RequestModel):
     currency: Currency
     period_start: CalendarDate = None
     period_end: CalendarDate = None
+    date_order: DateOrder | None = None
 
 
 class BatchUpdate(RequestModel):
     name: Annotated[BatchName | None, BeforeValidator(reject_null)] = None
     period_start: CalendarDate = None
     period_end: CalendarDate = None
+    date_order: DateOrder | None = None
 
 
 class BatchOut(BaseModel):
@@ -46,6 +49,7 @@ class BatchOut(BaseModel):
     created_by: UserRef
     created_at: str
     closed_at: str | None
+    date_order: DateOrder | None
     document_count: int
 
 

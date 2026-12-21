@@ -6,7 +6,14 @@ import { BatchSwitcher } from "./BatchSwitcher";
 import { Brand, BrandMark } from "./Brand";
 import { iconButtonClass } from "./buttonStyles";
 import { cx } from "./cx";
-import { batchesItem, settingsItem, useBatchNavigation, type NavItem } from "./navigation";
+import { useLiveUpdates } from "../api/live";
+import {
+  batchesItem,
+  settingsItem,
+  useBatchNavigation,
+  useCurrentBatch,
+  type NavItem,
+} from "./navigation";
 import { SystemStatus } from "./SystemStatus";
 import { UserMenu } from "./UserMenu";
 
@@ -17,6 +24,8 @@ export function AppShell() {
   const mainRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const previousPath = useRef(pathname);
+
+  useLiveUpdates(useCurrentBatch()?.id);
 
   // Screen readers and keyboards start at the new page instead of staying in the menu.
   useEffect(() => {
@@ -103,7 +112,7 @@ function Sidebar({ wide }: { wide: boolean }) {
   );
 }
 
-function SideLink({ to, label, icon: Icon, end, wide }: NavItem & { wide: boolean }) {
+function SideLink({ to, label, icon: Icon, end, contains, wide }: NavItem & { wide: boolean }) {
   return (
     <NavLink
       to={to}
@@ -113,7 +122,7 @@ function SideLink({ to, label, icon: Icon, end, wide }: NavItem & { wide: boolea
         cx(
           "flex min-h-9 items-center gap-2.5 rounded-md px-2.5 pointer-coarse:min-h-11",
           !wide && "justify-center",
-          isActive ? "bg-accent font-medium text-white" : "hover:bg-line",
+          isActive || contains ? "bg-accent font-medium text-white" : "hover:bg-line",
         )
       }
     >
@@ -129,7 +138,7 @@ function BatchTabs() {
   if (!batch) return null;
   return (
     <nav aria-label="Batch pages" className="flex border-b border-line bg-surface px-2">
-      {batch.items.map(({ to, label, end }) => (
+      {batch.items.map(({ to, label, end, contains }) => (
         <NavLink
           key={to}
           to={to}
@@ -137,7 +146,9 @@ function BatchTabs() {
           className={({ isActive }) =>
             cx(
               "flex min-h-11 flex-1 items-center justify-center border-b-2 px-2 focus-visible:-outline-offset-2",
-              isActive ? "border-accent font-semibold text-accent" : "border-transparent",
+              isActive || contains
+                ? "border-accent font-semibold text-accent"
+                : "border-transparent",
             )
           }
         >
@@ -149,6 +160,7 @@ function BatchTabs() {
 }
 
 function TabBar() {
+  const inBatch = useCurrentBatch() !== undefined;
   return (
     <nav
       aria-label="Main"
@@ -161,7 +173,9 @@ function TabBar() {
           className={({ isActive }) =>
             cx(
               "flex h-[calc(var(--tabbar)-1px)] flex-1 flex-col items-center justify-center gap-0.5 text-sm focus-visible:-outline-offset-2",
-              isActive ? "font-semibold text-accent" : "text-muted",
+              isActive || (inBatch && to === batchesItem.to)
+                ? "font-semibold text-accent"
+                : "text-muted",
             )
           }
         >

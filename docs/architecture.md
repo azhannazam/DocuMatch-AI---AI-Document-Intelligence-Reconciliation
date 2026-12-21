@@ -4,7 +4,7 @@ DocuMatch AI reads invoices, receipts and bank statements, extracts structured d
 local LLM, reconciles invoices against payments with deterministic rules, and sends anything uncertain
 to a person. It runs entirely on one computer and is used from browsers on the same network.
 
-**Status:** Phase 1 (Foundation). Sections marked *planned* describe the target design, not existing code.
+**Status:** Phase 2 (AI integration). Sections marked *planned* describe the target design, not existing code.
 Progress is tracked in [development-progress.md](development-progress.md).
 
 ## System overview
@@ -20,15 +20,17 @@ flowchart TB
         subgraph be["Backend process, 127.0.0.1:8000"]
             api["API routers"] --> svc["Services"]
             svc --> audit["Audit writer"]
-            worker["Job worker<br/>(planned, Phase 2)"] --> pipe["OCR and extraction<br/>(planned, Phase 2)"]
+            worker["Job worker"] --> pipe["OCR and extraction"]
             worker --> eng["Matching and validation<br/>(planned, Phase 3)"]
         end
 
         svc --> db[("SQLite, WAL<br/>data/app.db")]
         audit --> db
-        worker -.-> db
+        svc -->|"queues jobs"| worker
+        worker --> db
         svc --> files[("File store<br/>data/files")]
-        pipe -.-> ollama["Ollama :11434<br/>local LLM"]
+        pipe --> files
+        pipe --> ollama["Ollama :11434<br/>local LLM"]
         api -->|"availability check"| ollama
     end
 ```
@@ -47,8 +49,9 @@ address, there is no cross-origin traffic, and neither the backend nor Ollama is
 | Audit service | Append-only, hash-chained log. | Writer in Phase 1; viewer in Phase 4 |
 | SQLite | The single source of truth for all structured data. | Phase 1 |
 | File store | Original uploads at `data/files/<batch>/<document>/<sha256>.<ext>`. User filenames are never used as paths. | Phase 1 |
-| Job worker | Runs queued work from the `jobs` table inside the backend process and recovers after a restart. | Planned, Phase 2 |
-| OCR and extraction | Text layer or OCR, then an LLM call constrained by a JSON Schema. | Planned, Phase 2 |
+| Job worker | Runs queued work from the `jobs` table inside the backend process and recovers after a restart. | Phase 2 |
+| OCR and extraction | Text layer or OCR, then an LLM call constrained by a JSON Schema. Bank statements and spreadsheets are read by rules. | Phase 2 |
+| Live updates | Tells open pages, over server-sent events, which documents changed. | Phase 2 |
 | Matching and validation | Deterministic gates, scoring, duplicate and exception rules. | Planned, Phase 3 |
 | Evaluation harness | Measures the pipeline against synthetic ground truth. | Planned, Phase 4 |
 
@@ -56,7 +59,7 @@ address, there is no cross-origin traffic, and neither the backend nor Ollama is
 
 ```
 api/ (routers)  →  services/ (business logic)  →  repositories/ (queries)  →  SQLite
-                       ├─ pipelines/  (planned: ocr, extraction, tabular)
+                       ├─ pipelines/  (ocr, extraction, statement, tabular; no database access)
                        ├─ engines/    (planned: matching, validation)
                        └─ clients/    (ollama)
 ```
@@ -65,8 +68,8 @@ api/ (routers)  →  services/ (business logic)  →  repositories/ (queries)  �
 
 ```mermaid
 flowchart LR
-    U["1 Upload<br/>(Phase 1)"] --> X["2 AI extraction<br/>(planned)"] --> M["3 Matching<br/>(planned)"] --> V["4 Validation<br/>(planned)"] --> D["5 Dashboard and export<br/>(planned)"]
-    X -->|"low confidence"| H["Human review"]
+    U["1 Upload<br/>(Phase 1)"] --> X["2 AI extraction<br/>(Phase 2)"] --> M["3 Matching<br/>(planned)"] --> V["4 Validation<br/>(planned)"] --> D["5 Dashboard and export<br/>(planned)"]
+    X -->|"missing, not found<br/>or does not add up"| H["Human review"]
     M -->|"ambiguous or a gate fails"| H
     V -->|"exceptions"| H
     H --> D
@@ -97,7 +100,30 @@ sequenceDiagram
     A-->>B: 202 accepted[] and rejected[]
 ```
 
-## Data model in Phase 1
+## Processing a document, as built in Phase 2
+
+```mermaid
+flowchart TB
+    Q["Job queued at upload"] --> K{"File type"}
+    K -->|"PDF or image"| T{"Usable text layer?"}
+    T -->|"yes"| L["Text with positions"]
+    T -->|"no"| O["Straighten, then PaddleOCR<br/>or Tesseract"] --> L
+    L --> C["Classify: rules, then the LLM if unsure"]
+    C -->|"invoice, receipt"| E["LLM answer limited by a JSON Schema<br/>up to 3 attempts"]
+    E --> G["Checks: schema, quoted text on the page,<br/>dates and amounts read again, totals add up"]
+    C -->|"bank statement"| S["Table rows read by rules,<br/>checked against the running balance"]
+    K -->|"XLSX, CSV"| P["Suggested column mapping"] -->|"columns or dates unclear"| A["A person confirms"] --> R["Rows read by rules"]
+    P -->|"clear"| R
+    G & S & R --> D{"Anything missing, not found<br/>or inconsistent?"}
+    D -->|"no"| X["EXTRACTED"]
+    D -->|"yes"| N["NEEDS_REVIEW: a person corrects and verifies"]
+```
+
+Money is stored as whole minor units (sen, cents) and never as a decimal fraction. If Ollama is unavailable, the job
+waits and tries again; the rest of the app keeps working.
+
+## Data model
+
 
 ```mermaid
 erDiagram
@@ -107,11 +133,20 @@ erDiagram
     users ||--o{ audit_log : "acts in"
     users ||--o{ settings : updates
     jobs }o..o| batches : "refers to"
+    documents ||--o{ document_pages : "has text of"
+    documents ||--o{ extraction_runs : "was read by"
+    users |o--o{ field_values : corrects
+    documents ||--o| invoices : yields
+    invoices ||--o{ invoice_line_items : contains
+    documents ||--o| receipts : yields
+    documents ||--o{ bank_transactions : yields
+    column_mapping_profiles
 ```
 
+`field_values` holds the quoted text, position and corrections of each value of an invoice or receipt.
+
 `audit_log.batch_id`, `audit_log.entity_id` and `jobs.batch_id` are deliberately not foreign keys: history
-must outlive the rows it describes. Later phases add extraction, invoice, receipt, transaction, matching,
-exception, export and evaluation tables, each through its own migration.
+must outlive the rows it describes. Later phases add matching, exception, export and evaluation tables, each through its own migration.
 
 ## Security summary
 

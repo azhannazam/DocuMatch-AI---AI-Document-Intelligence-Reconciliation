@@ -1,8 +1,10 @@
-import { documentFileUrl } from "../api/client";
+import { Link } from "react-router";
 import type { Document } from "../api/types";
 import { formatDateTime, formatSize } from "../lib/format";
 import { docType } from "../lib/labels";
+import { isRunning, isWaitingToRetry } from "../lib/processing";
 import type { Column } from "./DataTable";
+import { ProgressBar } from "./ProgressBar";
 import { DocStatusChip } from "./StatusChip";
 
 /** The server shows these in the browser and sends everything else as a download. */
@@ -10,29 +12,24 @@ export function opensInBrowser(document: Document): boolean {
   return document.mime_type === "application/pdf" || document.mime_type.startsWith("image/");
 }
 
-function FileName({ document }: { document: Document }) {
-  const name = document.original_filename;
-  const target = opensInBrowser(document) ? { target: "_blank" } : { download: name };
-  return (
-    <a
-      href={documentFileUrl(document.id, !opensInBrowser(document))}
-      rel="noopener"
-      {...target}
-      className="font-medium wrap-anywhere text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5"
-    >
-      {name}
-    </a>
-  );
-}
-
 export const nameColumn: Column<Document> = {
   header: "File",
   card: "title",
   cell: (document) => (
     <>
-      <FileName document={document} />
+      <Link
+        to={`/documents/${document.id}`}
+        className="font-medium wrap-anywhere text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5"
+      >
+        {document.original_filename}
+      </Link>
       {document.error_message && (
-        <p className="text-sm font-normal text-bad">{document.error_message}</p>
+        <p className="text-sm font-normal wrap-anywhere text-bad">{document.error_message}</p>
+      )}
+      {isWaitingToRetry(document) && (
+        <p className="text-sm font-normal wrap-anywhere text-warn">
+          Will try again: {document.job?.last_error}
+        </p>
       )}
     </>
   ),
@@ -44,7 +41,18 @@ export const typeColumn: Column<Document> = {
 export const statusColumn: Column<Document> = {
   header: "Status",
   card: "corner",
-  cell: (document) => <DocStatusChip status={document.status} />,
+  cell: (document) => (
+    <span className="inline-flex flex-col gap-1">
+      <DocStatusChip status={document.status} />
+      {document.job?.status === "RUNNING" && isRunning(document.status) && (
+        <ProgressBar
+          label={`Progress of ${document.original_filename}`}
+          value={document.job.progress}
+          className="w-full"
+        />
+      )}
+    </span>
+  ),
 };
 export const pagesColumn: Column<Document> = {
   header: "Pages",

@@ -1,5 +1,15 @@
 import { vi } from "vitest";
-import type { Batch, BatchDetail, Document, Page, Role, User } from "../api/types";
+import type {
+  Batch,
+  BatchDetail,
+  Document,
+  DocumentDetail,
+  Field,
+  Page,
+  Role,
+  Transaction,
+  User,
+} from "../api/types";
 
 export type Reply = { status?: number; body?: unknown; headers?: Record<string, string> };
 export type Call = {
@@ -85,6 +95,7 @@ export const makeBatch = (change: Partial<Batch> = {}): Batch => ({
   created_at: "2026-01-15T08:30:00.000Z",
   closed_at: null,
   document_count: 0,
+  date_order: null,
   ...change,
 });
 
@@ -108,6 +119,79 @@ export const makeDocument = (change: Partial<Document> = {}): Document => ({
   error_message: null,
   uploaded_by: { id: 1, display_name: "Ada Okafor" },
   uploaded_at: "2026-01-15T08:30:00.000Z",
+  version: 3,
+  job: null,
+  ...change,
+});
+
+export const makeField = (
+  name: string,
+  value: string | null,
+  change: Partial<Field> = {},
+): Field => ({
+  name,
+  ai_value: value,
+  final_value: value,
+  confidence: null,
+  is_grounded: value === null ? null : true,
+  is_critical: ["invoice_number", "supplier_name", "invoice_date", "total"].includes(name),
+  page: value === null ? null : 1,
+  bbox: value === null ? null : [0.1, 0.2, 0.3, 0.25],
+  was_corrected: false,
+  issue: null,
+  ...change,
+});
+
+export const makeDetail = (change: Partial<DocumentDetail> = {}): DocumentDetail => ({
+  ...makeDocument({ status: "NEEDS_REVIEW" }),
+  batch: { id: 7, name: "January invoices", status: "OPEN", currency: "EUR" },
+  issues: [],
+  fields: [
+    makeField("invoice_number", "INV-1"),
+    makeField("supplier_name", "Northwind Ltd"),
+    makeField("invoice_date", "2026-01-20"),
+    makeField("due_date", null),
+    makeField("total", "1080.00", { page: 2 }),
+  ],
+  line_items: [
+    { line_no: 1, description: "Paper", quantity: 2, unit_price: "500.00", amount: "1000.00" },
+  ],
+  transaction_count: 0,
+  import_report: null,
+  extraction: {
+    model_name: "qwen2.5:7b",
+    prompt_version: "p1",
+    schema_version: "s1",
+    attempts: 1,
+  },
+  pages: [1, 2].map((number) => ({
+    number,
+    text_source: "TEXT_LAYER",
+    ocr_engine: null,
+    mean_confidence: 1,
+  })),
+  timings: { ocr: 420, llm: 6100 },
+  verified_by: null,
+  verified_at: null,
+  ...change,
+});
+
+export const makeTransaction = (change: Partial<Transaction> = {}): Transaction => ({
+  id: 1,
+  document_id: 101,
+  line_no: 1,
+  source_type: "BANK_STATEMENT",
+  txn_date: "2026-01-20",
+  value_date: null,
+  description: "Northwind",
+  reference: "INV-1",
+  direction: "DEBIT",
+  amount_minor: 108000,
+  amount: "1080.00",
+  balance_minor: null,
+  balance: null,
+  currency: "EUR",
+  was_corrected: false,
   ...change,
 });
 

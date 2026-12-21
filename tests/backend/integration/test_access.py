@@ -38,6 +38,22 @@ REQUIRED_ROLE = {
     ("GET", "/api/v1/documents/{document_id}"): "viewer",
     ("GET", "/api/v1/documents/{document_id}/file"): "viewer",
     ("DELETE", "/api/v1/documents/{document_id}"): "reviewer",
+    ("PATCH", "/api/v1/documents/{document_id}"): "reviewer",
+    ("PATCH", "/api/v1/documents/{document_id}/fields"): "reviewer",
+    ("POST", "/api/v1/documents/{document_id}/verify"): "reviewer",
+    ("POST", "/api/v1/documents/{document_id}/reprocess"): "reviewer",
+    ("POST", "/api/v1/documents/{document_id}/manual"): "reviewer",
+    ("GET", "/api/v1/documents/{document_id}/technical"): "viewer",
+    ("GET", "/api/v1/documents/{document_id}/pages/{page_number}/image"): "viewer",
+    ("GET", "/api/v1/documents/{document_id}/transactions"): "viewer",
+    ("GET", "/api/v1/documents/{document_id}/mapping"): "viewer",
+    ("PUT", "/api/v1/documents/{document_id}/mapping"): "reviewer",
+    ("GET", "/api/v1/batches/{batch_id}/invoices"): "viewer",
+    ("GET", "/api/v1/batches/{batch_id}/receipts"): "viewer",
+    ("GET", "/api/v1/batches/{batch_id}/transactions"): "viewer",
+    ("GET", "/api/v1/batches/{batch_id}/events"): "viewer",
+    ("GET", "/api/v1/jobs/{job_id}"): "viewer",
+    ("POST", "/api/v1/jobs/{job_id}/cancel"): "reviewer",
 }
 RANK = {"viewer": 0, "reviewer": 1, "admin": 2}
 Route = tuple[str, str]
@@ -63,7 +79,7 @@ def test_every_route_has_a_documented_access_rule(all_routes: set[Route]) -> Non
 
 def request(client: httpx.Client, route: Route) -> httpx.Response:
     method, path = route
-    for name in ("batch_id", "document_id", "user_id"):
+    for name in ("batch_id", "document_id", "user_id", "job_id", "page_number"):
         path = path.replace(f"{{{name}}}", "999")
     return client.request(method, path.removeprefix(API))
 

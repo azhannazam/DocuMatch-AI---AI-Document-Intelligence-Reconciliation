@@ -1,0 +1,574 @@
+{
+  "invoice-01.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "INV-2026/0041",
+      "supplier_name": "Northwind Supplies Ltd.",
+      "invoice_date": "2026-01-02",
+      "due_date": "2026-02-01",
+      "currency": "USD",
+      "subtotal": "711.00",
+      "tax": "142.20",
+      "total": "853.20",
+      "po_number": "PO-7000"
+    }
+  },
+  "invoice-02.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "BCS-0044",
+      "supplier_name": "Brightwater Cleaning Services",
+      "invoice_date": "2026-01-03",
+      "due_date": "2026-02-02",
+      "currency": "USD",
+      "subtotal": "1850.00",
+      "tax": "370.00",
+      "total": "2220.00",
+      "po_number": null
+    }
+  },
+  "invoice-03.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "K0047",
+      "supplier_name": "Kestrel IT Solutions Inc.",
+      "invoice_date": "2026-01-04",
+      "due_date": "2026-02-03",
+      "currency": "USD",
+      "subtotal": "7045.00",
+      "tax": "0.00",
+      "total": "7045.00",
+      "po_number": null
+    }
+  },
+  "invoice-04.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": true,
+    "fields": {
+      "invoice_number": "OC/26/0050",
+      "supplier_name": "Oakfield Catering Co.",
+      "invoice_date": "2026-01-05",
+      "due_date": "2026-02-04",
+      "currency": "USD",
+      "subtotal": "96.00",
+      "tax": "7.68",
+      "total": "103.68",
+      "po_number": "PO-7003"
+    }
+  },
+  "invoice-05.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "MF0053",
+      "supplier_name": "Meridian Freight GmbH",
+      "invoice_date": "2026-01-06",
+      "due_date": "2026-02-05",
+      "currency": "USD",
+      "subtotal": "172.00",
+      "tax": "34.40",
+      "total": "206.40",
+      "po_number": null
+    }
+  },
+  "invoice-06.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "INV-2026/0056",
+      "supplier_name": "Northwind Supplies Ltd.",
+      "invoice_date": "2026-01-07",
+      "due_date": "2026-02-06",
+      "currency": "USD",
+      "subtotal": "596.50",
+      "tax": "47.72",
+      "total": "644.22",
+      "po_number": null
+    }
+  },
+  "invoice-07.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "BCS-0059",
+      "supplier_name": "Brightwater Cleaning Services",
+      "invoice_date": "2026-01-08",
+      "due_date": "2026-02-07",
+      "currency": "USD",
+      "subtotal": "1225.00",
+      "tax": "245.00",
+      "total": "1470.00",
+      "po_number": "PO-7006"
+    }
+  },
+  "invoice-08.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "K0062",
+      "supplier_name": "Kestrel IT Solutions Inc.",
+      "invoice_date": "2026-01-09",
+      "due_date": "2026-02-08",
+      "currency": "USD",
+      "subtotal": "1382.50",
+      "tax": "276.50",
+      "total": "1659.00",
+      "po_number": null
+    }
+  },
+  "invoice-09.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": true,
+    "fields": {
+      "invoice_number": "OC/26/0065",
+      "supplier_name": "Oakfield Catering Co.",
+      "invoice_date": "2026-01-10",
+      "due_date": "2026-02-09",
+      "currency": "USD",
+      "subtotal": "461.70",
+      "tax": "36.93",
+      "total": "498.63",
+      "po_number": null
+    }
+  },
+  "invoice-10.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "MF0068",
+      "supplier_name": "Meridian Freight GmbH",
+      "invoice_date": "2026-01-11",
+      "due_date": "2026-02-10",
+      "currency": "USD",
+      "subtotal": "620.00",
+      "tax": "124.00",
+      "total": "744.00",
+      "po_number": "PO-7009"
+    }
+  },
+  "invoice-11.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "INV-2026/0071",
+      "supplier_name": "Northwind Supplies Ltd.",
+      "invoice_date": "2026-01-12",
+      "due_date": "2026-02-11",
+      "currency": "USD",
+      "subtotal": "1010.50",
+      "tax": "80.84",
+      "total": "1091.34",
+      "po_number": null
+    }
+  },
+  "invoice-12.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "BCS-0074",
+      "supplier_name": "Brightwater Cleaning Services",
+      "invoice_date": "2026-01-13",
+      "due_date": "2026-02-12",
+      "currency": "USD",
+      "subtotal": "2430.00",
+      "tax": "486.00",
+      "total": "2916.00",
+      "po_number": null
+    }
+  },
+  "invoice-13.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "K0077",
+      "supplier_name": "Kestrel IT Solutions Inc.",
+      "invoice_date": "2026-01-14",
+      "due_date": "2026-02-13",
+      "currency": "USD",
+      "subtotal": "2802.50",
+      "tax": "560.50",
+      "total": "3363.00",
+      "po_number": "PO-7012"
+    }
+  },
+  "invoice-14.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": true,
+    "fields": {
+      "invoice_number": "OC/26/0080",
+      "supplier_name": "Oakfield Catering Co.",
+      "invoice_date": "2026-01-15",
+      "due_date": "2026-02-14",
+      "currency": "USD",
+      "subtotal": "384.00",
+      "tax": "0.00",
+      "total": "384.00",
+      "po_number": null
+    }
+  },
+  "invoice-15.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "MF0083",
+      "supplier_name": "Meridian Freight GmbH",
+      "invoice_date": "2026-01-16",
+      "due_date": "2026-02-15",
+      "currency": "USD",
+      "subtotal": "1886.00",
+      "tax": "150.88",
+      "total": "2036.88",
+      "po_number": null
+    }
+  },
+  "invoice-16.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "INV-2026/0086",
+      "supplier_name": "Northwind Supplies Ltd.",
+      "invoice_date": "2026-01-17",
+      "due_date": "2026-02-16",
+      "currency": "USD",
+      "subtotal": "1168.25",
+      "tax": "233.65",
+      "total": "1401.90",
+      "po_number": "PO-7015"
+    }
+  },
+  "invoice-17.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "BCS-0089",
+      "supplier_name": "Brightwater Cleaning Services",
+      "invoice_date": "2026-01-18",
+      "due_date": "2026-02-17",
+      "currency": "USD",
+      "subtotal": "1305.00",
+      "tax": "104.40",
+      "total": "1409.40",
+      "po_number": null
+    }
+  },
+  "invoice-18.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": true,
+    "fields": {
+      "invoice_number": "K0092",
+      "supplier_name": "Kestrel IT Solutions Inc.",
+      "invoice_date": "2026-01-19",
+      "due_date": "2026-02-18",
+      "currency": "USD",
+      "subtotal": "1950.00",
+      "tax": "390.00",
+      "total": "2340.00",
+      "po_number": null
+    }
+  },
+  "invoice-19.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "OC/26/0095",
+      "supplier_name": "Oakfield Catering Co.",
+      "invoice_date": "2026-01-20",
+      "due_date": "2026-02-19",
+      "currency": "USD",
+      "subtotal": "256.75",
+      "tax": "51.35",
+      "total": "308.10",
+      "po_number": "PO-7018"
+    }
+  },
+  "invoice-20.pdf": {
+    "doc_type": "INVOICE",
+    "scanned": false,
+    "fields": {
+      "invoice_number": "INV-2026/0056",
+      "supplier_name": "Northwind Supplies Ltd.",
+      "invoice_date": "2026-01-07",
+      "due_date": "2026-02-06",
+      "currency": "USD",
+      "subtotal": "596.50",
+      "tax": "47.72",
+      "total": "644.22",
+      "po_number": null
+    }
+  },
+  "receipt-01.pdf": {
+    "doc_type": "RECEIPT",
+    "scanned": false,
+    "fields": {
+      "receipt_number": "R-301",
+      "payee_name": "Northwind Supplies Ltd.",
+      "payment_date": "2026-01-07",
+      "amount": "853.20",
+      "currency": "USD",
+      "referenced_invoice_number": "INV-2026/0041"
+    }
+  },
+  "receipt-02.pdf": {
+    "doc_type": "RECEIPT",
+    "scanned": false,
+    "fields": {
+      "receipt_number": "R-302",
+      "payee_name": "Brightwater Cleaning Services",
+      "payment_date": "2026-01-09",
+      "amount": "2220.00",
+      "currency": "USD",
+      "referenced_invoice_number": "BCS-0044"
+    }
+  },
+  "receipt-03.pdf": {
+    "doc_type": "RECEIPT",
+    "scanned": false,
+    "fields": {
+      "receipt_number": "R-303",
+      "payee_name": "Oakfield Catering Co.",
+      "payment_date": "2026-01-13",
+      "amount": "103.68",
+      "currency": "USD",
+      "referenced_invoice_number": "OC/26/0050"
+    }
+  },
+  "receipt-04.pdf": {
+    "doc_type": "RECEIPT",
+    "scanned": false,
+    "fields": {
+      "receipt_number": "R-304",
+      "payee_name": "Meridian Freight GmbH",
+      "payment_date": "2026-01-11",
+      "amount": "206.40",
+      "currency": "USD",
+      "referenced_invoice_number": "MF0053"
+    }
+  },
+  "receipt-05.jpg": {
+    "doc_type": "RECEIPT",
+    "scanned": true,
+    "fields": {
+      "receipt_number": "R-305",
+      "payee_name": "Meridian Freight GmbH",
+      "payment_date": "2026-01-17",
+      "amount": "744.00",
+      "currency": "USD",
+      "referenced_invoice_number": "MF0068"
+    }
+  },
+  "bank-statement-2026-01.pdf": {
+    "doc_type": "BANK_STATEMENT",
+    "scanned": false,
+    "rows": [
+      [
+        "2026-01-07",
+        "DEBIT",
+        "853.20"
+      ],
+      [
+        "2026-01-09",
+        "DEBIT",
+        "2220.00"
+      ],
+      [
+        "2026-01-09",
+        "DEBIT",
+        "18.50"
+      ],
+      [
+        "2026-01-11",
+        "DEBIT",
+        "7045.00"
+      ],
+      [
+        "2026-01-11",
+        "DEBIT",
+        "206.40"
+      ],
+      [
+        "2026-01-13",
+        "DEBIT",
+        "103.68"
+      ],
+      [
+        "2026-01-13",
+        "DEBIT",
+        "644.22"
+      ],
+      [
+        "2026-01-15",
+        "DEBIT",
+        "1470.00"
+      ],
+      [
+        "2026-01-15",
+        "DEBIT",
+        "498.63"
+      ],
+      [
+        "2026-01-15",
+        "CREDIT",
+        "8450.00"
+      ],
+      [
+        "2026-01-17",
+        "DEBIT",
+        "729.00"
+      ],
+      [
+        "2026-01-19",
+        "DEBIT",
+        "1091.34"
+      ],
+      [
+        "2026-01-19",
+        "DEBIT",
+        "2000.00"
+      ],
+      [
+        "2026-01-21",
+        "DEBIT",
+        "384.00"
+      ],
+      [
+        "2026-01-22",
+        "DEBIT",
+        "5022.00"
+      ],
+      [
+        "2026-01-23",
+        "DEBIT",
+        "2036.88"
+      ],
+      [
+        "2026-01-25",
+        "DEBIT",
+        "1401.90"
+      ],
+      [
+        "2026-01-25",
+        "DEBIT",
+        "2340.00"
+      ],
+      [
+        "2026-01-27",
+        "DEBIT",
+        "308.10"
+      ],
+      [
+        "2026-01-27",
+        "CREDIT",
+        "12600.50"
+      ],
+      [
+        "2026-01-30",
+        "DEBIT",
+        "12.00"
+      ]
+    ]
+  },
+  "transaction-listing-2026-01.xlsx": {
+    "doc_type": "TRANSACTION_LISTING",
+    "scanned": false,
+    "rows": [
+      [
+        "2026-01-07",
+        "DEBIT",
+        "853.20"
+      ],
+      [
+        "2026-01-09",
+        "DEBIT",
+        "2220.00"
+      ],
+      [
+        "2026-01-09",
+        "DEBIT",
+        "18.50"
+      ],
+      [
+        "2026-01-11",
+        "DEBIT",
+        "7045.00"
+      ],
+      [
+        "2026-01-11",
+        "DEBIT",
+        "206.40"
+      ],
+      [
+        "2026-01-13",
+        "DEBIT",
+        "103.68"
+      ],
+      [
+        "2026-01-13",
+        "DEBIT",
+        "644.22"
+      ],
+      [
+        "2026-01-15",
+        "DEBIT",
+        "1470.00"
+      ],
+      [
+        "2026-01-15",
+        "DEBIT",
+        "498.63"
+      ],
+      [
+        "2026-01-15",
+        "CREDIT",
+        "8450.00"
+      ],
+      [
+        "2026-01-17",
+        "DEBIT",
+        "729.00"
+      ],
+      [
+        "2026-01-19",
+        "DEBIT",
+        "1091.34"
+      ],
+      [
+        "2026-01-19",
+        "DEBIT",
+        "2000.00"
+      ],
+      [
+        "2026-01-21",
+        "DEBIT",
+        "384.00"
+      ],
+      [
+        "2026-01-22",
+        "DEBIT",
+        "5022.00"
+      ],
+      [
+        "2026-01-25",
+        "DEBIT",
+        "1401.90"
+      ],
+      [
+        "2026-01-25",
+        "DEBIT",
+        "2340.00"
+      ],
+      [
+        "2026-01-27",
+        "DEBIT",
+        "308.10"
+      ],
+      [
+        "2026-01-27",
+        "CREDIT",
+        "12600.50"
+      ]
+    ]
+  }
+}

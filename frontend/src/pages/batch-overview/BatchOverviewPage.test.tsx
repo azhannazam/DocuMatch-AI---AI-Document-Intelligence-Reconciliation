@@ -70,6 +70,7 @@ it("clears a date with null when editing", async () => {
     name: "January invoices",
     period_start: "2026-01-01",
     period_end: null,
+    date_order: null,
   });
 });
 

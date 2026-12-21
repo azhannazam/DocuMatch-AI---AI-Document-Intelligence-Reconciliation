@@ -47,6 +47,7 @@ def test_create_and_read(env: Env) -> None:
         "status": "OPEN",
         "created_by": {"id": 2, "display_name": "Reviewer User"},
         "closed_at": None,
+        "date_order": None,
         "document_count": 0,
     }
     assert env.viewer.get("/batches/1").json() == batch | {
@@ -129,22 +130,30 @@ def test_lifecycle(env: Env) -> None:
     ]
 
 
-def test_processing_batch_cannot_be_closed_deleted_or_extended(env: Env) -> None:
+def test_uploads_need_an_open_or_processing_batch(env: Env) -> None:
     batch = new_batch(env.reviewer)
-    set_status(env, batch, "PROCESSING")
-    for response in (
-        env.reviewer.post(f"/batches/{batch}/close"),
-        env.admin.delete(f"/batches/{batch}"),
-        upload(env.reviewer, batch, ("a.pdf", pdf())),
-    ):
-        assert_error(response, 409, "INVALID_STATE_TRANSITION")
     set_status(env, batch, "READY_FOR_REVIEW")
     response = upload(env.reviewer, batch, ("a.pdf", pdf()))
     assert_error(response, 409, "INVALID_STATE_TRANSITION")
-    assert env.reviewer.post(f"/batches/{batch}/close").status_code == 200
+    set_status(env, batch, "PROCESSING")
+    assert upload(env.reviewer, batch, ("a.pdf", pdf())).status_code == 202
 
 
-def test_running_job_blocks_closing(env: Env) -> None:
+def test_date_order(env: Env) -> None:
+    batch = new_batch(env.reviewer, date_order="DMY")
+    url = f"/batches/{batch}"
+    assert env.viewer.get(url).json()["date_order"] == "DMY"
+    assert env.reviewer.patch(url, json={"name": "x"}).json()["date_order"] == "DMY"
+    assert env.reviewer.patch(url, json={"date_order": "MDY"}).json()["date_order"] == "MDY"
+    assert env.reviewer.patch(url, json={"date_order": None}).json()["date_order"] is None
+    response = env.reviewer.patch(url, json={"date_order": "YMD"})
+    assert_error(response, 400, "VALIDATION_ERROR")
+    last = audit_entries(env.services.db)[-1]
+    assert last.action == "BATCH_UPDATED"
+    assert '"date_order":null' in str(last.after_json)
+
+
+def test_running_job_blocks_closing_and_deleting(env: Env) -> None:
     batch = new_batch(env.reviewer)
     with env.services.db.write() as session:
         session.execute(
@@ -156,6 +165,7 @@ def test_running_job_blocks_closing(env: Env) -> None:
         )
     response = env.reviewer.post(f"/batches/{batch}/close")
     assert_error(response, 409, "INVALID_STATE_TRANSITION")
+    assert_error(env.admin.delete(f"/batches/{batch}"), 409, "INVALID_STATE_TRANSITION")
 
 
 def test_delete_removes_documents_and_files(env: Env) -> None:

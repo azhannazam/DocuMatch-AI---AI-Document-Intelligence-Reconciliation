@@ -24,6 +24,10 @@ _CONTEXT_FIELDS = (
     "path",
     "status",
     "code",
+    "count",
+    "attempt",
+    "error_type",
+    "stack",
     "duration_ms",
 )
 _MAX_LOG_BYTES = 10 * 1024 * 1024
@@ -73,7 +77,7 @@ def configure_logging(level: str, log_dir: Path) -> Callable[[], None]:
         logger = logging.getLogger(name)
         logger.handlers.clear()
         logger.propagate = name != "uvicorn.access"
-    for name in ("httpx", "httpcore", "alembic", "PIL"):
+    for name in ("httpx", "httpx2", "httpcore", "alembic", "PIL"):
         logging.getLogger(name).setLevel(logging.WARNING)
 
     def remove() -> None:

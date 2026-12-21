@@ -1,6 +1,11 @@
 import { defineConfig } from "@playwright/test";
 
-const env = { BACKEND_PORT: "8100", FRONTEND_PORT: "3100", HOST: "127.0.0.1" };
+const env = { BACKEND_PORT: "8100", FRONTEND_PORT: "3100", HOST: "127.0.0.1",
+  FAKE_OLLAMA_PORT: "8199",
+  OLLAMA_BASE_URL: "http://127.0.0.1:8199",
+  OLLAMA_MODEL: "fake:1b",
+  OCR_PRIMARY: "tesseract",
+};
 const baseURL = `http://127.0.0.1:${env.FRONTEND_PORT}`;
 
 export default defineConfig({
@@ -14,18 +19,19 @@ export default defineConfig({
     { name: "first-run", testMatch: "first-run.spec.ts", use: { viewport: { width: 1440, height: 900 } } },
     {
       name: "desktop",
-      testMatch: "foundation.spec.ts",
+      testMatch: ["foundation.spec.ts", "processing.spec.ts"],
       dependencies: ["first-run"],
       use: { viewport: { width: 1440, height: 900 } },
     },
     {
       name: "phone",
-      testMatch: "foundation.spec.ts",
+      testMatch: ["foundation.spec.ts", "processing.spec.ts"],
       dependencies: ["first-run"],
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
     },
   ],
   webServer: [
+    { command: "node fake-ollama.mjs", url: "http://127.0.0.1:8199/api/tags", env },
     {
       command: "node serve.mjs backend",
       url: `http://127.0.0.1:${env.BACKEND_PORT}/api/v1/health`,

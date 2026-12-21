@@ -6,18 +6,22 @@ from sqlalchemy.orm import Session
 from app.db import Database
 from app.errors import ApiError, ErrorCode, invalid_field, not_found
 from app.models import Batch, BatchStatus
+from app.pipelines.types import DateOrder
 from app.repositories import audit as audit_repository
 from app.repositories import batches as repository
 from app.repositories import documents as document_repository
+from app.repositories import records
 from app.repositories.paging import PageRequest
 from app.schemas.batch import BatchCreate, BatchDetail, BatchOut, BatchUpdate, DocumentCounts
 from app.schemas.common import Page, UserRef
 from app.services import audit
 from app.services.audit import Action, Actor, EntityType
+from app.services.events import Change, EventHub
 from app.services.file_store import FileStore
+from app.services.job_queue import JobQueue
 from app.timeutil import utc_now
 
-_SNAPSHOT_FIELDS = ("name", "currency", "period_start", "period_end", "status")
+_SNAPSHOT_FIELDS = ("name", "currency", "period_start", "period_end", "date_order", "status")
 
 
 def get_or_404(session: Session, batch_id: int) -> Batch:
@@ -33,9 +37,10 @@ def require_not_closed(batch: Batch) -> None:
 
 
 def _require_idle(session: Session, batch: Batch) -> None:
-    if batch.status == BatchStatus.PROCESSING or repository.has_running_jobs(session, batch.id):
+    if repository.has_running_jobs(session, batch.id):
         raise ApiError(
-            ErrorCode.INVALID_STATE_TRANSITION, "Wait until processing of this batch has finished."
+            ErrorCode.INVALID_STATE_TRANSITION,
+            "A document of this batch is being processed. Try again when that has finished.",
         )
 
 
@@ -63,14 +68,17 @@ def _to_schema(batch: Batch, document_count: int) -> BatchOut:
         created_by=UserRef.model_validate(batch.creator),
         created_at=batch.created_at,
         closed_at=batch.closed_at,
+        date_order=DateOrder(batch.date_order) if batch.date_order else None,
         document_count=document_count,
     )
 
 
 class BatchService:
-    def __init__(self, db: Database, files: FileStore) -> None:
+    def __init__(self, db: Database, files: FileStore, queue: JobQueue, events: EventHub) -> None:
         self._db = db
         self._files = files
+        self._queue = queue
+        self._events = events
 
     def list_batches(
         self, paging: PageRequest, status: BatchStatus | None, name_contains: str
@@ -97,6 +105,10 @@ class BatchService:
                 documents.by_status[status] = documents.by_status.get(status, 0) + count
             return BatchDetail(**dict(_to_schema(batch, documents.total)), documents=documents)
 
+    def require_exists(self, batch_id: int) -> None:
+        with self._db.read() as session:
+            get_or_404(session, batch_id)
+
     def create_batch(self, actor: Actor, request: BatchCreate) -> BatchOut:
         start, end = _iso(request.period_start), _iso(request.period_end)
         _check_period(start, end)
@@ -107,6 +119,7 @@ class BatchService:
                 currency=request.currency,
                 period_start=start,
                 period_end=end,
+                date_order=request.date_order,
                 status=BatchStatus.OPEN.value,
                 created_by=actor.user_id,
                 created_at=utc_now(),
@@ -128,6 +141,8 @@ class BatchService:
                 batch.period_start = _iso(request.period_start)
             if "period_end" in request.model_fields_set:
                 batch.period_end = _iso(request.period_end)
+            if "date_order" in request.model_fields_set:
+                batch.date_order = request.date_order
             _check_period(batch.period_start, batch.period_end)
             if _snapshot(batch) != before:
                 _record_change(session, actor, Action.BATCH_UPDATED, batch, before)
@@ -140,9 +155,12 @@ class BatchService:
                 raise ApiError(ErrorCode.INVALID_STATE_TRANSITION, "This batch is already closed.")
             _require_idle(session, batch)
             before = _snapshot(batch)
-            batch.status = BatchStatus.CLOSED.value
+            cancelled = self._queue.cancel_all_queued(session, batch)
             batch.closed_at = utc_now()
-            _record_change(session, actor, Action.BATCH_CLOSED, batch, before)
+            session.flush()
+            self._queue.refresh_batch(session, batch_id)
+            metadata = {"cancelled_jobs": cancelled} if cancelled else None
+            _record_change(session, actor, Action.BATCH_CLOSED, batch, before, metadata)
             return _with_count(session, batch)
 
     def reopen_batch(self, actor: Actor, batch_id: int) -> BatchOut:
@@ -153,8 +171,11 @@ class BatchService:
                     ErrorCode.INVALID_STATE_TRANSITION, "Only a closed batch can be reopened."
                 )
             before = _snapshot(batch)
-            batch.status = BatchStatus.OPEN.value
             batch.closed_at = None
+            session.flush()
+            # Uploads from Phase 1 that were still waiting when the batch was closed.
+            self._queue.enqueue_waiting(session, batch_id)
+            self._queue.refresh_batch(session, batch_id)
             _record_change(session, actor, Action.BATCH_REOPENED, batch, before)
             return _with_count(session, batch)
 
@@ -165,7 +186,10 @@ class BatchService:
             before = _snapshot(batch) | {
                 "document_count": document_repository.count_in_batch(session, batch_id)
             }
+            self._queue.cancel_all_queued(session, batch)
+            records.delete_records(session, document_repository.ids_in_batch(session, batch_id))
             session.delete(batch)
+            self._events.announce(session, Change(batch_id, batch_deleted=True))
             audit.record(
                 session,
                 actor,
@@ -183,7 +207,12 @@ def _with_count(session: Session, batch: Batch) -> BatchOut:
 
 
 def _record_change(
-    session: Session, actor: Actor, action: Action, batch: Batch, before: dict[str, Any] | None
+    session: Session,
+    actor: Actor,
+    action: Action,
+    batch: Batch,
+    before: dict[str, Any] | None,
+    metadata: dict[str, Any] | None = None,
 ) -> None:
     audit.record(
         session,
@@ -194,4 +223,5 @@ def _record_change(
         batch_id=batch.id,
         before=before,
         after=_snapshot(batch),
+        metadata=metadata,
     )

@@ -68,8 +68,8 @@ export function FilePicker({ maxMb, onFiles }: FilePickerProps) {
         </span>
       </div>
       <p className="text-sm text-muted">
-        PDF, PNG, JPG, XLSX or CSV{maxMb ? `, up to ${maxMb} MB each` : ""}. Files are stored but
-        not read yet.
+        PDF, PNG, JPG, XLSX or CSV{maxMb ? `, up to ${maxMb} MB each` : ""}. Files are read
+        automatically after the upload.
       </p>
     </div>
   );

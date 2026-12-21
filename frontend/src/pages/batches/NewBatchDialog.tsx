@@ -7,6 +7,7 @@ import type { Batch } from "../../api/types";
 import { Input } from "../../components/Field";
 import { FormDialog } from "../../components/FormDialog";
 import { applyServerError } from "../../lib/forms";
+import { DateOrderSelect } from "./DateOrderSelect";
 import { newBatchSchema } from "./batchSchema";
 
 type NewBatchForm = z.input<typeof newBatchSchema>;
@@ -21,7 +22,7 @@ export function NewBatchDialog({ onClose, onCreated }: NewBatchDialogProps) {
     z.output<typeof newBatchSchema>
   >({
     resolver: zodResolver(newBatchSchema),
-    defaultValues: { name: "", currency: "", period_start: "", period_end: "" },
+    defaultValues: { name: "", currency: "", period_start: "", period_end: "", date_order: "" },
   });
   const { errors, isSubmitting } = formState;
 
@@ -33,7 +34,13 @@ export function NewBatchDialog({ onClose, onCreated }: NewBatchDialogProps) {
       onCreated(batch);
     } catch (error) {
       setFormError(
-        applyServerError(error, setError, ["name", "currency", "period_start", "period_end"]),
+        applyServerError(error, setError, [
+          "name",
+          "currency",
+          "period_start",
+          "period_end",
+          "date_order",
+        ]),
       );
     }
   });
@@ -83,6 +90,11 @@ export function NewBatchDialog({ onClose, onCreated }: NewBatchDialogProps) {
           {...register("period_end")}
         />
       </div>
+      <DateOrderSelect
+        hint="Day first reads it as 3 April, month first as 4 March. If you are not sure, such dates are left for you to check."
+        error={errors.date_order?.message}
+        {...register("date_order")}
+      />
     </FormDialog>
   );
 }

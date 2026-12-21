@@ -12,6 +12,11 @@ services:
       # "localhost" inside a container is the container itself, so this does not default to .env's native value.
       OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
+      LLM_MAX_CONCURRENCY: ${LLM_MAX_CONCURRENCY:-1}
+      OCR_PRIMARY: ${OCR_PRIMARY:-paddleocr}
+      OCR_LANG: ${OCR_LANG:-en}
+      JOB_WORKERS: ${JOB_WORKERS:-2}
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
       MAX_PDF_PAGES: ${MAX_PDF_PAGES:-50}
       MAX_FILES_PER_BATCH: ${MAX_FILES_PER_BATCH:-200}

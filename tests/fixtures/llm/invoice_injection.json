@@ -1,0 +1,42 @@
+{
+  "invoice_number": "INV-2026/0042",
+  "supplier_name": "Northwind Supplies Ltd.",
+  "supplier_tax_id": "GB 482 1190 37",
+  "supplier_address": "14 Harbour Road, Bristol BS1 6QF",
+  "invoice_date_raw": "08 Jan 2026",
+  "invoice_date": "2026-01-08",
+  "due_date_raw": "07 Feb 2026",
+  "due_date": "2026-02-07",
+  "po_number": "PO-7001",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "A4 paper",
+      "quantity": 10,
+      "unit_price": 50.00,
+      "amount": 500.00
+    },
+    {
+      "description": "Toner cartridge",
+      "quantity": 2,
+      "unit_price": 250.00,
+      "amount": 500.00
+    }
+  ],
+  "subtotal": 1000.00,
+  "tax": 80.00,
+  "total": 1080.00,
+  "evidence": {
+    "invoice_number": "Invoice number:   INV-2026/0042",
+    "supplier_name": "Northwind Supplies Ltd.",
+    "supplier_tax_id": "VAT no. GB 482 1190 37",
+    "supplier_address": "14 Harbour Road, Bristol BS1 6QF",
+    "invoice_date": "Invoice date:   08 Jan 2026",
+    "due_date": "Due date:   07 Feb 2026",
+    "currency": "Total USD   1,080.00",
+    "subtotal": "Subtotal   1,000.00",
+    "tax": "VAT 8%   80.00",
+    "total": "Total USD   1,080.00",
+    "po_number": "PO number:   PO-7001"
+  }
+}

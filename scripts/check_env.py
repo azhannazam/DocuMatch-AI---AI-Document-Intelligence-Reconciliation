@@ -55,6 +55,7 @@ def _check_application() -> bool:
     try:
         from app.clients.ollama import OllamaClient
         from app.config import Settings
+        from app.pipelines.ocr import paddle_models_present
         from app.services.health import find_tesseract, ocr_availability
     except ImportError as error:
         _report("MISSING", "Backend", f"{error}. Run: pip install -e backend")
@@ -64,27 +65,39 @@ def _check_application() -> bool:
 
     tesseract = find_tesseract()
     _report(
-        "OK" if tesseract else "PHASE 2",
+        "OK" if tesseract else "MISSING",
         "Tesseract",
         (_version(tesseract) or str(tesseract))
         if tesseract
         else "winget install UB-Mannheim.TesseractOCR",
     )
     paddle = ocr_availability().paddleocr
-    _report("OK" if paddle else "PHASE 2", "PaddleOCR", "installed" if paddle else "not installed")
+    _report(
+        "OK" if paddle else "OPTIONAL",
+        "PaddleOCR",
+        "installed" if paddle else 'pip install -e "backend[ocr]" (OCR uses Tesseract until then)',
+    )
+    models = paddle_models_present()
+    _report(
+        "OK" if models else "OPTIONAL",
+        "OCR models",
+        "downloaded" if models else "python scripts/download_models.py",
+    )
+    if not tesseract and not (paddle and models):
+        _report("MISSING", "OCR", "scans and photos cannot be read without one of the two")
 
     ollama = OllamaClient(settings.ollama_base_url, settings.ollama_model)
     status = ollama.status()
     ollama.close()
     _report(
-        "OK" if status.reachable else "PHASE 2",
+        "OK" if status.reachable else "MISSING",
         "Ollama",
         f"running at {settings.ollama_base_url}"
         if status.reachable
         else "not running: winget install Ollama.Ollama",
     )
     _report(
-        "OK" if status.model_present else "PHASE 2",
+        "OK" if status.model_present else "MISSING",
         "Model",
         settings.ollama_model if status.model_present else f"ollama pull {settings.ollama_model}",
     )
@@ -97,7 +110,7 @@ def main() -> int:
     ready = _check_application() and ready
     free_gb = shutil.disk_usage(REPO_ROOT).free / 1024**3
     _report("OK" if free_gb >= MIN_FREE_GB else "LOW", "Free disk", f"{free_gb:.0f} GB")
-    print("\nReady for Phase 1." if ready else "\nSome required items are missing.")
+    print("\nReady." if ready else "\nSome required items are missing.")
     return 0 if ready else 1
 
 

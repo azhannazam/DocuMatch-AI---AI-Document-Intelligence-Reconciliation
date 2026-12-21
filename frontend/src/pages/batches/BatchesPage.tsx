@@ -51,8 +51,8 @@ const columns: Column<Batch>[] = [
   },
 ];
 
-// The other statuses need document processing, so no batch can have them yet.
-const filterStatuses: BatchStatus[] = ["OPEN", "CLOSED"];
+// "Ready for review" needs matching, so no batch can have it yet.
+const filterStatuses: BatchStatus[] = ["OPEN", "PROCESSING", "CLOSED"];
 
 export function BatchesPage() {
   const can = usePermissions();

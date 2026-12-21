@@ -6,13 +6,13 @@ import type { BatchDetail } from "../../api/types";
 import { BatchGate } from "../../components/BatchGate";
 import { Button } from "../../components/Button";
 import { buttonClass } from "../../components/buttonStyles";
+import { LeaveGuard } from "../../components/LeaveGuard";
 import { Notice } from "../../components/Notice";
 import { PageHeader, PrimaryAction } from "../../components/Page";
 import { usePermissions } from "../../components/userContext";
 import { plural } from "../../lib/format";
 import { FilePicker } from "./FilePicker";
 import { FileRow } from "./FileRow";
-import { LeaveGuard } from "./LeaveGuard";
 import { UploadQueue, type UploadItem } from "./uploadQueue";
 
 export function UploadPage() {
@@ -107,7 +107,9 @@ function Uploader({ batch }: { batch: BatchDetail }) {
           )}
         </PrimaryAction>
       )}
-      <LeaveGuard active={active > 0} />
+      <LeaveGuard active={active > 0} title="Stop the upload?" confirmLabel="Stop and leave">
+        Files that are not finished will not be stored.
+      </LeaveGuard>
     </div>
   );
 }

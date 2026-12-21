@@ -1,0 +1,21 @@
+{
+  "receipt_number": "RCP-0911",
+  "payee_name": "Northwind Supplies Ltd",
+  "payment_date_raw": "25 Jan 2026",
+  "payment_date": "2026-01-25",
+  "amount": "1,080.00",
+  "currency": "USD",
+  "payment_method": "Bank transfer",
+  "reference_text": "Received from: Greenfield Trading Sdn Bhd",
+  "referenced_invoice_number": "INV-2026/0042",
+  "evidence": {
+    "receipt_number": "Receipt no.: RCP-0911   Date: 25 Jan 2026",
+    "payee_name": "Northwind Supplies Ltd",
+    "payment_date": "25 Jan 2026",
+    "amount": "Amount received: USD 1,080.00",
+    "currency": "USD",
+    "payment_method": "Payment method: Bank transfer",
+    "reference_text": "Received from: Greenfield Trading Sdn Bhd",
+    "referenced_invoice_number": "Payment for invoice INV-2026/0042"
+  }
+}

@@ -95,24 +95,126 @@ def test_models_and_migration_do_not_drift(db: Database, tmp_path: Path) -> None
     assert describe(tmp_path / "app.db") == describe(tmp_path / "models.db")
 
 
+# Everything in the database that the specification does not have (contract, section 2).
+ADDED_COLUMNS = {
+    ("documents", "version"): ("INTEGER", 1, "1", 0),
+    ("documents", "issues_json"): ("TEXT", 0, "None", 0),
+    ("batches", "date_order"): ("TEXT", 0, "None", 0),
+}
+ADDED_CHECKS = {"batches": ["date_orderIN('DMY','MDY')"]}
+ADDED_INDEXES = {
+    # Deleting a statement of 5,000 rows takes seconds without it.
+    "bank_transactions": ("ix_bt_twin", 0, (("cross_source_twin_id", "BINARY"),)),
+}
+SPECIFIED_TABLES = (
+    "users",
+    "batches",
+    "documents",
+    "audit_log",
+    "jobs",
+    "settings",
+    "document_pages",
+    "extraction_runs",
+    "invoices",
+    "invoice_line_items",
+    "receipts",
+    "bank_transactions",
+    "field_values",
+    "column_mapping_profiles",
+)
+
+
 def test_schema_matches_the_specification(tmp_path: Path, db: Database) -> None:
     specification = Path(__file__).parents[3] / "Project_1_Technical_Specification.md"
     if not specification.exists():
         pytest.skip("the specification is not part of this checkout")
     content = specification.read_text(encoding="utf-8")
     connection = sqlite3.connect(tmp_path / "spec.db")
-    for name in ("users", "batches", "documents", "audit_log", "jobs", "settings"):
+    for name in SPECIFIED_TABLES:
         ddl = re.search(rf"CREATE TABLE {name} \(.*?\n\);", content, re.DOTALL)
         assert ddl is not None
-        connection.execute(ddl[0])
+        connection.execute(re.sub(r"--.*", "", ddl[0]))
         for index in re.findall(rf"CREATE INDEX \w+\s+ON {name}\(.*?\);", content):
             connection.execute(index)
     connection.close()
-    expected = {
-        name: (columns, indexes, keys, [re.sub(r"--.*", "", check) for check in checks_])
-        for name, (columns, indexes, keys, checks_) in describe(tmp_path / "spec.db").items()
-    }
+    expected = describe(tmp_path / "spec.db")
+    for (table, column), (kind, notnull, default, pk) in ADDED_COLUMNS.items():
+        expected[table][0].add((column, kind, notnull, default, pk))
+    for table, index in ADDED_INDEXES.items():
+        expected[table][1].add(index)
+    for table, added in ADDED_CHECKS.items():
+        expected[table][3].extend(added)
+        expected[table][3].sort()
     assert describe(tmp_path / "app.db") == expected
+
+
+def migrate_to(database: Database, revision: str) -> None:
+    from alembic.config import Config
+
+    from alembic import command
+
+    config = Config()
+    config.set_main_option("script_location", str(db_module._ALEMBIC_DIR))
+    move = command.downgrade if revision == "0001" and has_table(database) else command.upgrade
+    with database.connect_for_migration() as connection:
+        config.attributes["connection"] = connection
+        move(config, revision)
+
+
+def has_table(database: Database, name: str = "invoices") -> bool:
+    with database.read() as session:
+        query = text("SELECT count(*) FROM sqlite_master WHERE name = :name")
+        return bool(session.scalar(query, {"name": name}))
+
+
+def contents(database: Database, table: str) -> list[dict[str, Any]]:
+    with database.read() as session:
+        return [dict(row) for row in session.execute(text(f"SELECT * FROM {table}")).mappings()]
+
+
+def test_upgrade_and_downgrade_keep_existing_data(tmp_path: Path) -> None:
+    database = Database(tmp_path / "phase1.db")
+    migrate_to(database, "0001")
+    with database.write() as session:
+        for statement in (
+            "INSERT INTO users (username, display_name, password_hash, role, created_at)"
+            " VALUES ('ada', 'Ada', 'x', 'admin', 'now')",
+            "INSERT INTO batches (name, currency, status, created_by, created_at, closed_at)"
+            " VALUES ('Open', 'MYR', 'OPEN', 1, 'now', NULL),"
+            " ('Closed', 'USD', 'CLOSED', 1, 'now', 'later')",
+            "INSERT INTO documents (batch_id, original_filename, stored_path, mime_type,"
+            " file_size_bytes, sha256, uploaded_by, uploaded_at) SELECT id, 'a.pdf', 'files/x',"
+            " 'application/pdf', 5, printf('%064d', id), 1, 'now' FROM batches",
+        ):
+            session.execute(text(statement))
+        add_entry(session, 1)
+    tables = ("users", "batches", "documents", "audit_log", "settings")
+    before = {table: contents(database, table) for table in tables}
+
+    database.migrate()
+    after = {table: contents(database, table) for table in tables}
+    assert [row.pop("version") for row in after["documents"]] == [1, 1]
+    assert [row.pop("issues_json") for row in after["documents"]] == [None, None]
+    assert [row.pop("date_order") for row in after["batches"]] == [None, None]
+    assert after == before
+    with pytest.raises(IntegrityError), database.write() as session:
+        session.execute(text("UPDATE batches SET date_order = 'YMD'"))
+    with database.write() as session:
+        session.execute(
+            text("INSERT INTO invoices (document_id, batch_id, total_minor) VALUES (1, 1, 5)")
+        )
+
+    migrate_to(database, "0001")
+    assert {table: contents(database, table) for table in tables} == before
+    assert not has_table(database)
+    with database.read() as session:
+        assert session.execute(text("PRAGMA foreign_key_check")).all() == []
+    database.migrate()
+    assert {table: len(contents(database, table)) for table in tables} == {
+        table: len(rows) for table, rows in before.items()
+    }
+    assert chain_status(database).valid
+    database.dispose()
 
 
 def test_default_settings_are_seeded(db: Database) -> None:

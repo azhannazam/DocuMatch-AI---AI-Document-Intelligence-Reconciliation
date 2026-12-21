@@ -1,0 +1,20 @@
+{
+  "transactions": [
+    {
+      "date": "05/01/2026",
+      "description": "Transfer Northwind Supplies out, leaves 8,920.00",
+      "debit": "1,080.00",
+      "credit": null,
+      "amount": null,
+      "balance": "8,920.00"
+    },
+    {
+      "date": "15/01/2026",
+      "description": "Deposit Greenfield Trading in, leaves 11,420.00",
+      "debit": null,
+      "credit": "2,500.00",
+      "amount": null,
+      "balance": "11,420.00"
+    }
+  ]
+}

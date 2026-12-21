@@ -2,8 +2,8 @@
 
 An end-to-end AI-powered document extraction and financial reconciliation platform with human-in-the-loop validation.
 
-> **Status: Phase 1 of 5 (Foundation).** You can create accounts, organise work into batches, and upload and
-> view documents. AI extraction, matching, exceptions and reports are **not built yet**.
+> **Status: Phase 2 of 5 (AI integration).** Upload invoices, receipts and bank statements; the app reads them and
+> you check the result. Matching payments to invoices, exceptions and reports are **not built yet**.
 > See [docs/development-progress.md](docs/development-progress.md).
 
 ## What problem does it solve?
@@ -14,8 +14,8 @@ leave uncertain cases to a person.
 
 ## What makes it an AI application?
 
-A language model running on your own computer will read each document and extract its details (Phase 2).
-It never decides whether something is paid: fixed rules or a person do that.
+A language model running on your own computer reads invoices and receipts and extracts their details. Every value is
+checked against the document, and doubtful ones are shown to a person. The model never decides whether something is paid: fixed rules or a person do that.
 
 ## Architecture
 
@@ -24,7 +24,7 @@ See [docs/architecture.md](docs/architecture.md) for diagrams and
 
 ```
 Laptop or phone browser → Frontend :3000 → Backend 127.0.0.1:8000 → SQLite and file store
-                                                                  → Ollama (from Phase 2)
+                                                                  → Ollama (local AI)
 ```
 
 ## Features available now
@@ -32,22 +32,30 @@ Laptop or phone browser → Frontend :3000 → Backend 127.0.0.1:8000 → SQLite
 - First-run setup, login, and three roles: admin, reviewer, viewer
 - Batches with a currency and an optional period; closed batches are read-only
 - PDF, PNG, JPG, XLSX and CSV upload with content checks and duplicate detection
+- Text recognition for scans and photos (PaddleOCR, or Tesseract)
+- Extraction of invoice and receipt details by a local AI model, and of bank transactions by fixed rules
+- Review page: the document beside its values, with doubtful ones marked, to correct and verify
+- Column matching for spreadsheets the app does not recognise
+- Live progress, and automatic retries when the AI model is not available
 - Tamper-evident log of every change
 - Layouts for desktop and phone
 
 ## Technologies
 
-React, TypeScript, Vite, Tailwind CSS · Python, FastAPI, SQLAlchemy, Alembic, SQLite · Pytest, Vitest, Playwright
+React, TypeScript, Vite, Tailwind CSS · Python, FastAPI, SQLAlchemy, Alembic, SQLite · Ollama (Qwen 2.5), PaddleOCR, Tesseract · Pytest, Vitest, Playwright
 
 ## Install (Windows 10/11)
 
-You need [Python 3.11+](https://www.python.org/downloads/) and [Node.js 22.22+ or 24.15+](https://nodejs.org/). In PowerShell, from this folder:
+You need [Python 3.11+](https://www.python.org/downloads/) and [Node.js 22.22+ or 24.15+](https://nodejs.org/), and
+[Ollama](https://ollama.com/download) with its model (about 4.7 GB): `ollama pull qwen2.5:7b`. A graphics card with
+8 GB makes reading much faster; without one an invoice can take minutes. In PowerShell, from this folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
-On macOS or Linux: `make setup`.
+This also installs PaddleOCR (about 1 GB). Add `-SkipOcr` to leave it out; scans then need
+[Tesseract](https://github.com/UB-Mannheim/tesseract/wiki). On macOS or Linux: `make setup`.
 
 ## Run
 
@@ -57,6 +65,9 @@ powershell -ExecutionPolicy Bypass -File scripts\dev.ps1
 
 Open <http://localhost:3000> and create the admin account. On macOS or Linux run `make dev-backend` and
 `make dev-frontend` in two terminals.
+
+To try it, create a batch in USD and upload the invented documents from [sample-data/](sample-data/).
+The spreadsheet asks you to confirm its columns, because it does not say which sign means money going out.
 
 Run all checks with `scripts\check.ps1` (add `-E2E` for browser tests), or `make lint test e2e`.
 
@@ -74,7 +85,8 @@ None yet. Results will be published only after the real evaluation run in Phase 
 
 ## Known limitations
 
-- Uploaded documents are stored but not processed yet.
+- Documents are read but not matched to payments yet.
+- English documents with a decimal point only; one invoice per file.
 - Traffic on the local network is unencrypted HTTP.
 - The Docker files have not been tested yet.
 

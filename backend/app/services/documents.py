@@ -13,13 +13,31 @@ from app.errors import ApiError, ErrorCode, ErrorDetail, invalid_field, not_foun
 from app.models import Batch, BatchStatus, DocStatus, DocType, DocTypeSource, Document
 from app.repositories import audit as audit_repository
 from app.repositories import documents as repository
+from app.repositories import jobs as job_repository
+from app.repositories import records
 from app.repositories.paging import PageRequest
-from app.schemas.common import Page, UserRef
-from app.schemas.document import AcceptedFile, DocumentOut, RejectedFile, UploadResult
+from app.schemas.common import Page
+from app.schemas.document import (
+    AcceptedFile,
+    DocumentDetail,
+    DocumentOut,
+    PageTextOut,
+    RejectedFile,
+    RunOut,
+    TechnicalDetail,
+    UploadResult,
+)
 from app.services import audit
 from app.services.audit import Action, Actor, EntityType
-from app.services.batches import get_or_404, require_not_closed
+from app.services.batches import get_or_404 as get_batch
+from app.services.batches import require_not_closed
+from app.services.document_access import get_or_404
+from app.services.document_views import document_detail, document_out
+from app.services.events import Change, EventHub
 from app.services.file_store import FileStore
+from app.services.file_validation import SPREADSHEET_MIME_TYPES
+from app.services.job_queue import JobQueue
+from app.services.record_fields import RECORD_TYPES
 from app.services.upload_receiver import ReceivedFile, ReceivedForm
 from app.timeutil import utc_now
 
@@ -51,24 +69,6 @@ def _snapshot(document: Document) -> dict[str, Any]:
     }
 
 
-def _to_schema(document: Document) -> DocumentOut:
-    return DocumentOut(
-        id=document.id,
-        batch_id=document.batch_id,
-        doc_type=DocType(document.doc_type),
-        doc_type_source=DocTypeSource(document.doc_type_source),
-        original_filename=document.original_filename,
-        mime_type=document.mime_type,
-        file_size_bytes=document.file_size_bytes,
-        page_count=document.page_count,
-        status=DocStatus(document.status),
-        error_code=document.error_code,
-        error_message=document.error_message,
-        uploaded_by=UserRef.model_validate(document.uploader),
-        uploaded_at=document.uploaded_at,
-    )
-
-
 def _parse_doc_type(value: str) -> tuple[DocType, DocTypeSource]:
     if value == AUTO:
         return DocType.UNKNOWN, DocTypeSource.AUTO
@@ -80,7 +80,8 @@ def _parse_doc_type(value: str) -> tuple[DocType, DocTypeSource]:
 
 def _require_open(batch: Batch) -> None:
     require_not_closed(batch)
-    if batch.status != BatchStatus.OPEN:
+    # Also while it is PROCESSING: files arrive one request at a time (contract, section 3).
+    if batch.status not in {BatchStatus.OPEN, BatchStatus.PROCESSING}:
         raise ApiError(
             ErrorCode.INVALID_STATE_TRANSITION, "Files can only be added while the batch is open."
         )
@@ -88,10 +89,19 @@ def _require_open(batch: Batch) -> None:
 
 class DocumentService:
     def __init__(
-        self, db: Database, files: FileStore, *, max_pdf_pages: int, max_files_per_batch: int
+        self,
+        db: Database,
+        files: FileStore,
+        queue: JobQueue,
+        events: EventHub,
+        *,
+        max_pdf_pages: int,
+        max_files_per_batch: int,
     ) -> None:
         self._db = db
         self._files = files
+        self._queue = queue
+        self._events = events
         self._max_pdf_pages = max_pdf_pages
         self._max_files_per_batch = max_files_per_batch
 
@@ -100,7 +110,7 @@ class DocumentService:
     def require_uploadable(self, batch_id: int) -> None:
         """Fail early, before a large body is received. Checked again for every file."""
         with self._db.read() as session:
-            _require_open(get_or_404(session, batch_id))
+            _require_open(get_batch(session, batch_id))
 
     def ingest(self, actor: Actor, batch_id: int, form: ReceivedForm) -> UploadResult:
         """Store each file in its own transaction, so that one bad file does not undo the rest."""
@@ -140,6 +150,11 @@ class DocumentService:
             raise file.rejection
         if file.kind is None or file.path is None:
             raise AssertionError("A received file has either a rejection or content.")
+        if file.kind.mime_type in SPREADSHEET_MIME_TYPES and doc_type in RECORD_TYPES:
+            raise ApiError(
+                ErrorCode.UNSUPPORTED_FILE_TYPE,
+                "A spreadsheet can only be a bank statement or a transaction listing.",
+            )
         page_count = file.kind.check(file.path, self._max_pdf_pages)
 
         placed: str | None = None
@@ -168,6 +183,7 @@ class DocumentService:
                 )
                 session.add(document)
                 session.flush()
+                job_id = self._queue.enqueue(session, document).id
                 audit.record(
                     session,
                     actor,
@@ -188,12 +204,12 @@ class DocumentService:
         return AcceptedFile(
             document_id=document_id,
             filename=file.filename,
-            status=DocStatus.UPLOADED,
-            job_id=None,
+            status=DocStatus.QUEUED,
+            job_id=job_id,
         )
 
     def _require_room(self, session: Session, batch_id: int, sha256: str) -> None:
-        _require_open(get_or_404(session, batch_id))
+        _require_open(get_batch(session, batch_id))
         existing = repository.find_by_hash(session, batch_id, sha256)
         if existing is not None:
             raise ApiError(
@@ -218,24 +234,45 @@ class DocumentService:
         filename_contains: str,
     ) -> Page[DocumentOut]:
         with self._db.read() as session:
-            get_or_404(session, batch_id)
+            get_batch(session, batch_id)
+            jobs = job_repository.active_by_document(session, batch_id)
             documents, total = repository.list_page(
                 session, batch_id, paging, doc_type, status, filename_contains
             )
             return Page[DocumentOut](
-                items=[_to_schema(document) for document in documents],
+                items=[document_out(document, jobs.get(document.id)) for document in documents],
                 page=paging.page,
                 page_size=paging.page_size,
                 total=total,
             )
 
-    def get_document(self, document_id: int) -> DocumentOut:
+    def get_document(self, document_id: int) -> DocumentDetail:
         with self._db.read() as session:
-            return _to_schema(_get_or_404(session, document_id))
+            return document_detail(session, get_or_404(session, document_id))
+
+    def get_technical(self, document_id: int) -> TechnicalDetail:
+        with self._db.read() as session:
+            get_or_404(session, document_id)
+            return TechnicalDetail(
+                pages=[
+                    PageTextOut(number=number, text=text)
+                    for number, text in records.page_texts(session, document_id)
+                ],
+                runs=[RunOut.model_validate(run) for run in records.runs(session, document_id)],
+            )
+
+    def get_page_image(self, document_id: int, number: int) -> Path:
+        with self._db.read() as session:
+            get_or_404(session, document_id)
+            stored_path = records.page_image_path(session, document_id, number)
+            path = self._files.locate(stored_path) if stored_path else None
+            if path is None:
+                raise not_found("Page image")
+            return path
 
     def get_file(self, document_id: int) -> DocumentFile:
         with self._db.read() as session:
-            document = _get_or_404(session, document_id)
+            document = get_or_404(session, document_id)
             path = self._files.locate(document.stored_path)
             if path is None:
                 logger.error("stored_file_missing", extra={"document_id": document_id})
@@ -246,11 +283,17 @@ class DocumentService:
 
     def delete_document(self, actor: Actor, document_id: int) -> None:
         with self._files.removal() as removal, self._db.write() as session:
-            document = _get_or_404(session, document_id)
+            document = get_or_404(session, document_id)
             batch_id = document.batch_id
-            require_not_closed(get_or_404(session, batch_id))
+            require_not_closed(get_batch(session, batch_id))
+            self._queue.require_not_running(session, document)
             before = _snapshot(document)
+            self._queue.cancel_queued(session, document)
+            records.delete_records(session, [document_id])
             session.delete(document)
+            session.flush()
+            self._queue.refresh_batch(session, batch_id)
+            self._events.announce(session, Change(batch_id))
             audit.record(
                 session,
                 actor,
@@ -271,13 +314,8 @@ class DocumentService:
                 return session.get(Batch if len(ids) == 1 else Document, ids[-1]) is not None
 
             self._files.recover(row_exists)
-
-
-def _get_or_404(session: Session, document_id: int) -> Document:
-    document = repository.get(session, document_id)
-    if document is None:
-        raise not_found("Document")
-    return document
+            used = {path.rpartition("/")[0] for path in records.all_image_paths(session)}
+            self._files.remove_unused_pages(used)
 
 
 def _all_rejected(rejections: list[tuple[str, ApiError]]) -> ApiError:

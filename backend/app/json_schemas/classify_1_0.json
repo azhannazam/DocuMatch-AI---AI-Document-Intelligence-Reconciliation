@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kind of document, schema version 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_type"
+  ],
+  "properties": {
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "INVOICE",
+        "RECEIPT",
+        "BANK_STATEMENT",
+        "UNKNOWN"
+      ]
+    }
+  }
+}

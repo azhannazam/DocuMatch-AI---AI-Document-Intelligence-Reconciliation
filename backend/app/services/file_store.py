@@ -5,7 +5,7 @@ import re
 import shutil
 import time
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Collection, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -17,6 +17,7 @@ _FILES = "files"
 _TRASH_PREFIX = "trash"
 _TRASH_NAME = re.compile(rf"{_TRASH_PREFIX}-(\d+(?:-\d+)?)-[0-9a-f]{{32}}")
 _UPLOAD_PREFIX = "upload"
+_PAGES_PREFIX = "pages"
 _ABANDONED_AFTER_SECONDS = 24 * 3600
 _RENAME_ATTEMPTS = 5
 _RENAME_DELAY_SECONDS = 0.05
@@ -67,6 +68,33 @@ class Removal:
             shutil.rmtree(trash, ignore_errors=True)
 
 
+class PageSwap:
+    """New page images that take the place of a document's old ones."""
+
+    def __init__(self, root: Path, document_dir: Path) -> None:
+        self._root = root
+        self._document_dir = document_dir
+        self._placed: Path | None = None
+
+    def place(self, workspace: Path) -> str:
+        """Move the images in and return their directory, relative to the data directory."""
+        target = self._document_dir / workspace.name
+        _rename(workspace, target)
+        self._placed = target
+        return target.relative_to(self._root).as_posix()
+
+    def undo(self) -> None:
+        if self._placed is not None:
+            shutil.rmtree(self._placed, ignore_errors=True)
+
+    def finish(self) -> None:
+        if self._placed is None:
+            return
+        for directory in self._document_dir.glob(f"{_PAGES_PREFIX}-*"):
+            if directory != self._placed:
+                shutil.rmtree(directory, ignore_errors=True)
+
+
 class FileStore:
     def __init__(self, data_dir: Path) -> None:
         self._root = data_dir.resolve()
@@ -107,6 +135,39 @@ class FileStore:
         path = (self._root / stored_path).resolve()
         return path if path.is_relative_to(self.files_dir) and path.is_file() else None
 
+    # --- Page images ---
+
+    @contextmanager
+    def page_workspace(self) -> Iterator[Path]:
+        """An empty directory for new page images, removed afterwards unless it was placed."""
+        directory = self.temp_dir / f"{_PAGES_PREFIX}-{uuid.uuid4().hex}"
+        directory.mkdir()
+        try:
+            yield directory
+        finally:
+            shutil.rmtree(directory, ignore_errors=True)
+
+    @contextmanager
+    def page_swap(self, batch_id: int, document_id: int) -> Iterator[PageSwap]:
+        """Replace a document's page images together with its rows.
+
+        Wrap this around the write transaction. Old images disappear once it has committed, new
+        ones if it fails.
+        """
+        swap = PageSwap(self._root, self.document_dir(batch_id, document_id))
+        try:
+            yield swap
+        except BaseException:
+            swap.undo()
+            raise
+        swap.finish()
+
+    def remove_unused_pages(self, used: Collection[str]) -> None:
+        """Clear up after a crash. ``used`` holds the page directories that rows refer to."""
+        for directory in self.files_dir.glob(f"*/*/{_PAGES_PREFIX}-*"):
+            if directory.relative_to(self._root).as_posix() not in used:
+                shutil.rmtree(directory, ignore_errors=True)
+
     @contextmanager
     def removal(self) -> Iterator[Removal]:
         """Delete directories together with their rows.
@@ -139,6 +200,8 @@ class FileStore:
                     _rename(path, original)
                 else:
                     shutil.rmtree(path, ignore_errors=True)
+            elif path.name.startswith(_PAGES_PREFIX):
+                shutil.rmtree(path, ignore_errors=True)
             elif (
                 path.name.startswith(_UPLOAD_PREFIX)
                 and time.time() - path.stat().st_mtime > _ABANDONED_AFTER_SECONDS

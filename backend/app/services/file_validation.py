@@ -16,6 +16,10 @@ from PIL import Image
 
 from app.errors import ApiError, ErrorCode
 
+CSV_MIME = "text/csv"
+XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+SPREADSHEET_MIME_TYPES = {CSV_MIME, XLSX_MIME}
+
 MAX_FILENAME_LENGTH = 200
 MAX_IMAGE_PIXELS = 100_000_000
 MAX_XLSX_UNCOMPRESSED_BYTES = 200 * 1024 * 1024
@@ -246,10 +250,6 @@ _KINDS = {
     ),
     ".jpg": _JPEG,
     ".jpeg": _JPEG,
-    ".xlsx": FileKind(
-        "xlsx",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        _check_xlsx,
-    ),
-    ".csv": FileKind("csv", "text/csv", _check_csv),
+    ".xlsx": FileKind("xlsx", XLSX_MIME, _check_xlsx),
+    ".csv": FileKind("csv", CSV_MIME, _check_csv),
 }

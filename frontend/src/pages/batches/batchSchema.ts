@@ -7,6 +7,7 @@ const batchFields = {
   name: z.string().trim().min(1, "Enter a name.").max(120, "Use at most 120 characters."),
   period_start: optionalDate,
   period_end: optionalDate,
+  date_order: z.enum(["", "DMY", "MDY"]).transform((value) => value || null),
 };
 
 type Period = { period_start: string | null; period_end: string | null };

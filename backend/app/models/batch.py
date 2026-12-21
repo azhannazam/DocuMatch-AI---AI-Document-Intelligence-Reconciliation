@@ -4,6 +4,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base, one_of
 from app.models.enums import BatchStatus
 from app.models.user import User
+from app.pipelines.types import DateOrder
 
 
 class Batch(Base):
@@ -12,6 +13,7 @@ class Batch(Base):
         CheckConstraint("length(currency) = 3"),
         CheckConstraint(one_of("status", BatchStatus)),
         CheckConstraint("period_start IS NULL OR period_end IS NULL OR period_start <= period_end"),
+        CheckConstraint(one_of("date_order", DateOrder)),
         Index("ix_batches_status", "status"),
     )
 
@@ -26,5 +28,7 @@ class Batch(Base):
     created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[str] = mapped_column(Text)
     closed_at: Mapped[str | None] = mapped_column(Text)
+    # How to read 03/04/2026. Unset sends such dates to review.
+    date_order: Mapped[str | None] = mapped_column(Text)
 
     creator: Mapped[User] = relationship(lazy="joined", innerjoin=True)

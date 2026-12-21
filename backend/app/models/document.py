@@ -1,4 +1,4 @@
-from sqlalchemy import REAL, CheckConstraint, ForeignKey, Index, Text, UniqueConstraint
+from sqlalchemy import REAL, CheckConstraint, ForeignKey, Index, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, one_of
@@ -45,5 +45,9 @@ class Document(Base):
     uploaded_at: Mapped[str] = mapped_column(Text)
     verified_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     verified_at: Mapped[str | None] = mapped_column(Text)
+    # Increases with every change to the document or its data, for optimistic locking.
+    version: Mapped[int] = mapped_column(default=1, server_default=text("1"))
+    # See app.services.review_notes.
+    issues_json: Mapped[str | None] = mapped_column(Text)
 
     uploader: Mapped[User] = relationship(lazy="joined", innerjoin=True, foreign_keys=[uploaded_by])

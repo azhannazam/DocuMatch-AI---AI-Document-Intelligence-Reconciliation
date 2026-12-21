@@ -58,11 +58,12 @@ def test_each_type_is_stored_and_served(
     response = upload(env.reviewer, batch, (name, content))
     assert response.status_code == 202, response.text
     assert response.json() == {
-        "accepted": [{"document_id": 1, "filename": name, "status": "UPLOADED", "job_id": None}],
+        "accepted": [{"document_id": 1, "filename": name, "status": "QUEUED", "job_id": 1}],
         "rejected": [],
     }
-    document = env.viewer.get("/documents/1").json()
+    document = env.viewer.get(f"/batches/{batch}/documents").json()["items"][0]
     assert document.pop("uploaded_at").endswith("Z")
+    assert document["job"].pop("run_after").endswith("Z")
     assert document == {
         "id": 1,
         "batch_id": batch,
@@ -72,10 +73,12 @@ def test_each_type_is_stored_and_served(
         "mime_type": mime,
         "file_size_bytes": len(content),
         "page_count": pages,
-        "status": "UPLOADED",
+        "status": "QUEUED",
         "error_code": None,
         "error_message": None,
         "uploaded_by": {"id": 2, "display_name": "Reviewer User"},
+        "version": 1,
+        "job": {"id": 1, "status": "QUEUED", "progress": 0, "attempts": 0, "last_error": None},
     }
     sha256 = hashlib.sha256(content).hexdigest()
     stored = env.data_dir / "files" / str(batch) / "1" / f"{sha256}.{extension}"
@@ -250,6 +253,13 @@ def test_chosen_type_is_kept(env: Env, batch: int) -> None:
         assert error["details"][0]["field"] == "doc_type"
 
 
+def test_spreadsheets_cannot_be_invoices(env: Env, batch: int) -> None:
+    for doc_type in ("INVOICE", "RECEIPT"):
+        response = upload(env.reviewer, batch, ("a.csv", b"a,b"), doc_type=doc_type)
+        assert_error(response, 400, "UNSUPPORTED_FILE_TYPE")
+    assert_nothing_stored(env, batch)
+
+
 def part(disposition: str, content: str = "a,b") -> bytes:
     return f"--x\r\nContent-Disposition: form-data; {disposition}\r\n\r\n{content}\r\n".encode()
 
@@ -417,11 +427,11 @@ def test_list_filters(env: Env, batch: int) -> None:
     assert names(doc_type="INVOICE") == ["inv_1.pdf"]
     assert names(doc_type="UNKNOWN") == ["scan 50%.png"]
     assert names(status="FAILED") == []
-    assert names(status="UPLOADED", page=2, page_size=1) == ["invX1.csv"]
+    assert names(status="QUEUED", page=2, page_size=1) == ["invX1.csv"]
 
     documents = env.viewer.get(f"/batches/{batch}").json()["documents"]
     assert documents == {
         "total": 3,
         "by_type": {"INVOICE": 1, "BANK_STATEMENT": 1, "UNKNOWN": 1},
-        "by_status": {"UPLOADED": 3},
+        "by_status": {"QUEUED": 3},
     }

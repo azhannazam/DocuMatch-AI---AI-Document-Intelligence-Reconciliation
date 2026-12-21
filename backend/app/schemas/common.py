@@ -13,11 +13,15 @@ _JOINERS = "\u200c\u200d"
 _FORBIDDEN_CATEGORIES = {"Cc", "Cf", "Cs", "Zl", "Zp"}
 
 
-def _no_control_characters(value: str) -> str:
-    if any(
+def has_unprintable_characters(value: str) -> bool:
+    return any(
         unicodedata.category(char) in _FORBIDDEN_CATEGORIES and char not in _JOINERS
         for char in value
-    ):
+    )
+
+
+def _no_control_characters(value: str) -> str:
+    if has_unprintable_characters(value):
         raise ValueError("must not contain control characters or line breaks")
     if value and not value.strip(_JOINERS):
         raise ValueError("must contain visible text")

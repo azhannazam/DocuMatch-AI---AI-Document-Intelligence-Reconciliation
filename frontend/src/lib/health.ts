@@ -26,7 +26,7 @@ export function describeHealth(health: Health | null): HealthSummary {
     return {
       tone: "warn",
       label: "Limited",
-      explanation: `Batches and uploads work normally. AI features need Ollama. ${reason}`,
+      explanation: `Uploads and corrections work normally, but invoices and receipts cannot be read. ${reason}`,
     };
   }
   return { tone: "ok", label: "Ready", explanation: "The server, Ollama and the model are ready." };

@@ -110,6 +110,7 @@ it("creates a batch and opens it", async () => {
     currency: "EUR",
     period_start: null,
     period_end: null,
+    date_order: null,
   });
 });
 

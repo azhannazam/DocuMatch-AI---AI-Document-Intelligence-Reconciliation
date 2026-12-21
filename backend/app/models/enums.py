@@ -59,3 +59,27 @@ class JobStatus(StrEnum):
     SUCCEEDED = "SUCCEEDED"
     FAILED = "FAILED"
     CANCELLED = "CANCELLED"
+
+
+class TransactionSource(StrEnum):
+    BANK_STATEMENT = "BANK_STATEMENT"
+    TRANSACTION_LISTING = "TRANSACTION_LISTING"
+
+
+class Direction(StrEnum):
+    DEBIT = "DEBIT"
+    CREDIT = "CREDIT"
+
+
+class ReconciliationStatus(StrEnum):
+    UNMATCHED = "UNMATCHED"
+    SUGGESTED = "SUGGESTED"
+    PARTIALLY_MATCHED = "PARTIALLY_MATCHED"
+    RECONCILED = "RECONCILED"
+    EXCLUDED = "EXCLUDED"
+
+
+class EntityKind(StrEnum):
+    INVOICE = "INVOICE"
+    RECEIPT = "RECEIPT"
+    BANK_TRANSACTION = "BANK_TRANSACTION"

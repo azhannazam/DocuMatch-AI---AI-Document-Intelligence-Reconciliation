@@ -135,6 +135,13 @@ class UserService:
                     return CurrentUser(UserOut.model_validate(user), renewed)
         raise ApiError(ErrorCode.NOT_AUTHENTICATED, "Please log in.")
 
+    def is_logged_in(self, cookie: str | None) -> bool:
+        try:
+            self.authenticate(cookie)
+        except ApiError:
+            return False
+        return True
+
     def _with_token(self, user: User) -> UserWithToken:
         return UserWithToken(
             UserOut.model_validate(user), self._sessions.issue(user.id, user.password_hash)

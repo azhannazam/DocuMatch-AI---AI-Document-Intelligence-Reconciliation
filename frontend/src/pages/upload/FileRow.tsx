@@ -1,8 +1,10 @@
 import { X } from "lucide-react";
+import { Link } from "react-router";
 import type { UploadDocType } from "../../api/types";
 import { iconButtonClass } from "../../components/buttonStyles";
 import { cx } from "../../components/cx";
 import { control } from "../../components/Field";
+import { ProgressBar } from "../../components/ProgressBar";
 import { StatusChip } from "../../components/StatusChip";
 import { formatSize } from "../../lib/format";
 import { entries, uploadDocType } from "../../lib/labels";
@@ -17,12 +19,23 @@ type FileRowProps = {
 };
 
 export function FileRow({ item, onType, onRemove }: FileRowProps) {
-  const { file, state, progress, message, docType } = item;
+  const { file, state, progress, message, docType, documentId } = item;
   const editable = state === "ready" || state === "failed";
   return (
     <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-lg border border-line bg-surface py-2 pr-2 pl-3.5 md:grid-cols-[1fr_12rem_8rem_auto]">
       <div className="min-w-0">
-        <p className="font-medium wrap-anywhere">{file.name}</p>
+        <p className="font-medium wrap-anywhere">
+          {documentId === null ? (
+            file.name
+          ) : (
+            <Link
+              to={`/documents/${documentId}`}
+              className="text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5"
+            >
+              {file.name}
+            </Link>
+          )}
+        </p>
         <p className="text-sm text-muted">{formatSize(file.size)}</p>
         {message && <p className="text-sm text-bad">{message}</p>}
       </div>
@@ -54,11 +67,7 @@ export function FileRow({ item, onType, onRemove }: FileRowProps) {
         {state === "queued" && <span className="text-muted">Waiting</span>}
         {state === "uploading" && (
           <div className="flex items-center gap-2">
-            <progress
-              aria-label={`Progress of ${file.name}`}
-              value={progress}
-              className="h-1.5 min-w-0 flex-1 appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-accent [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:bg-accent"
-            />
+            <ProgressBar label={`Progress of ${file.name}`} value={progress} className="flex-1" />
             <span className="shrink-0 text-sm">
               {progress < 1 ? `${Math.round(progress * 100)}%` : "Checking"}
             </span>

@@ -6,7 +6,7 @@ from app.models.enums import JobStatus, JobType
 
 
 class Job(Base):
-    """Background work. Nothing creates jobs until the Phase 2 worker exists."""
+    """Background work. ``payload_json`` of PROCESS_DOCUMENT holds the document id."""
 
     __tablename__ = "jobs"
     __table_args__ = (

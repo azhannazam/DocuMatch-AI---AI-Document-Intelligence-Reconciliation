@@ -19,6 +19,10 @@ def count_in_batch(session: Session, batch_id: int) -> int:
     return session.scalar(select(func.count()).where(Document.batch_id == batch_id)) or 0
 
 
+def ids_in_batch(session: Session, batch_id: int) -> list[int]:
+    return list(session.scalars(select(Document.id).where(Document.batch_id == batch_id)))
+
+
 def list_page(
     session: Session,
     batch_id: int,

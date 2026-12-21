@@ -1,5 +1,7 @@
+import ssl
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import timedelta
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -12,6 +14,8 @@ from fastapi.testclient import TestClient
 from app import security
 from app.container import Container
 from app.main import create_app
+from app.services.processing import Engines
+from fakes import FakeExtractor, FakeReader
 from support import PASSWORD, make_settings, new_client
 
 
@@ -24,11 +28,25 @@ class Env:
     admin: TestClient
     reviewer: TestClient
     viewer: TestClient
+    reader: FakeReader = field(default_factory=FakeReader)
+    extractor: FakeExtractor = field(default_factory=FakeExtractor)
 
     @property
     def services(self) -> Container:
         container: Container = self.app.state.container
         return container
+
+    def run_jobs(self) -> int:
+        """Process everything that is due, in this thread. Returns the number of jobs run."""
+        count = 0
+        while self.services.worker.run_one():
+            count += 1
+        return count
+
+    def advance(self, seconds: float) -> None:
+        """Move the job queue's clock forward and stop it there, so slow tests see the same time."""
+        now = self.services.queue.clock() + timedelta(seconds=seconds)
+        self.services.queue.clock = lambda: now
 
     def anonymous(self) -> TestClient:
         return new_client(self.app)
@@ -49,10 +67,15 @@ def run_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[RunApp]
     # Real parameters are covered in unit/test_security.py. Here they would only cost minutes.
     cheap = partial(PasswordHasher, time_cost=1, memory_cost=8, parallelism=1)
     monkeypatch.setattr(security, "PasswordHasher", cheap)
+    # Nothing here uses HTTPS, and reading the certificates takes longer than most tests.
+    empty = partial(ssl.SSLContext, ssl.PROTOCOL_TLS_CLIENT)
+    monkeypatch.setattr(ssl, "create_default_context", lambda **_: empty())
     running: list[TestClient] = []
 
     def start(**settings: Any) -> FastAPI:
-        app = create_app(make_settings(settings.pop("data_dir", tmp_path / "data"), **settings))
+        engines = settings.pop("engines", None) or Engines(FakeReader(), FakeExtractor())
+        data_dir = settings.pop("data_dir", tmp_path / "data")
+        app = create_app(make_settings(data_dir, **settings), engines)
         client = TestClient(app)
         client.__enter__()
         running.append(client)
@@ -75,7 +98,8 @@ MakeEnv = Callable[..., Env]
 @pytest.fixture
 def make_env(run_app: RunApp, tmp_path: Path) -> MakeEnv:
     def make(**settings: Any) -> Env:
-        app = run_app(**settings)
+        reader, extractor = FakeReader(), FakeExtractor()
+        app = run_app(engines=Engines(reader, extractor), **settings)
         admin = new_client(app)
         response = admin.post(
             "/setup/admin",
@@ -93,7 +117,7 @@ def make_env(run_app: RunApp, tmp_path: Path) -> MakeEnv:
                 },
             )
             assert created.status_code == 201, created.text
-        env = Env(app, tmp_path / "data", admin, admin, admin)
+        env = Env(app, tmp_path / "data", admin, admin, admin, reader, extractor)
         env.reviewer = env.login("reviewer")
         env.viewer = env.login("viewer")
         return env

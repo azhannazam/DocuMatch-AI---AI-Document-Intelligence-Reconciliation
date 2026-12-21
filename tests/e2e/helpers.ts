@@ -16,9 +16,10 @@ export async function expectNoHorizontalScroll(page: Page) {
   expect(overflow, `horizontal overflow on ${page.url()}`).toBeLessThanOrEqual(0);
 }
 
-/** A valid one-page PDF. `text` makes the bytes, and therefore the hash, unique. */
-export function makePdf(text: string): Buffer {
-  const stream = `BT /F1 18 Tf 72 720 Td (${text}) Tj ET`;
+/** A valid one-page PDF. The text also makes its hash unique. */
+export function makePdf(text: string | string[]): Buffer {
+  const lines = [text].flat().map((line) => `(${line}) Tj 0 -28 Td`);
+  const stream = `BT /F1 18 Tf 72 720 Td ${lines.join(" ")} ET`;
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",

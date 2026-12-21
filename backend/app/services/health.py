@@ -1,4 +1,3 @@
-import importlib.util
 import logging
 import os
 import shutil
@@ -8,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.clients.ollama import OllamaClient
 from app.db import Database
+from app.pipelines.ocr import PaddleEngine
 from app.repositories import users
 from app.schemas.system import Health, OcrAvailability
 
@@ -24,9 +24,9 @@ def find_tesseract() -> Path | None:
 
 
 def ocr_availability() -> OcrAvailability:
+    """Which engines can really read a page now: PaddleOCR also needs its models on this disk."""
     return OcrAvailability(
-        paddleocr=importlib.util.find_spec("paddleocr") is not None,
-        tesseract=find_tesseract() is not None,
+        paddleocr=PaddleEngine().available(), tesseract=find_tesseract() is not None
     )
 
 

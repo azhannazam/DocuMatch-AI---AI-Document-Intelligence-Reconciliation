@@ -15,11 +15,13 @@ import { ErrorBanner } from "../../components/ErrorBanner";
 import { Loading } from "../../components/Loading";
 import { Notice } from "../../components/Notice";
 import { PageHeader, PrimaryAction } from "../../components/Page";
+import { ProgressBar } from "../../components/ProgressBar";
 import { BatchStatusChip } from "../../components/StatusChip";
 import { useToast } from "../../components/toastContext";
 import { usePermissions } from "../../components/userContext";
 import { formatDateTime, formatPeriod, plural } from "../../lib/format";
 import { docStatus, docType, entries } from "../../lib/labels";
+import { countRunning } from "../../lib/processing";
 import { EditBatchDialog } from "./EditBatchDialog";
 
 export function BatchOverviewPage() {
@@ -77,6 +79,8 @@ function BatchOverview({ batch }: { batch: BatchDetail }) {
         {batch.closed_at && <Fact label="Closed">{formatDateTime(batch.closed_at)}</Fact>}
       </dl>
 
+      {total > 0 && <Processing batch={batch} />}
+
       {total === 0 ? (
         <EmptyState title="No documents in this batch">
           {can.change && "Upload invoices, receipts, bank statements or transaction listings."}
@@ -116,6 +120,69 @@ function BatchOverview({ batch }: { batch: BatchDetail }) {
   );
 }
 
+/** How far processing is, and what waits for a person. */
+function Processing({ batch }: { batch: BatchDetail }) {
+  const { total, by_status: byStatus } = batch.documents;
+  const running = countRunning(byStatus);
+  const review = byStatus.NEEDS_REVIEW ?? 0;
+  const { data } = useDocuments(
+    batch.id,
+    { page: 1, page_size: 1, status: "NEEDS_REVIEW" },
+    review > 0,
+  );
+  const first = review > 0 ? data?.items[0] : undefined;
+  const waiting = [
+    { status: "NEEDS_REVIEW", text: "to review", count: review },
+    { status: "MAPPING_REQUIRED", text: "with unclear columns", count: byStatus.MAPPING_REQUIRED },
+    { status: "FAILED", text: "failed", count: byStatus.FAILED },
+  ].filter(({ count }) => count);
+
+  if (running === 0 && waiting.length === 0) return null;
+  return (
+    <section
+      aria-label="Progress"
+      className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-4 py-3.5"
+    >
+      {running > 0 && (
+        <div className="flex flex-col gap-1.5">
+          <p>
+            <span className="font-semibold">Reading documents</span>: {total - running} of {total}{" "}
+            done
+          </p>
+          <ProgressBar
+            label="Documents processed"
+            value={(total - running) / total}
+            className="w-full"
+          />
+        </div>
+      )}
+      {waiting.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="flex flex-wrap items-center gap-x-5 max-md:gap-y-1">
+            {waiting.map(({ status, text, count }) => (
+              <Link
+                key={status}
+                to={`/batches/${batch.id}/documents?status=${status}`}
+                className="inline-flex min-h-9 items-center gap-1 text-accent underline underline-offset-2 max-md:min-h-11"
+              >
+                <span className="font-semibold">{count}</span> {text}
+              </Link>
+            ))}
+          </p>
+          {first && (
+            <Link
+              to={`/documents/${first.id}`}
+              className={buttonClass("secondary", "max-sm:w-full")}
+            >
+              Review first document
+            </Link>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
@@ -150,9 +217,6 @@ function LatestDocuments({ batch }: { batch: BatchDetail }) {
           rowKey={(document) => document.id}
         />
       )}
-      <p className="text-sm text-muted">
-        Files are stored as they are. Reading and matching them is not available yet.
-      </p>
     </section>
   );
 }

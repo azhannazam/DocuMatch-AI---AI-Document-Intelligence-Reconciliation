@@ -3,9 +3,9 @@ import { useCallback, useState } from "react";
 import { Link } from "react-router";
 import { errorMessage } from "../api/client";
 import { useBatch, useBatches } from "../api/hooks";
-import { useCurrentBatch } from "../lib/route";
 import { cx } from "./cx";
 import { SearchField } from "./FilterBar";
+import { useCurrentBatch } from "./navigation";
 import { usePopover } from "./usePopover";
 
 const itemClass =

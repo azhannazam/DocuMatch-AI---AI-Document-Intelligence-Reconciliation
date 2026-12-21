@@ -5,7 +5,8 @@ PY := $(if $(wildcard backend/.venv/Scripts/python.exe),.venv/Scripts/python.exe
 
 setup:
 	cd backend && (test -d .venv || python3 -m venv .venv)
-	cd backend && $$(ls .venv/bin/python .venv/Scripts/python.exe 2>/dev/null | head -1) -m pip install -e ".[dev]"
+	cd backend && $$(ls .venv/bin/python .venv/Scripts/python.exe 2>/dev/null | head -1) -m pip install -e ".[dev,ocr]"
+	cd backend && $(PY) ../scripts/download_models.py
 	test -f .env || cp .env.example .env
 	cd frontend && npm ci
 	cd tests/e2e && npm ci

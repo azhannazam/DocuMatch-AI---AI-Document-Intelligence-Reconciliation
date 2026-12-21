@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { formatDate, formatDateTime, formatPeriod, formatSize, formatWait } from "./format";
+import {
+  formatAmount,
+  formatDate,
+  formatDateTime,
+  formatPeriod,
+  formatSize,
+  formatWait,
+} from "./format";
 
 describe("dates", () => {
   beforeEach(() => {
@@ -40,4 +47,15 @@ it.each([
 it("formats waiting times", () => {
   expect(formatWait(9)).toBe("9 s");
   expect(formatWait(605)).toBe("10 min 05 s");
+});
+
+it.each([
+  ["1080.00", "1,080.00"],
+  ["999.5", "999.5"],
+  ["-1234567.89", "−1,234,567.89"],
+  // More digits than a floating point number can hold.
+  ["12345678901234567.89", "12,345,678,901,234,567.89"],
+  ["about 10", "about 10"],
+])("writes the amount %s as %s", (value, text) => {
+  expect(formatAmount(value)).toBe(text);
 });

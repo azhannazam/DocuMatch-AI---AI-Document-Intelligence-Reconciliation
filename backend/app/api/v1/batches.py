@@ -1,9 +1,21 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
+from starlette.concurrency import run_in_threadpool
 
-from app.api.deps import AdminUser, Paging, ReviewerUser, RowId, Search, Services, ViewerUser
-from app.models import BatchStatus
+from app.api.deps import (
+    SESSION_COOKIE,
+    AdminUser,
+    Paging,
+    ReviewerUser,
+    RowId,
+    Search,
+    Services,
+    ViewerUser,
+)
+from app.api.event_stream import HEARTBEAT_SECONDS, EventStream
+from app.models import BatchStatus, Direction, TransactionSource
 from app.schemas.batch import BatchCreate, BatchDetail, BatchOut, BatchUpdate
 from app.schemas.common import Page
+from app.schemas.document import BatchTransactionOut, InvoiceOut, ReceiptOut
 
 router = APIRouter(prefix="/batches", tags=["batches"])
 
@@ -49,3 +61,48 @@ def reopen_batch(services: Services, current: AdminUser, batch_id: RowId) -> Bat
 @router.delete("/{batch_id}", status_code=204)
 def delete_batch(services: Services, current: AdminUser, batch_id: RowId) -> None:
     services.batches.delete_batch(current.actor, batch_id)
+
+
+@router.get("/{batch_id}/invoices")
+def list_invoices(
+    services: Services, _: ViewerUser, batch_id: RowId, paging: Paging, q: Search
+) -> Page[InvoiceOut]:
+    return services.records.invoices(batch_id, paging, q)
+
+
+@router.get("/{batch_id}/receipts")
+def list_receipts(
+    services: Services, _: ViewerUser, batch_id: RowId, paging: Paging, q: Search
+) -> Page[ReceiptOut]:
+    return services.records.receipts(batch_id, paging, q)
+
+
+@router.get("/{batch_id}/transactions")
+def list_transactions(
+    services: Services,
+    _: ViewerUser,
+    batch_id: RowId,
+    paging: Paging,
+    q: Search,
+    direction: Direction | None = None,
+    source_type: TransactionSource | None = None,
+) -> Page[BatchTransactionOut]:
+    return services.records.transactions(batch_id, paging, q, direction, source_type)
+
+
+@router.get(
+    "/{batch_id}/events",
+    status_code=200,
+    response_class=EventStream,
+    responses={200: {"content": {"text/event-stream": {}}, "description": "`change` events"}},
+)
+async def stream_events(
+    request: Request, services: Services, _: ViewerUser, batch_id: RowId
+) -> EventStream:
+    await run_in_threadpool(services.batches.require_exists, batch_id)
+    cookie = request.cookies.get(SESSION_COOKIE)
+
+    async def still_allowed() -> bool:
+        return await run_in_threadpool(services.users.is_logged_in, cookie)
+
+    return EventStream(services.events, batch_id, still_allowed, HEARTBEAT_SECONDS)

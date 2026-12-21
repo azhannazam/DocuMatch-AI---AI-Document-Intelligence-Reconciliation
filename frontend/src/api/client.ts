@@ -96,7 +96,7 @@ function reportIfUnauthorized(error: ApiError): void {
 }
 
 type RequestOptions = {
-  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   query?: Record<string, string | number | undefined>;
   signal?: AbortSignal;
@@ -205,4 +205,12 @@ export async function fetchHealth<T>(signal?: AbortSignal): Promise<T | null> {
 
 export function documentFileUrl(id: number, download = false): string {
   return `${API_BASE}/documents/${id}/file${download ? "?download=1" : ""}`;
+}
+
+export function pageImageUrl(id: number, page: number): string {
+  return `${API_BASE}/documents/${id}/pages/${page}/image`;
+}
+
+export function batchEventsUrl(batchId: number): string {
+  return `${API_BASE}/batches/${batchId}/events`;
 }

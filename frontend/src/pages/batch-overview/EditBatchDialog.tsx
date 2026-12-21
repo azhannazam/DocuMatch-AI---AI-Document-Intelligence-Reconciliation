@@ -9,6 +9,7 @@ import { Input } from "../../components/Field";
 import { useToast } from "../../components/toastContext";
 import { applyServerError } from "../../lib/forms";
 import { editBatchSchema } from "../batches/batchSchema";
+import { DateOrderSelect } from "../batches/DateOrderSelect";
 
 type EditBatchForm = z.input<typeof editBatchSchema>;
 
@@ -26,6 +27,7 @@ export function EditBatchDialog({ batch, onClose }: { batch: Batch; onClose: () 
       name: batch.name,
       period_start: batch.period_start ?? "",
       period_end: batch.period_end ?? "",
+      date_order: batch.date_order ?? "",
     },
   });
   const { errors, isSubmitting } = formState;
@@ -37,7 +39,9 @@ export function EditBatchDialog({ batch, onClose }: { batch: Batch; onClose: () 
       toast("Batch saved");
       onClose();
     } catch (error) {
-      setFormError(applyServerError(error, setError, ["name", "period_start", "period_end"]));
+      setFormError(
+        applyServerError(error, setError, ["name", "period_start", "period_end", "date_order"]),
+      );
     }
   });
 
@@ -70,6 +74,11 @@ export function EditBatchDialog({ batch, onClose }: { batch: Batch; onClose: () 
           {...register("period_end")}
         />
       </div>
+      <DateOrderSelect
+        hint="Day first reads it as 3 April, month first as 4 March. A change applies to files that are read from now on."
+        error={errors.date_order?.message}
+        {...register("date_order")}
+      />
     </FormDialog>
   );
 }

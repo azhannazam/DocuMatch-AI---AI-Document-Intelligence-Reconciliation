@@ -24,12 +24,12 @@ Records decisions, assumptions and every deviation from `Project_1_Technical_Spe
 
 **D2 – Uploaded documents stay `UPLOADED` with no job.** The spec's upload example returns `QUEUED` and a job
 id, but Phase 1 is storage and listing only. Creating jobs that nothing processes would show false progress.
-Phase 2 will queue new uploads and pick up documents still in `UPLOADED`.
+*Superseded in Phase 2:* uploads are now queued at once.
 
 **D3 – Unreadable PDFs are rejected at upload.** Counting pages requires opening the PDF, so corrupt and
 password-protected files are found immediately and rejected with `CORRUPT_FILE` (in the spec's 400 list).
-Spec row E2 instead describes a `FAILED` document plus an exception; that path will still exist in Phase 2 for
-files that open but fail later.
+Spec row E2 instead describes a `FAILED` document plus an exception; since Phase 2 that
+happens to files that open but fail later. The exception list itself is Phase 3.
 
 **D4 – The audit writer is built now, not in Phase 4.** `audit_log` requires hashes from the first row and
 spec 9.1 requires an entry in the same transaction as each change. Adding it later would leave a gap in the
@@ -84,7 +84,67 @@ is fetched at runtime (NFR-2).
 **D17 – Tailwind CSS 4** is configured in `frontend/src/styles/index.css`, so the spec's `tailwind.config.ts` does not
 exist.
 
-**Known minor limits, accepted for now:** name search ignores case only for A–Z (SQLite's `lower()`); an invalid
+## Phase 2 decisions
+
+**D18 – PaddleOCR runs without oneDNN.** PaddlePaddle 3.3.1's CPU acceleration fails on Windows with
+`NotImplementedError (onednn_instruction.cc)`. The mobile PP-OCRv5 models are used. PaddleOCR is an optional install
+(`pip install -e ".[ocr]"`) because it adds about 900 MB; Tesseract is the fallback. On a skewed test page PaddleOCR read
+every line correctly except one missing space, and Tesseract misread a house number.
+
+**D19 – Models are downloaded only by `scripts/download_models.py`.** At runtime OCR loads local files and never
+contacts a model host (NFR-2).
+
+**D20 – No OpenCV.** Deskewing and noise removal use Pillow and NumPy. The spec suggests OpenCV, but PaddleOCR
+installs its own OpenCV build and two builds overwrite each other's files.
+
+**D21 – Uploads are allowed while a batch is processing.** The spec requires `OPEN`, but also makes a batch
+`PROCESSING` while it has jobs, so the first of several files would block the others.
+
+**D22 – Every running job is requeued at startup**, not only those older than 10 minutes. One process runs all jobs, so
+anything still marked running was interrupted. A job is tried four times so that all three waits (5, 30 and 120 s)
+are used, and a file that crashes the application three times is given up.
+
+**D23 – Three columns were added to the spec's tables:** `documents.version` (two people editing, E17),
+`documents.issues_json` (what a reviewer should look at) and `batches.date_order` (how to read 03/04/2026, E13).
+
+**D24 – Boxes are stored as fractions of the page**, not pixels, so they fit any zoom level.
+
+**D25 – Review rule until Phase 3.** Confidence scores are Phase 3. Until then a document needs review when a critical
+field is empty or is not found in the document's text, or when something does not add up.
+
+**D26 – Values are checked, not trusted.** The model must quote the text it used. Dates are read again from that text,
+amounts must match a strict format, and each value is looked up on the page. In a first test the model answered
+`go.1080.00 USD` for a total of 1080.00.
+
+**D27 – Processing again replaces corrections.** The interface warns first, and the corrected values stay in the audit
+log.
+
+**D28 – The straightened page is stored, and boxes refer to it.** The spec rotates the boxes back onto the original scan,
+but on skewed statements that mixed up neighbouring lines. The original file is still available for download.
+
+**D29 – A value that is not found in the document is kept only if it is essential.** Essential values are shown as not
+found and send the document to review. Optional ones are dropped, with a note. A value recovered from a printed label
+instead of the model also carries a note.
+
+**D30 – Tests with the real models are separate.** `pytest -m llm` needs Ollama and PaddleOCR. The normal suite replays
+recorded answers, so it runs anywhere, including CI.
+
+**D31 – Data can be entered by hand** (`POST /documents/{id}/manual`) for documents that could not be read, so work goes on
+while Ollama is down (NFR-7). Statement rows can be added and deleted, because an unreadable row could otherwise never be
+completed. Both are additions to the spec's API and are recorded in the audit log.
+
+**D32 – Printed currencies are kept.** If an invoice, a receipt or a transaction is not in the batch's currency, the
+document needs review. The mixed-currency
+exception itself (E14) is Phase 3.
+
+**D33 – A value is accepted only if the document confirms it.** Independent testing showed that looking for contradictions
+is not enough. A total must stand at a label that says so, or follow from the printed subtotal and tax. Whether a payment
+goes in or out must follow from its column, a CR or DR mark, or the balances. Otherwise the document goes to review, or the
+app asks. One exception: when every amount in a list is negative, they are read as money going out.
+
+**Known minor limits, accepted for now:** amounts with a decimal comma (1.234,56) are refused and sent to review (Q7);
+long documents are cut to their first and last pages, with a note; an open live-update connection can outlast a session
+by up to 15 seconds, and a stolen cookie keeps working after logout (see D6); name search ignores case only for A–Z (SQLite's `lower()`); an invalid
 `Range` header on a file download returns a plain error instead of the JSON envelope; after a document is deleted,
 keyboard focus returns to the start of the page.
 
@@ -95,10 +155,8 @@ needs a copy of the latest hash kept elsewhere; to be decided in Phase 4.
 
 | Item | Phase | Reason |
 |---|---|---|
-| Job worker, SSE events, changing a document's type | 2 | Only meaningful with processing |
 | `GET/PUT /settings` | 3 | Defaults are seeded now; nothing reads them until matching exists |
 | Batch summary, open-exception counts | 3 | The tables do not exist yet. The UI does not show placeholder numbers |
-| Optimistic locking (E17) | 2 | The spec's tables have no version column; to be added with field editing |
 | Audit page, chain verification endpoint | 4 | Per the roadmap |
 | Docker verification and CI image build | 5 | Docker files exist but are untested |
 
@@ -112,8 +170,8 @@ Spec section 18 defaults are in force until the project owner says otherwise.
 | Q2 | The Excel listing is a second view of the same payments | Phases 2–3 |
 | Q3 | One currency per batch, fixed at creation, never converted | **Now**: currency cannot be edited |
 | Q4 | A receipt alone does not prove payment | Phase 3 |
-| Q5, Q6 | Credit notes and multi-invoice PDFs go to review | Phase 2 |
-| Q7 | English, decimal point | Phase 2 |
+| Q5, Q6 | Credit notes and multi-invoice PDFs go to review | **Now** |
+| Q7 | English, decimal point | **Now** |
 | Q8 | 16 GB RAM, no GPU. *This machine has a GPU, so extraction may be faster; to be measured* | Phase 2 |
 | Q9 | Several users, three roles | **Now** |
 | Q10, Q12 | Zero tolerance; auto-matches need no click | Phase 3 |

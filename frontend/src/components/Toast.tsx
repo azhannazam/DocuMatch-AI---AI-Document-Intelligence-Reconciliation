@@ -26,7 +26,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--tabbar)+var(--safe-bottom)+4.75rem)] z-50 flex flex-col items-center gap-2 md:right-6 md:bottom-6 md:left-auto md:items-end"
+        className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--tabbar)+var(--safe-bottom)+var(--toast-gap))] z-50 flex flex-col items-center gap-2 md:right-6 md:left-auto md:items-end"
       >
         {toasts.map(({ id, kind, message }) => {
           const Icon = kind === "error" ? CircleAlert : CircleCheck;
