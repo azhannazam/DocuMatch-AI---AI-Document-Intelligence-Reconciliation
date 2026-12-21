@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans/wght.css";
+
+/* Design tokens. Tailwind's own palette is removed so that only these colours can be used. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-canvas: #f4f6f6;
+  --color-surface: #ffffff;
+  --color-sunken: #eaeeee;
+  --color-ink: #18242a;
+  --color-muted: #51616a;
+  --color-line: #d9dfe1;
+  --color-line-strong: #7c8a91;
+  --color-accent: #14525c;
+  --color-accent-strong: #0d3c44;
+  --color-accent-soft: #e1edee;
+  --color-ok: #1b663f;
+  --color-ok-soft: #e3f1e8;
+  --color-warn: #7d4b00;
+  --color-warn-soft: #faefd9;
+  --color-warn-dot: #c77a00;
+  --color-bad: #a1291f;
+  --color-bad-strong: #7f1e16;
+  --color-bad-soft: #fae9e7;
+  --color-info: #2c5376;
+  --color-info-soft: #e5edf4;
+
+  --font-sans: "Public Sans Variable", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.875rem;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  --shadow-float: 0 8px 28px rgb(24 36 42 / 0.16);
+}
+
+:root {
+  --tabbar: 0px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Phones: larger type, and room for the tab bar and the sticky action bar. */
+@media (width < 48rem) {
+  /* Keeps the page still behind a dialog. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  :root {
+    --text-xs: 0.8125rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-base--line-height: 1.5rem;
+    --tabbar: 3.5rem;
+  }
+  main {
+    padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 1.5rem);
+  }
+  main:has([data-page-action]) {
+    padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 6rem);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-base text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  main:focus {
+    outline: none;
+  }
+  dialog::backdrop {
+    background: rgb(24 36 42 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The double rule that closes a total in a ledger. */
+@utility ledger-rule {
+  border-bottom: 3px double var(--color-line-strong);
+}

@@ -1,0 +1,42 @@
+# Runtime data: database, uploads, exports, logs, secret key
+/data/
+/backend/data/
+*.db
+*.db-shm
+*.db-wal
+secret.key
+
+# Configuration containing local values
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+/frontend/coverage/
+
+# Playwright
+/tests/e2e/test-results/
+/tests/e2e/playwright-report/
+/tests/e2e/.data/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

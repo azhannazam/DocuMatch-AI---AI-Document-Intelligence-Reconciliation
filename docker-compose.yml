@@ -1,0 +1,33 @@
+# Written in Phase 1, not yet verified (Docker is not installed on the development machine).
+# Verification belongs to Phase 5.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /app/data
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # "localhost" inside a container is the container itself, so this does not default to .env's native value.
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+      MAX_PDF_PAGES: ${MAX_PDF_PAGES:-50}
+      MAX_FILES_PER_BATCH: ${MAX_FILES_PER_BATCH:-200}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      SESSION_IDLE_HOURS: ${SESSION_IDLE_HOURS:-12}
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # No published port: only the frontend container can reach the API.
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${HOST:-127.0.0.1}:${FRONTEND_PORT:-3000}:3000"
