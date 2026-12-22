@@ -45,7 +45,7 @@ ollama pull qwen2.5:7b
 ### 1. Get the code and the settings
 
 ```
-git clone <repository URL> documatch-ai
+git clone https://github.com/azhannazam/DocuMatch-AI---AI-Document-Intelligence-Reconciliation.git documatch-ai
 cd documatch-ai
 cp .env.example .env
 ```
@@ -53,6 +53,11 @@ cp .env.example .env
 On Windows PowerShell use `Copy-Item .env.example .env`. Every setting has a working default; `.env` is where you
 change the port (`FRONTEND_PORT`, default 3000) or open the app to phones (`HOST`, see
 [Phone access](#phone-access)).
+
+Compose takes a variable from your shell before `.env`. Some shells and tools set `HOST` themselves (tcsh sets it to
+the computer's name; some Node.js setups to `0.0.0.0`), which would change where the app listens. Check with
+`docker compose config | grep host_ip` (PowerShell: `docker compose config | Select-String host_ip`): it should show
+`127.0.0.1` unless you chose otherwise.
 
 ### 2. Make Ollama reachable from the container
 
@@ -88,6 +93,9 @@ The model is kept in the Docker volume `documatch-ollama`. The profile's configu
 (`docker compose --profile ollama config`), but it was not run: the test machine uses Ollama on the computer.
 
 ### 3. Build and start
+
+Docker Desktop (or the Docker Engine) and Ollama must be running. Without Ollama the app starts, but its status is
+`degraded` and documents wait.
 
 ```
 docker compose up --build -d --wait
@@ -202,11 +210,13 @@ The answer on the test machine (Docker):
 - `"model_present":false`: run `ollama pull qwen2.5:7b`.
 - `"paddleocr":false`: scans are read with Tesseract only.
 
-On the native path, `scripts/check_env.py` checks Python, Node.js, Tesseract, PaddleOCR and its models, Ollama and
+`scripts/check_env.py` checks Python, Node.js (not in the container), Tesseract, PaddleOCR and its models, Ollama and
 the model, and free disk space:
 
 ```
-backend/.venv/Scripts/python scripts/check_env.py
+docker compose exec backend python scripts/check_env.py     # Docker
+backend\.venv\Scripts\python scripts\check_env.py          # native, Windows
+backend/.venv/bin/python scripts/check_env.py                # native, macOS and Linux
 ```
 
 The tests: `scripts\check.ps1` on Windows, or `make lint` and `make test`.
@@ -244,11 +254,12 @@ The data volume is kept, and the database is migrated when the backend starts. O
 ## Backing up and restoring
 
 **Docker.** Stop the backend so that the database is not being written, then copy the volume into a file in the
-current folder:
+current folder. The commands use the backend image itself, so nothing is downloaded, and Compose finds the volume
+even if you renamed it with `DATA_VOLUME`:
 
 ```
 docker compose stop backend
-docker run --rm -v documatch-data:/data -v "${PWD}:/backup" alpine tar czf /backup/documatch-backup.tgz -C /data .
+docker compose run --rm --no-deps --user root -v "${PWD}:/backup" backend tar czf /backup/documatch-backup.tgz -C /app/data .
 docker compose start backend
 ```
 
@@ -258,15 +269,15 @@ To restore, into the same or a new installation:
 docker compose down
 docker volume rm documatch-data
 docker compose up --no-start
-docker run --rm -v documatch-data:/data -v "${PWD}:/backup" alpine tar xzf /backup/documatch-backup.tgz -C /data
+docker compose run --rm --no-deps --user root -v "${PWD}:/backup" backend tar xzf /backup/documatch-backup.tgz -C /app/data
 docker compose up -d --wait
 ```
 
-`up --no-start` lets Compose create the empty volume, so it is recognised as its own. Sessions stay valid, because the
+If you set `DATA_VOLUME`, use that name in `docker volume rm`. `up --no-start` lets Compose create the empty volume, so it is recognised as its own. Sessions stay valid, because the
 backup includes the key that signs them.
 
 `${PWD}` works in PowerShell and in macOS and Linux shells. In Git Bash on Windows, put `MSYS_NO_PATHCONV=1` before
-`docker run`, or Git Bash rewrites the `/data` and `/backup` paths. The archive keeps the file owners (user 1000), so
+`docker compose run`, or Git Bash rewrites the `/app/data` and `/backup` paths. The archive keeps the file owners (user 1000), so
 the restored files belong to the container's user.
 
 **Native.** Stop the app and copy the `data/` folder.

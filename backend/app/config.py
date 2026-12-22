@@ -19,6 +19,8 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         env_ignore_empty=True,
         extra="ignore",
+        # A refused value, such as a too-short SESSION_SECRET, must not be printed in the logs.
+        hide_input_in_errors=True,
     )
 
     data_dir: Path = Path("data")

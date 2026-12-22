@@ -50,6 +50,16 @@ def test_check_env(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.Monke
         assert name in output
 
 
+def test_check_env_needs_no_node_in_the_container(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    script = load("check_env")
+    monkeypatch.setenv("DOCUMATCH_CONTAINER", "1")
+    monkeypatch.setattr(script.shutil, "which", lambda _: None)
+    assert script._check_tools() is (script.sys.version_info >= script.MIN_PYTHON)
+    assert "not needed in the backend container" in capsys.readouterr().out
+
+
 def test_seed_demo_loads_the_sample_data_once(
     env: Env, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

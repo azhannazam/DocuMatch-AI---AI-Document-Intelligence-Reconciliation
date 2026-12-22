@@ -47,3 +47,10 @@ def test_log_level_ignores_case() -> None:
 def test_invalid_values_are_rejected(values: dict[str, object]) -> None:
     with pytest.raises(ValidationError):
         Settings(_env_file=None, **values)
+
+
+def test_a_refused_secret_is_not_repeated_in_the_error() -> None:
+    secret = "too-short-but-private"
+    with pytest.raises(ValidationError) as caught:
+        Settings(_env_file=None, session_secret=secret)
+    assert secret not in str(caught.value)

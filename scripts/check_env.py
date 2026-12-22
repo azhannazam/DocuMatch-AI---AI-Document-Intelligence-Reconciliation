@@ -1,9 +1,12 @@
 """Report whether this computer has what DocuMatch AI needs. Changes nothing.
 
 Usage, from the repository root:  backend\\.venv\\Scripts\\python scripts\\check_env.py
+(macOS and Linux: backend/.venv/bin/python scripts/check_env.py;
+ Docker: docker compose exec backend python scripts/check_env.py)
 Exits with 1 when something needed now is missing.
 """
 
+import os
 import shutil
 import subprocess
 import sys
@@ -37,13 +40,18 @@ def _check_tools() -> bool:
     python_ok = sys.version_info >= MIN_PYTHON
     _report("OK" if python_ok else "MISSING", "Python", sys.version.split()[0])
 
-    node = _version("node")
-    node_ok = node is not None and int(node.lstrip("v").split(".")[0]) >= MIN_NODE
-    _report(
-        "OK" if node_ok else "MISSING",
-        "Node.js",
-        node or f"version {MIN_NODE} or later: winget install OpenJS.NodeJS.LTS",
-    )
+    if os.environ.get("DOCUMATCH_CONTAINER") == "1":
+        # The backend image serves no frontend: the frontend image was built with Node.js.
+        _report("OK", "Node.js", "not needed in the backend container")
+        node_ok = True
+    else:
+        node = _version("node")
+        node_ok = node is not None and int(node.lstrip("v").split(".")[0]) >= MIN_NODE
+        _report(
+            "OK" if node_ok else "MISSING",
+            "Node.js",
+            node or f"version {MIN_NODE} or later, from https://nodejs.org",
+        )
     for name, command in (("Git", "git"), ("Docker", "docker")):
         version = _version(command)
         _report("OK" if version else "OPTIONAL", name, version or "not found")

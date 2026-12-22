@@ -299,7 +299,9 @@ with the volume `documatch-ollama`; the user then sets `DOCKER_OLLAMA_BASE_URL=h
 
 **D63 – Nginx.** `nginx:1.29-alpine` resolves `backend` through Docker's DNS on each request, so a recreated backend
 is still found; uploads stream through to the API, which enforces the size limit; the event stream is unbuffered;
-`index.html` is never cached and the hashed files in `/assets` are cached for a long time, so an update shows at once.
+`index.html` is never cached and the hashed files in `/assets` are cached for a long time, so an update shows at once. A missing
+file under `/assets` is a 404, not the app page. When the backend is stopped or starting, `/api` answers 503 with the
+API's JSON error shape (code `SERVICE_UNAVAILABLE`, which only Nginx sends) instead of an HTML page.
 
 **D64 – CI image build and secret scan.** A `docker` job builds both images with Buildx and the GitHub Actions cache,
 starts them with Compose and checks the health answer through the frontend (`db: ok`, both OCR engines present; Ollama

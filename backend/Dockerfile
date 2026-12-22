@@ -19,6 +19,8 @@ ENV PYTHONUNBUFFERED=1 \
     PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True \
     HF_HUB_OFFLINE=1 \
     HOME=/home/app \
+    # Tells scripts/check_env.py that Node.js is not needed here.
+    DOCUMATCH_CONTAINER=1 \
     # Only the frontend container can reach the API, so the client address Nginx forwards is trusted.
     FORWARDED_ALLOW_IPS=*
 

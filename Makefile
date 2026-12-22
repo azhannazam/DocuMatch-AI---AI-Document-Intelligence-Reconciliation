@@ -1,5 +1,5 @@
 # Shortcuts for macOS, Linux and Git Bash. Windows users: see scripts/*.ps1.
-PY := $(if $(wildcard backend/.venv/Scripts/python.exe),.venv/Scripts/python.exe,.venv/bin/python)
+PY = $(if $(wildcard backend/.venv/Scripts/python.exe),.venv/Scripts/python.exe,.venv/bin/python)
 
 .PHONY: setup dev-backend dev-frontend lint test e2e seed eval
 
