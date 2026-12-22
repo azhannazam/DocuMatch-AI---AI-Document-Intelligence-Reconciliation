@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     )
 
     data_dir: Path = Path("data")
+    # A folder of dataset versions (v1, v2, ...), each with ground_truth.json.
+    eval_dataset_dir: Path = Path("evaluation/dataset")
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
     ollama_base_url: str = Field(default="http://localhost:11434", pattern=r"^https?://")
@@ -40,9 +42,9 @@ class Settings(BaseSettings):
     session_secret: SecretStr | None = None
     session_idle_hours: float = Field(default=12, gt=0, le=24 * 30)
 
-    @field_validator("data_dir")
+    @field_validator("data_dir", "eval_dataset_dir")
     @classmethod
-    def _resolve_data_dir(cls, value: Path) -> Path:
+    def _resolve_from_repository(cls, value: Path) -> Path:
         return (REPO_ROOT / value.expanduser()).resolve()
 
     @field_validator("log_level", "ocr_primary", mode="before")

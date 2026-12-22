@@ -72,6 +72,18 @@ REQUIRED_ROLE = {
     ("POST", "/api/v1/exceptions/{exception_id}/approve"): "reviewer",
     ("POST", "/api/v1/exceptions/{exception_id}/reject"): "reviewer",
     ("POST", "/api/v1/exceptions/{exception_id}/reopen"): "reviewer",
+    ("POST", "/api/v1/batches/{batch_id}/exports"): "reviewer",
+    ("GET", "/api/v1/batches/{batch_id}/exports"): "viewer",
+    ("GET", "/api/v1/exports/{export_id}"): "viewer",
+    ("GET", "/api/v1/exports/{export_id}/download"): "viewer",
+    ("GET", "/api/v1/audit"): "viewer",
+    ("GET", "/api/v1/audit/actions"): "viewer",
+    ("GET", "/api/v1/audit/verify"): "admin",
+    ("POST", "/api/v1/evaluation/runs"): "admin",
+    ("GET", "/api/v1/evaluation/runs"): "viewer",
+    ("GET", "/api/v1/evaluation/runs/{run_id}"): "viewer",
+    ("GET", "/api/v1/evaluation/runs/{run_id}/items"): "viewer",
+    ("GET", "/api/v1/evaluation/datasets"): "viewer",
 }
 RANK = {"viewer": 0, "reviewer": 1, "admin": 2}
 Route = tuple[str, str]
@@ -105,6 +117,7 @@ def request(client: httpx.Client, route: Route) -> httpx.Response:
         "page_number",
         "match_id",
         "exception_id",
+        "run_id",
     ):
         path = path.replace(f"{{{name}}}", "999")
     return client.request(method, path.removeprefix(API))

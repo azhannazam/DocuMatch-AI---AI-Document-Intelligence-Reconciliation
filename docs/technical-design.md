@@ -218,12 +218,56 @@ none fell below the 0.80 review threshold. That set says nothing about how confi
 sentence-transformers would add a large download for little gain. Two recurring invoices with different numbers and
 different dates or totals are not reported as near-duplicates.
 
+## Phase 4 decisions
+
+The shared plan is [phase-4-contract.md](phase-4-contract.md).
+
+**D49 – Evaluation charts without a chart library.** The spec suggests Recharts. The dashboard draws plain CSS bars
+with every value written as text, plus a table with the same figures. This adds no dependency, and the figures stay
+readable by screen readers and at 390 px.
+
+**D50 – Exports and evaluations have their own threads.** An export runs on one export thread and an evaluation on
+one evaluation thread; the document workers take neither. An export therefore never waits behind a queue of documents,
+does not make the batch "processing", does not block matching, closing or deleting, and works on a closed batch (it
+changes no business data). Files are written to a temporary name and renamed when complete. They are removed with the
+batch and can be made again; nothing restores them.
+
+**D51 – The evaluation runs in a temporary workspace** with its own database and files, built from the same services
+as the app, and deleted afterwards. It never reads or changes the user's batches. Column mappings of listings are
+confirmed as suggested, the only step a person would otherwise take, and the result says so. Metrics use the values
+the application produced before any human correction: the model's answers after the application's checks against the
+document text (for example the amount printed on the "Total" line). They measure the whole system, not the model
+alone. A run that was interrupted by a restart is marked failed, not repeated.
+
+**D52 – Documents that need a column mapping count as needing review** in the evaluation's human-review figure,
+together with `NEEDS_REVIEW` and `FAILED` (spec 13.6 names only those two). A person has to act on them.
+
+**D53 – A version conflict returns no fresh data.** Spec E17 asks that a 409 after a concurrent edit include the
+current data. The answer says what happened, and the page reloads the record itself. The result for the user is the
+same, and the error format stays the same for every endpoint.
+
+**D54 – A negative total without a credit-note title stays an invoice** sent to review with the message "credit note
+or refund" (spec E15 says `UNKNOWN`). Totals are stored without a sign (Phase 2 contract), so the reviewer decides.
+
+**D55 – A partly read document is capped at confidence 0.7** (spec E11), also after a timeout, when the model saw only
+the first two pages.
+
+**D56 – Export details.** Times in the Excel file are UTC and labelled so. Text is limited to Excel's 32,000
+characters per cell, and characters that Excel cannot store are removed. The PDF embeds DejaVu Sans (bundled in
+`backend/app/static/fonts/` with its licence), which covers Latin with accents, Greek and Cyrillic. Characters it cannot
+draw, such as Chinese or Japanese, are shown as "□" and the PDF says so under its title; the Excel export keeps the
+full text. Characters beyond the Basic Multilingual Plane, such as emoji, display correctly but copy out of the PDF as
+another character, a limit of the PDF library. The PDF shows statuses in words and a currency column; the Excel file keeps the API's values in their own
+columns, so that they can be filtered.
+
+**D57 – Extraction entries in the audit log name the result, not every value.** `EXTRACTION_COMPLETED` records the
+document type, status, model and prompt; the values themselves are kept with the extraction run (raw answer and
+per-field AI value). Every later change to a value is audited with its before and after value.
+
 ## Deferred items
 
 | Item | Phase | Reason |
 |---|---|---|
-| Excel and PDF export | 4 | Per the roadmap |
-| Audit page, chain verification endpoint | 4 | Per the roadmap |
 | Docker verification and CI image build | 5 | Docker files exist but are untested |
 
 ## Assumptions and open questions

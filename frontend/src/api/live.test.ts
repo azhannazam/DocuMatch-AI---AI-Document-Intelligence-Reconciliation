@@ -98,3 +98,27 @@ it("stops completely when closed", async () => {
   expect(FakeEventSource.active).toHaveLength(0);
   expect(reloaded).toEqual([]);
 });
+
+const send = (data: Record<string, unknown>) =>
+  source().dispatchEvent(new MessageEvent("change", { data: JSON.stringify(data) }));
+
+it("reloads only the exports when an export changes", async () => {
+  await connected();
+  send({ document_id: null, kind: "export", export_id: 41 });
+  await vi.advanceTimersByTimeAsync(1100);
+  expect(reloaded).toEqual(['["exports",7]']);
+});
+
+it("reloads the evaluation when a run changes", async () => {
+  await connected();
+  send({ document_id: null, type: "evaluation" });
+  await vi.advanceTimersByTimeAsync(1100);
+  expect(reloaded).toEqual(['["evaluation"]']);
+});
+
+it("also reloads the exports when the whole batch changed", async () => {
+  await connected();
+  send({ document_id: null });
+  await vi.advanceTimersByTimeAsync(1100);
+  expect(reloaded).toContain('["exports",7]');
+});

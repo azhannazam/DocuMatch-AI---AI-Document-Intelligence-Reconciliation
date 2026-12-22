@@ -84,7 +84,7 @@ class ExceptionService:
     ) -> Page[ExceptionRow]:
         with self._db.read() as session:
             get_batch(session, batch_id)
-            records, total = fetch_page(session, _query(batch_id, wanted), paging)
+            records, total = fetch_page(session, exception_query(batch_id, wanted), paging)
             items = exception_rows(session, records)
         return Page(items=items, page=paging.page, page_size=paging.page_size, total=total)
 
@@ -190,7 +190,7 @@ def _get_or_404(session: Session, exception_id: int) -> ExceptionRecord:
     return record
 
 
-def _query(batch_id: int, wanted: ExceptionFilter) -> Select[tuple[ExceptionRecord]]:
+def exception_query(batch_id: int, wanted: ExceptionFilter) -> Select[tuple[ExceptionRecord]]:
     query = select(ExceptionRecord).where(ExceptionRecord.batch_id == batch_id)
     if wanted.types:
         query = query.where(ExceptionRecord.exception_type.in_(wanted.types))

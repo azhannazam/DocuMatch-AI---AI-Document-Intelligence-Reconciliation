@@ -1,0 +1,4 @@
+Date,Description,Reference,Debit,Credit,Balance
+2026-01-02,Card fee,TX1,5.00,,495.00
+2026-01-13,"Deposit, Greenfield",TX2,,"1,080.00","1,575.00"
+2026-01-20,Northwind Supplies,TX3,75.00,,"1,500.00"

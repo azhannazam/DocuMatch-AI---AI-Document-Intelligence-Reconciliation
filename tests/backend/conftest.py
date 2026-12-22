@@ -98,10 +98,16 @@ MakeEnv = Callable[..., Env]
 
 @pytest.fixture
 def make_env(run_app: RunApp, tmp_path: Path) -> MakeEnv:
-    def make(*, assistant: FakeAssistant | None = None, **settings: Any) -> Env:
-        """``assistant`` stands in for the model in matching; without one there is no AI."""
+    def make(
+        *, assistant: FakeAssistant | None = None, engines: Engines | None = None, **settings: Any
+    ) -> Env:
+        """``assistant`` stands in for the model in matching; without one there is no AI.
+        ``engines`` replaces the fake reader and extractor, e.g. by the real ones with a fake model.
+        """
         reader, extractor = FakeReader(), FakeExtractor()
-        engines = Engines(reader, extractor, assistant=cast(MatchAssistant | None, assistant))
+        if engines is None:
+            assisting = cast(MatchAssistant | None, assistant)
+            engines = Engines(reader, extractor, assistant=assisting)
         app = run_app(engines=engines, **settings)
         admin = new_client(app)
         response = admin.post(

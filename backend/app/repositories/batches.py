@@ -11,6 +11,7 @@ from app.models import (
     ExceptionStatus,
     Job,
     JobStatus,
+    JobType,
 )
 from app.repositories.paging import PageRequest, fetch_page
 
@@ -40,7 +41,12 @@ def document_counts(session: Session, batch_ids: Sequence[int]) -> dict[int, int
 
 
 def has_running_jobs(session: Session, batch_id: int) -> bool:
-    query = select(Job.id).where(Job.batch_id == batch_id, Job.status == JobStatus.RUNNING)
+    query = select(Job.id).where(
+        Job.batch_id == batch_id,
+        Job.status == JobStatus.RUNNING,
+        # A running export is told by its own transaction when its batch has gone.
+        Job.job_type != JobType.GENERATE_EXPORT,
+    )
     return session.scalar(query.limit(1)) is not None
 
 

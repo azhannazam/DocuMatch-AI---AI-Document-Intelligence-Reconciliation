@@ -5,9 +5,11 @@ from typing import Any
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from app.models import Batch, DocStatus, Document, Job, JobStatus
+from app.models import Batch, DocStatus, Document, Job, JobStatus, JobType
 
 ACTIVE = (JobStatus.QUEUED, JobStatus.RUNNING)
+# Exports only read a batch, so they neither make it busy nor wait for its other jobs.
+_READS_ONLY = (JobType.GENERATE_EXPORT,)
 _IN_PROGRESS = (
     DocStatus.UPLOADED,
     DocStatus.QUEUED,
@@ -30,16 +32,18 @@ def document_id(job: Job) -> int | None:
     return value if isinstance(value, int) else None
 
 
-def has_due(session: Session, now: str) -> bool:
-    query = select(Job.id).where(Job.status == JobStatus.QUEUED, Job.run_after <= now)
+def has_due(session: Session, now: str, job_types: Collection[str]) -> bool:
+    query = select(Job.id).where(
+        Job.status == JobStatus.QUEUED, Job.run_after <= now, Job.job_type.in_(job_types)
+    )
     return session.scalar(query.limit(1)) is not None
 
 
-def claim_next(session: Session, now: str) -> Job | None:
+def claim_next(session: Session, now: str, job_types: Collection[str]) -> Job | None:
     """Take the oldest due job. One statement, so two workers cannot take the same one."""
     due = (
         select(Job.id)
-        .where(Job.status == JobStatus.QUEUED, Job.run_after <= now)
+        .where(Job.status == JobStatus.QUEUED, Job.run_after <= now, Job.job_type.in_(job_types))
         .order_by(Job.run_after, Job.id)
         .limit(1)
         .scalar_subquery()
@@ -58,9 +62,13 @@ def running(session: Session) -> list[Job]:
 
 
 def active_in_batch(session: Session, batch_id: int) -> list[Job]:
-    """Queued and running jobs, oldest first."""
+    """Queued and running jobs that work on the batch, oldest first."""
     # The index on status keeps this small however many finished jobs there are.
-    query = select(Job).where(Job.status.in_(ACTIVE), Job.batch_id == batch_id).order_by(Job.id)
+    query = (
+        select(Job)
+        .where(Job.status.in_(ACTIVE), Job.batch_id == batch_id, Job.job_type.not_in(_READS_ONLY))
+        .order_by(Job.id)
+    )
     return list(session.scalars(query))
 
 

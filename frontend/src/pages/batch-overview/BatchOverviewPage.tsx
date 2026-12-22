@@ -1,4 +1,4 @@
-import { FileUp } from "lucide-react";
+import { FileDown, FileUp } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { errorMessage } from "../../api/client";
@@ -63,6 +63,10 @@ function BatchOverview({ batch }: { batch: BatchDetail }) {
                 Upload documents
               </Link>
             )}
+            <Link to={`${base}/exports`} className={buttonClass("secondary")}>
+              <FileDown aria-hidden className="size-4" />
+              Export
+            </Link>
           </>
         }
       />

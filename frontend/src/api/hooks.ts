@@ -50,6 +50,10 @@ export const keys = {
   match: (id: number) => ["match", id] as const,
   exception: (id: number) => ["exception", id] as const,
   settings: ["settings"] as const,
+  /** Exports of a batch. */
+  exports: (batchId: number) => ["exports", batchId] as const,
+  audit: ["audit"] as const,
+  evaluation: ["evaluation"] as const,
 };
 
 /* ---------- Session ---------- */
@@ -277,6 +281,7 @@ export function invalidateBatchContents(client: QueryClient, batchId: number): P
     client.invalidateQueries({ queryKey: keys.review(batchId) }),
     client.invalidateQueries({ queryKey: ["match"] }),
     client.invalidateQueries({ queryKey: ["exception"] }),
+    client.invalidateQueries({ queryKey: keys.exports(batchId) }),
   ]);
 }
 

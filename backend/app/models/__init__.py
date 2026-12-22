@@ -10,7 +10,12 @@ from app.models.enums import (
     DocType,
     DocTypeSource,
     EntityKind,
+    EvalMetricGroup,
+    EvalOutcome,
+    EvalRunStatus,
     ExceptionStatus,
+    ExportFormat,
+    ExportStatus,
     JobStatus,
     JobType,
     MatchingRunStatus,
@@ -24,6 +29,7 @@ from app.models.mapping import ColumnMappingProfile
 from app.models.matching import ExceptionRecord, MatchGroup, MatchGroupItem, MatchingRun
 from app.models.processing import DocumentPage, ExtractionRun
 from app.models.records import BankTransaction, FieldValue, Invoice, InvoiceLineItem, Receipt
+from app.models.reporting import EvalItem, EvalRun, Export
 from app.models.setting import Setting
 from app.models.user import User
 
@@ -42,8 +48,16 @@ __all__ = [
     "Document",
     "DocumentPage",
     "EntityKind",
+    "EvalItem",
+    "EvalMetricGroup",
+    "EvalOutcome",
+    "EvalRun",
+    "EvalRunStatus",
     "ExceptionRecord",
     "ExceptionStatus",
+    "Export",
+    "ExportFormat",
+    "ExportStatus",
     "ExtractionRun",
     "FieldValue",
     "Invoice",

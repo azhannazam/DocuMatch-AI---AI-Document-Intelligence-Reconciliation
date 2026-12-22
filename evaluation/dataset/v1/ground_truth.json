@@ -1,0 +1,5687 @@
+{
+  "dataset_name": "documatch-synthetic",
+  "dataset_version": "v1",
+  "seed": 4613,
+  "batch": {
+    "currency": "GBP",
+    "period_start": "2026-03-01",
+    "period_end": "2026-04-30",
+    "date_order": "DMY"
+  },
+  "documents": [
+    {
+      "file": "invoices/inv-001.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "CPS/22165",
+        "supplier_name": "Cotswold Packaging Supplies Ltd",
+        "invoice_date": "2026-03-27",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 18960,
+        "tax_minor": 3792,
+        "total_minor": 22752,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4887",
+        "supplier_tax_id": "GB 391 7744 56"
+      }
+    },
+    {
+      "file": "invoices/inv-002.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "GFM40244",
+        "supplier_name": "Greystone Facilities Management Ltd",
+        "invoice_date": "2026-04-06",
+        "due_date": "2026-05-06",
+        "currency": "GBP",
+        "subtotal_minor": 69920,
+        "tax_minor": 13984,
+        "total_minor": 83904,
+        "discount_minor": 3680,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4280",
+        "supplier_tax_id": "GB 556 0981 22"
+      }
+    },
+    {
+      "file": "invoices/inv-003.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "FS-2026-00118",
+        "supplier_name": "Fernhill Software Ltd",
+        "invoice_date": "2026-02-06",
+        "due_date": "2026-03-08",
+        "currency": "GBP",
+        "subtotal_minor": 23900,
+        "tax_minor": 4780,
+        "total_minor": 28680,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 840 1167 92"
+      }
+    },
+    {
+      "file": "invoices/inv-004.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BCS01186",
+        "supplier_name": "Brightwater Cleaning Services",
+        "invoice_date": "2026-04-24",
+        "due_date": "2026-05-08",
+        "currency": "GBP",
+        "subtotal_minor": 78275,
+        "tax_minor": 15655,
+        "total_minor": 93930,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 771 0452 18"
+      }
+    },
+    {
+      "file": "invoices/inv-005.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "AT88133",
+        "supplier_name": "Ashcombe Timber Merchants",
+        "invoice_date": "2026-03-31",
+        "due_date": "2026-04-30",
+        "currency": "GBP",
+        "subtotal_minor": 65100,
+        "tax_minor": 13020,
+        "total_minor": 78120,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 448 3371 05"
+      }
+    },
+    {
+      "file": "invoices/inv-006.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 2,
+      "invoice": {
+        "invoice_number": "CPS/22130",
+        "supplier_name": "Cotswold Packaging Supplies Ltd",
+        "invoice_date": "2026-03-11",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 521565,
+        "tax_minor": 104313,
+        "total_minor": 625878,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 391 7744 56"
+      }
+    },
+    {
+      "file": "invoices/inv-007.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BM-0929",
+        "supplier_name": "Brackenbury Marketing Ltd",
+        "invoice_date": "2026-03-23",
+        "due_date": "2026-04-22",
+        "currency": "GBP",
+        "subtotal_minor": 173000,
+        "tax_minor": 34600,
+        "total_minor": 207600,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 664 2059 87"
+      }
+    },
+    {
+      "file": "invoices/inv-008.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "20437",
+        "supplier_name": "Larkspur Print & Design",
+        "invoice_date": "2026-04-03",
+        "due_date": "2026-04-17",
+        "currency": "GBP",
+        "subtotal_minor": 49500,
+        "tax_minor": 9900,
+        "total_minor": 59400,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 611 8823 40"
+      }
+    },
+    {
+      "file": "invoices/inv-009.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BM-0918",
+        "supplier_name": "Brackenbury Marketing Ltd",
+        "invoice_date": "2026-03-16",
+        "due_date": "2026-04-15",
+        "currency": "GBP",
+        "subtotal_minor": 325000,
+        "tax_minor": 65000,
+        "total_minor": 390000,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4349",
+        "supplier_tax_id": "GB 664 2059 87"
+      }
+    },
+    {
+      "file": "invoices/inv-010.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "CPS/22176",
+        "supplier_name": "Cotswold Packaging Supplies Ltd",
+        "invoice_date": "2026-03-31",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 50860,
+        "tax_minor": 10172,
+        "total_minor": 61032,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4955",
+        "supplier_tax_id": "GB 391 7744 56"
+      }
+    },
+    {
+      "file": "invoices/inv-011.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "CPS/22142",
+        "supplier_name": "Cotswold Packaging Supplies Ltd",
+        "invoice_date": "2026-03-16",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 48790,
+        "tax_minor": 9758,
+        "total_minor": 58548,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4880",
+        "supplier_tax_id": "GB 391 7744 56"
+      }
+    },
+    {
+      "file": "invoices/inv-012.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "TC043",
+        "supplier_name": "Tamsin Clarke Interiors",
+        "invoice_date": "2026-03-13",
+        "due_date": "2026-03-20",
+        "currency": "GBP",
+        "subtotal_minor": 39900,
+        "tax_minor": 7980,
+        "total_minor": 47880,
+        "discount_minor": 2100,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 902 4418 11"
+      }
+    },
+    {
+      "file": "invoices/inv-013.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "HEC-1430",
+        "supplier_name": "Hollowbrook Electrical Contractors Ltd",
+        "invoice_date": "2026-03-10",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 20800,
+        "tax_minor": 4160,
+        "total_minor": 24960,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 317 5520 91"
+      }
+    },
+    {
+      "file": "invoices/inv-014.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3316",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-03-02",
+        "due_date": "2026-04-01",
+        "currency": "GBP",
+        "subtotal_minor": 113700,
+        "tax_minor": 22740,
+        "total_minor": 136440,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4164",
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-015.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "60142257",
+        "supplier_name": "Penrose Telecom Ltd",
+        "invoice_date": "2026-02-11",
+        "due_date": "2026-02-21",
+        "currency": "GBP",
+        "subtotal_minor": 33500,
+        "tax_minor": 6700,
+        "total_minor": 40200,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 288 1150 06"
+      }
+    },
+    {
+      "file": "invoices/inv-016.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "OC/26/0056",
+        "supplier_name": "Oakfield Catering Co.",
+        "invoice_date": "2026-03-09",
+        "due_date": "2026-03-30",
+        "currency": "GBP",
+        "subtotal_minor": 115140,
+        "tax_minor": 0,
+        "total_minor": 115140,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 905 3321 64"
+      }
+    },
+    {
+      "file": "invoices/inv-017.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "WWC050422",
+        "supplier_name": "Wexford Water Coolers Ltd",
+        "invoice_date": "2026-04-06",
+        "due_date": "2026-04-20",
+        "currency": "GBP",
+        "subtotal_minor": 6975,
+        "tax_minor": 0,
+        "total_minor": 6975,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 213 9007 64"
+      }
+    },
+    {
+      "file": "invoices/inv-018.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "RS0213/26",
+        "supplier_name": "Ridgeway Security Systems Ltd",
+        "invoice_date": "2026-03-04",
+        "due_date": "2026-04-03",
+        "currency": "GBP",
+        "subtotal_minor": 9800,
+        "tax_minor": 1960,
+        "total_minor": 11760,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 377 6612 08"
+      }
+    },
+    {
+      "file": "invoices/inv-019.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "SR-33201",
+        "supplier_name": "Saltmarsh Recruitment Ltd",
+        "invoice_date": "2026-03-30",
+        "due_date": "2026-04-13",
+        "currency": "GBP",
+        "subtotal_minor": 412500,
+        "tax_minor": 82500,
+        "total_minor": 495000,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 618 0044 73"
+      }
+    },
+    {
+      "file": "invoices/inv-020.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K3313",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-03-02",
+        "due_date": "2026-04-01",
+        "currency": "GBP",
+        "subtotal_minor": 65000,
+        "tax_minor": 13000,
+        "total_minor": 78000,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-021.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "20429",
+        "supplier_name": "Larkspur Print & Design",
+        "invoice_date": "2026-03-30",
+        "due_date": "2026-04-13",
+        "currency": "GBP",
+        "subtotal_minor": 89500,
+        "tax_minor": 17900,
+        "total_minor": 107400,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4459",
+        "supplier_tax_id": "GB 611 8823 40"
+      }
+    },
+    {
+      "file": "invoices/inv-022.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BM-0905",
+        "supplier_name": "Brackenbury Marketing Ltd",
+        "invoice_date": "2026-03-02",
+        "due_date": "2026-04-01",
+        "currency": "GBP",
+        "subtotal_minor": 213000,
+        "tax_minor": 42600,
+        "total_minor": 255600,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 664 2059 87"
+      }
+    },
+    {
+      "file": "invoices/inv-023.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "GFM40253",
+        "supplier_name": "Greystone Facilities Management Ltd",
+        "invoice_date": "2026-04-16",
+        "due_date": "2026-05-16",
+        "currency": "GBP",
+        "subtotal_minor": 239000,
+        "tax_minor": 47800,
+        "total_minor": 286800,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4550",
+        "supplier_tax_id": "GB 556 0981 22"
+      }
+    },
+    {
+      "file": "invoices/inv-024.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "AT88123",
+        "supplier_name": "Ashcombe Timber Merchants",
+        "invoice_date": "2026-03-19",
+        "due_date": "2026-04-18",
+        "currency": "GBP",
+        "subtotal_minor": 14760,
+        "tax_minor": 2952,
+        "total_minor": 17712,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4184",
+        "supplier_tax_id": "GB 448 3371 05"
+      }
+    },
+    {
+      "file": "invoices/inv-025.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "AT88120",
+        "supplier_name": "Ashcombe Timber Merchants",
+        "invoice_date": "2026-02-26",
+        "due_date": "2026-03-28",
+        "currency": "GBP",
+        "subtotal_minor": 36000,
+        "tax_minor": 7200,
+        "total_minor": 43200,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 448 3371 05"
+      }
+    },
+    {
+      "file": "invoices/inv-026.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "HVL4410082",
+        "supplier_name": "Harlow Vehicle Leasing Ltd",
+        "invoice_date": "2026-02-01",
+        "due_date": "2026-02-15",
+        "currency": "GBP",
+        "subtotal_minor": 43400,
+        "tax_minor": 8680,
+        "total_minor": 52080,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 507 3308 29"
+      }
+    },
+    {
+      "file": "invoices/inv-027.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "GFM4O215",
+        "supplier_name": "Greystone Facilities Management Ltd",
+        "invoice_date": "2026-03-17",
+        "due_date": "2026-04-16",
+        "currency": "GBP",
+        "subtotal_minor": 316000,
+        "tax_minor": 63200,
+        "total_minor": 379200,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 556 0981 22"
+      }
+    },
+    {
+      "file": "invoices/inv-028.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "TC044",
+        "supplier_name": "Tamsin Clarke Interiors",
+        "invoice_date": "2026-03-30",
+        "due_date": "2026-04-06",
+        "currency": "GBP",
+        "subtotal_minor": 177360,
+        "tax_minor": 35472,
+        "total_minor": 212832,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 902 4418 11"
+      }
+    },
+    {
+      "file": "invoices/inv-029.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3324",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-03-23",
+        "due_date": "2026-04-22",
+        "currency": "GBP",
+        "subtotal_minor": 169500,
+        "tax_minor": 33900,
+        "total_minor": 203400,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-030.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "QC-26-0346",
+        "supplier_name": "Quayside Couriers Ltd",
+        "invoice_date": "2026-03-05",
+        "due_date": "2026-03-19",
+        "currency": "GBP",
+        "subtotal_minor": 67000,
+        "tax_minor": 13400,
+        "total_minor": 80400,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 701 2290 58"
+      }
+    },
+    {
+      "file": "invoices/inv-031.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "QC-26-0310",
+        "supplier_name": "Quayside Couriers Ltd",
+        "invoice_date": "2026-02-11",
+        "due_date": "2026-02-25",
+        "currency": "GBP",
+        "subtotal_minor": 100745,
+        "tax_minor": 20149,
+        "total_minor": 120894,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 701 2290 58"
+      }
+    },
+    {
+      "file": "invoices/inv-032.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "QC-26-0373",
+        "supplier_name": "Quayside Couriers Ltd",
+        "invoice_date": "2026-04-13",
+        "due_date": "2026-04-27",
+        "currency": "GBP",
+        "subtotal_minor": 58700,
+        "tax_minor": 11740,
+        "total_minor": 70440,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 701 2290 58"
+      }
+    },
+    {
+      "file": "invoices/inv-033.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": true,
+      "pages": 2,
+      "invoice": {
+        "invoice_number": "NW-2026-0035",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-03-02",
+        "due_date": "2026-04-01",
+        "currency": "GBP",
+        "subtotal_minor": 269457,
+        "tax_minor": 53891,
+        "total_minor": 323348,
+        "discount_minor": 14182,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4714",
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-034.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "TC041",
+        "supplier_name": "Tamsin Clarke Interiors",
+        "invoice_date": "2026-03-02",
+        "due_date": "2026-03-09",
+        "currency": "GBP",
+        "subtotal_minor": 18900,
+        "tax_minor": 3780,
+        "total_minor": 22680,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 902 4418 11"
+      }
+    },
+    {
+      "file": "invoices/inv-035.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "MF118289",
+        "supplier_name": "Meridian Freight Ltd",
+        "invoice_date": "2026-03-26",
+        "due_date": "2026-04-25",
+        "currency": "GBP",
+        "subtotal_minor": 44000,
+        "tax_minor": 0,
+        "total_minor": 44000,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 298 1134 07"
+      }
+    },
+    {
+      "file": "invoices/inv-036.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "MF118230",
+        "supplier_name": "Meridian Freight Ltd",
+        "invoice_date": "2026-02-23",
+        "due_date": "2026-03-25",
+        "currency": "GBP",
+        "subtotal_minor": 83835,
+        "tax_minor": 0,
+        "total_minor": 83835,
+        "discount_minor": 9315,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 298 1134 07"
+      }
+    },
+    {
+      "file": "invoices/inv-037.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "AT88134",
+        "supplier_name": "Ashcombe Timber Merchants",
+        "invoice_date": "2026-04-06",
+        "due_date": "2026-05-06",
+        "currency": "GBP",
+        "subtotal_minor": 735,
+        "tax_minor": 147,
+        "total_minor": 882,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 448 3371 05"
+      }
+    },
+    {
+      "file": "invoices/inv-038.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3319",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-03-09",
+        "due_date": "2026-04-08",
+        "currency": "GBP",
+        "subtotal_minor": 33600,
+        "tax_minor": 6720,
+        "total_minor": 40320,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-039.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0044",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-03-18",
+        "due_date": "2026-04-17",
+        "currency": "GBP",
+        "subtotal_minor": 71895,
+        "tax_minor": 14379,
+        "total_minor": 86274,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4381",
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-040.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "MF118288",
+        "supplier_name": "Meridian Freight Ltd",
+        "invoice_date": "2026-03-24",
+        "due_date": "2026-04-23",
+        "currency": "GBP",
+        "subtotal_minor": 244150,
+        "tax_minor": 48830,
+        "total_minor": 292980,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 298 1134 07"
+      }
+    },
+    {
+      "file": "invoices/inv-041.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "QC-26-0373",
+        "supplier_name": "Quayside Couriers Ltd",
+        "invoice_date": "2026-04-13",
+        "due_date": "2026-04-27",
+        "currency": "GBP",
+        "subtotal_minor": 58700,
+        "tax_minor": 11740,
+        "total_minor": 70440,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 701 2290 58"
+      }
+    },
+    {
+      "file": "invoices/inv-042.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BCS01185",
+        "supplier_name": "Brightwater Cleaning Services",
+        "invoice_date": "2026-03-24",
+        "due_date": "2026-04-07",
+        "currency": "GBP",
+        "subtotal_minor": 78275,
+        "tax_minor": 15655,
+        "total_minor": 93930,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 771 0452 18"
+      }
+    },
+    {
+      "file": "invoices/inv-043.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "GFM40243",
+        "supplier_name": "Greystone Facilities Management Ltd",
+        "invoice_date": "2026-03-26",
+        "due_date": "2026-04-25",
+        "currency": "GBP",
+        "subtotal_minor": 64000,
+        "tax_minor": 12800,
+        "total_minor": 76800,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 556 0981 22"
+      }
+    },
+    {
+      "file": "invoices/inv-044.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "OC/26/0064",
+        "supplier_name": "Oakfield Catering Co.",
+        "invoice_date": "2026-04-10",
+        "due_date": "2026-05-01",
+        "currency": "GBP",
+        "subtotal_minor": 92040,
+        "tax_minor": 0,
+        "total_minor": 92040,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 905 3321 64"
+      }
+    },
+    {
+      "file": "invoices/inv-045.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "AT88133",
+        "supplier_name": "Ashcombe Timber Merchants",
+        "invoice_date": "2026-03-31",
+        "due_date": "2026-04-30",
+        "currency": "GBP",
+        "subtotal_minor": 65100,
+        "tax_minor": 13020,
+        "total_minor": 78120,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 448 3371 05"
+      }
+    },
+    {
+      "file": "invoices/inv-046.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3308",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-02-25",
+        "due_date": "2026-03-27",
+        "currency": "GBP",
+        "subtotal_minor": 232550,
+        "tax_minor": 46510,
+        "total_minor": 279060,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4914",
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-047.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "60142745",
+        "supplier_name": "Penrose Telecom Ltd",
+        "invoice_date": "2026-03-19",
+        "due_date": "2026-03-29",
+        "currency": "GBP",
+        "subtotal_minor": 60793,
+        "tax_minor": 12159,
+        "total_minor": 72952,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4707",
+        "supplier_tax_id": "GB 288 1150 06"
+      }
+    },
+    {
+      "file": "invoices/inv-048.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "FS-2026-00119",
+        "supplier_name": "Fernhill Software Ltd",
+        "invoice_date": "2026-03-06",
+        "due_date": "2026-04-05",
+        "currency": "GBP",
+        "subtotal_minor": 23900,
+        "tax_minor": 4780,
+        "total_minor": 28680,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 840 1167 92"
+      }
+    },
+    {
+      "file": "invoices/inv-049.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "SR-33190",
+        "supplier_name": "Saltmarsh Recruitment Ltd",
+        "invoice_date": "2026-02-16",
+        "due_date": "2026-03-02",
+        "currency": "GBP",
+        "subtotal_minor": 563475,
+        "tax_minor": 112695,
+        "total_minor": 676170,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 618 0044 73"
+      }
+    },
+    {
+      "file": "invoices/inv-050.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0044",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-03-18",
+        "due_date": "2026-04-17",
+        "currency": "GBP",
+        "subtotal_minor": 71895,
+        "tax_minor": 14379,
+        "total_minor": 86274,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4381",
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-051.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0051",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "currency": "GBP",
+        "subtotal_minor": 123583,
+        "tax_minor": 24717,
+        "total_minor": 148300,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4519",
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-052.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "WWC050318",
+        "supplier_name": "Wexford Water Coolers Ltd",
+        "invoice_date": "2026-02-17",
+        "due_date": "2026-03-03",
+        "currency": "GBP",
+        "subtotal_minor": 7800,
+        "tax_minor": 1560,
+        "total_minor": 9360,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 213 9007 64"
+      }
+    },
+    {
+      "file": "invoices/inv-053.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BM-0931",
+        "supplier_name": "Brackenbury Marketing Limited",
+        "invoice_date": "2026-04-13",
+        "due_date": "2026-05-13",
+        "currency": "GBP",
+        "subtotal_minor": 340500,
+        "tax_minor": 68100,
+        "total_minor": 408600,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 664 2059 87"
+      }
+    },
+    {
+      "file": "invoices/inv-054.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "20417",
+        "supplier_name": "Larkspur Print & Design",
+        "invoice_date": "2026-02-11",
+        "due_date": "2026-02-25",
+        "currency": "GBP",
+        "subtotal_minor": 89300,
+        "tax_minor": 17860,
+        "total_minor": 107160,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 611 8823 40"
+      }
+    },
+    {
+      "file": "invoices/inv-055.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "GFM40211",
+        "supplier_name": "Greystone Facilities Management Ltd",
+        "invoice_date": "2026-02-11",
+        "due_date": "2026-03-13",
+        "currency": "GBP",
+        "subtotal_minor": 396540,
+        "tax_minor": 79308,
+        "total_minor": 475848,
+        "discount_minor": 44060,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 556 0981 22"
+      }
+    },
+    {
+      "file": "invoices/inv-056.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "MF118317",
+        "supplier_name": "Meridian Freight Ltd",
+        "invoice_date": "2026-04-01",
+        "due_date": "2026-05-01",
+        "currency": "GBP",
+        "subtotal_minor": 128749,
+        "tax_minor": 25750,
+        "total_minor": 154499,
+        "discount_minor": 6776,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4110",
+        "supplier_tax_id": "GB 298 1134 07"
+      }
+    },
+    {
+      "file": "invoices/inv-057.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "HEC-1424",
+        "supplier_name": "Hollowbrook Electrical Contractors Ltd",
+        "invoice_date": "2026-03-05",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 223450,
+        "tax_minor": 44690,
+        "total_minor": 268140,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4740",
+        "supplier_tax_id": "GB 317 5520 91"
+      }
+    },
+    {
+      "file": "invoices/inv-058.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "CPS/22165",
+        "supplier_name": "Cotswold Packaging Supplies Ltd",
+        "invoice_date": "2026-03-27",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 18960,
+        "tax_minor": 3792,
+        "total_minor": 22752,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4887",
+        "supplier_tax_id": "GB 391 7744 56"
+      }
+    },
+    {
+      "file": "invoices/inv-059.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3313",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-03-02",
+        "due_date": "2026-04-01",
+        "currency": "GBP",
+        "subtotal_minor": 65000,
+        "tax_minor": 13000,
+        "total_minor": 78000,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-060.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "RS0219/26",
+        "supplier_name": "Ridgeway Security Systems Ltd",
+        "invoice_date": "2026-04-06",
+        "due_date": "2026-05-06",
+        "currency": "GBP",
+        "subtotal_minor": 46800,
+        "tax_minor": 9360,
+        "total_minor": 56160,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 377 6612 08"
+      }
+    },
+    {
+      "file": "invoices/inv-061.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "PS/07737-A",
+        "supplier_name": "Pemberton & Sayle Solicitors LLP",
+        "invoice_date": "2026-03-09",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 44280,
+        "tax_minor": 8856,
+        "total_minor": 53136,
+        "discount_minor": 4920,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 120 7745 33"
+      }
+    },
+    {
+      "file": "invoices/inv-062.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "WWC050337",
+        "supplier_name": "Wexford Water Coolers Ltd",
+        "invoice_date": "2026-02-26",
+        "due_date": "2026-03-12",
+        "currency": "GBP",
+        "subtotal_minor": 58734,
+        "tax_minor": 0,
+        "total_minor": 58734,
+        "discount_minor": 3091,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 213 9007 64"
+      }
+    },
+    {
+      "file": "invoices/inv-063.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3302",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-02-11",
+        "due_date": "2026-03-13",
+        "currency": "GBP",
+        "subtotal_minor": 443300,
+        "tax_minor": 88660,
+        "total_minor": 531960,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-064.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "GFM40215",
+        "supplier_name": "Greystone Facilities Management Ltd",
+        "invoice_date": "2026-03-17",
+        "due_date": "2026-04-16",
+        "currency": "GBP",
+        "subtotal_minor": 316000,
+        "tax_minor": 63200,
+        "total_minor": 379200,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 556 0981 22"
+      }
+    },
+    {
+      "file": "invoices/inv-065.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0031",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-02-13",
+        "due_date": "2026-03-15",
+        "currency": "GBP",
+        "subtotal_minor": 19520,
+        "tax_minor": 3904,
+        "total_minor": 23424,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4784",
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-066.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BCS01184",
+        "supplier_name": "Brightwater Cleaning Services",
+        "invoice_date": "2026-02-24",
+        "due_date": "2026-03-10",
+        "currency": "GBP",
+        "subtotal_minor": 78275,
+        "tax_minor": 15655,
+        "total_minor": 93930,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 771 0452 18"
+      }
+    },
+    {
+      "file": "invoices/inv-067.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0046",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-03-24",
+        "due_date": "2026-04-23",
+        "currency": "GBP",
+        "subtotal_minor": 40384,
+        "tax_minor": 8077,
+        "total_minor": 48461,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-068.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "MF118315",
+        "supplier_name": "Meridian Freight Ltd",
+        "invoice_date": "2026-03-30",
+        "due_date": "2026-04-29",
+        "currency": "GBP",
+        "subtotal_minor": 41230,
+        "tax_minor": 0,
+        "total_minor": 41230,
+        "discount_minor": 2170,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 298 1134 07"
+      }
+    },
+    {
+      "file": "invoices/inv-069.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "FS-2026-00120",
+        "supplier_name": "Fernhill Software Ltd",
+        "invoice_date": "2026-04-06",
+        "due_date": "2026-05-06",
+        "currency": "GBP",
+        "subtotal_minor": 23900,
+        "tax_minor": 4780,
+        "total_minor": 28680,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 840 1167 92"
+      }
+    },
+    {
+      "file": "invoices/inv-070.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0040",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-03-16",
+        "due_date": "2026-04-15",
+        "currency": "GBP",
+        "subtotal_minor": 4896,
+        "tax_minor": 979,
+        "total_minor": 5875,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-071.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "SR-33195",
+        "supplier_name": "Saltmarsh Recruitment Ltd",
+        "invoice_date": "2026-03-16",
+        "due_date": "2026-03-30",
+        "currency": "GBP",
+        "subtotal_minor": 61875,
+        "tax_minor": 12375,
+        "total_minor": 74250,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 618 0044 73"
+      }
+    },
+    {
+      "file": "invoices/inv-072.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0047",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-04-13",
+        "due_date": "2026-05-13",
+        "currency": "GBP",
+        "subtotal_minor": 2195,
+        "tax_minor": 439,
+        "total_minor": 2634,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-073.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "NW-2026-0037",
+        "supplier_name": "Northwind Office Supplies Ltd",
+        "invoice_date": "2026-03-05",
+        "due_date": "2026-04-04",
+        "currency": "GBP",
+        "subtotal_minor": 7900,
+        "tax_minor": 1580,
+        "total_minor": 9480,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 482 1190 37"
+      }
+    },
+    {
+      "file": "invoices/inv-074.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "SR-33195",
+        "supplier_name": "Saltmarsh Recruitment Ltd",
+        "invoice_date": "2026-03-16",
+        "due_date": "2026-03-30",
+        "currency": "GBP",
+        "subtotal_minor": 61875,
+        "tax_minor": 12375,
+        "total_minor": 74250,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 618 0044 73"
+      }
+    },
+    {
+      "file": "invoices/inv-075.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "20440",
+        "supplier_name": "Larkspur Print & Design",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-04-29",
+        "currency": "GBP",
+        "subtotal_minor": 214200,
+        "tax_minor": 42840,
+        "total_minor": 257040,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 611 8823 40"
+      }
+    },
+    {
+      "file": "invoices/inv-076.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "HEC-1408",
+        "supplier_name": "Hollowbrook Electrical Contractors Ltd",
+        "invoice_date": "2026-02-16",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 25950,
+        "tax_minor": 5190,
+        "total_minor": 31140,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 317 5520 91"
+      }
+    },
+    {
+      "file": "invoices/inv-077.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "QC-26-0358",
+        "supplier_name": "Quayside Couriers Ltd",
+        "invoice_date": "2026-03-30",
+        "due_date": "2026-04-13",
+        "currency": "GBP",
+        "subtotal_minor": 23495,
+        "tax_minor": 4699,
+        "total_minor": 28194,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4486",
+        "supplier_tax_id": "GB 701 2290 58"
+      }
+    },
+    {
+      "file": "invoices/inv-078.pdf",
+      "doc_type": "INVOICE",
+      "template": "modern",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "BM-0931",
+        "supplier_name": "Brackenbury Marketing Ltd",
+        "invoice_date": "2026-04-06",
+        "due_date": "2026-05-06",
+        "currency": "GBP",
+        "subtotal_minor": 340500,
+        "tax_minor": 68100,
+        "total_minor": 408600,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 664 2059 87"
+      }
+    },
+    {
+      "file": "invoices/inv-079.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "RS0212/26",
+        "supplier_name": "Ridgeway Security Systems Ltd",
+        "invoice_date": "2026-02-16",
+        "due_date": "2026-03-18",
+        "currency": "GBP",
+        "subtotal_minor": 45600,
+        "tax_minor": 9120,
+        "total_minor": 54720,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 377 6612 08"
+      }
+    },
+    {
+      "file": "invoices/inv-080.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3322",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-03-16",
+        "due_date": "2026-04-15",
+        "currency": "GBP",
+        "subtotal_minor": 136550,
+        "tax_minor": 27310,
+        "total_minor": 163860,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-081.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "SR-33206",
+        "supplier_name": "Saltmarsh Recruitment Ltd",
+        "invoice_date": "2026-04-09",
+        "due_date": "2026-04-23",
+        "currency": "GBP",
+        "subtotal_minor": 29700,
+        "tax_minor": 5940,
+        "total_minor": 35640,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4815",
+        "supplier_tax_id": "GB 618 0044 73"
+      }
+    },
+    {
+      "file": "invoices/inv-082.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "HVL4410083",
+        "supplier_name": "Harlow Vehicle Leasing Ltd",
+        "invoice_date": "2026-03-01",
+        "due_date": "2026-03-15",
+        "currency": "GBP",
+        "subtotal_minor": 43400,
+        "tax_minor": 8680,
+        "total_minor": 52080,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 507 3308 29"
+      }
+    },
+    {
+      "file": "invoices/inv-083.pdf",
+      "doc_type": "INVOICE",
+      "template": "banner",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "HVL4410084",
+        "supplier_name": "Harlow Vehicle Leasing Ltd",
+        "invoice_date": "2026-04-01",
+        "due_date": "2026-04-15",
+        "currency": "GBP",
+        "subtotal_minor": 43400,
+        "tax_minor": 8680,
+        "total_minor": 52080,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 507 3308 29"
+      }
+    },
+    {
+      "file": "invoices/inv-084.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "QC-26-0341",
+        "supplier_name": "Quayside Couriers Ltd",
+        "invoice_date": "2026-02-26",
+        "due_date": "2026-03-12",
+        "currency": "GBP",
+        "subtotal_minor": 44800,
+        "tax_minor": 8960,
+        "total_minor": 53760,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 701 2290 58"
+      }
+    },
+    {
+      "file": "invoices/inv-085.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "CPS/22104",
+        "supplier_name": "Cotswold Packaging Supplies Ltd",
+        "invoice_date": "2026-03-06",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 70860,
+        "tax_minor": 14172,
+        "total_minor": 85032,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 391 7744 56"
+      }
+    },
+    {
+      "file": "invoices/inv-086.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "PS/07713",
+        "supplier_name": "Pemberton & Sayle Solicitors LLP",
+        "invoice_date": "2026-03-02",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 47100,
+        "tax_minor": 9420,
+        "total_minor": 56520,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4991",
+        "supplier_tax_id": "GB 120 7745 33"
+      }
+    },
+    {
+      "file": "invoices/inv-087.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "OC/26/0052",
+        "supplier_name": "Oakfield Catering Co.",
+        "invoice_date": "2026-02-26",
+        "due_date": "2026-03-19",
+        "currency": "GBP",
+        "subtotal_minor": 62775,
+        "tax_minor": 0,
+        "total_minor": 62775,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 905 3321 64"
+      }
+    },
+    {
+      "file": "invoices/inv-088.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "OC/26/0060",
+        "supplier_name": "Oakfield Catering Co.",
+        "invoice_date": "2026-03-16",
+        "due_date": "2026-04-06",
+        "currency": "GBP",
+        "subtotal_minor": 96380,
+        "tax_minor": 0,
+        "total_minor": 96380,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": "PO-4919",
+        "supplier_tax_id": "GB 905 3321 64"
+      }
+    },
+    {
+      "file": "invoices/inv-089.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "HEC-1416",
+        "supplier_name": "Hollowbrook Electrical Contractors Ltd",
+        "invoice_date": "2026-03-04",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 9800,
+        "tax_minor": 1960,
+        "total_minor": 11760,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4642",
+        "supplier_tax_id": "GB 317 5520 91"
+      }
+    },
+    {
+      "file": "invoices/inv-090.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "PS/07716",
+        "supplier_name": "Pemberton & Sayle Solicitors LLP",
+        "invoice_date": "2026-03-04",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 2660,
+        "tax_minor": 532,
+        "total_minor": 3192,
+        "discount_minor": 140,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 120 7745 33"
+      }
+    },
+    {
+      "file": "invoices/inv-091.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "OC/26/0050",
+        "supplier_name": "Oakfield Catering Co.",
+        "invoice_date": "2026-02-17",
+        "due_date": "2026-03-10",
+        "currency": "GBP",
+        "subtotal_minor": 28800,
+        "tax_minor": 0,
+        "total_minor": 28800,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": "PO-4333",
+        "supplier_tax_id": "GB 905 3321 64"
+      }
+    },
+    {
+      "file": "invoices/inv-092.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 2,
+      "invoice": {
+        "invoice_number": "MF118249",
+        "supplier_name": "Meridian Freight Ltd",
+        "invoice_date": "2026-03-09",
+        "due_date": "2026-04-08",
+        "currency": "GBP",
+        "subtotal_minor": 692500,
+        "tax_minor": 0,
+        "total_minor": 692500,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 298 1134 07"
+      }
+    },
+    {
+      "file": "invoices/inv-093.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": true,
+      "pages": 2,
+      "invoice": {
+        "invoice_number": "QC-26-0326",
+        "supplier_name": "Quayside Couriers Ltd",
+        "invoice_date": "2026-02-18",
+        "due_date": "2026-03-04",
+        "currency": "GBP",
+        "subtotal_minor": 360355,
+        "tax_minor": 72071,
+        "total_minor": 432426,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4152",
+        "supplier_tax_id": "GB 701 2290 58"
+      }
+    },
+    {
+      "file": "invoices/inv-094.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3303",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-02-20",
+        "due_date": "2026-03-22",
+        "currency": "GBP",
+        "subtotal_minor": 28500,
+        "tax_minor": 5700,
+        "total_minor": 34200,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": "PO-4811",
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-095.pdf",
+      "doc_type": "INVOICE",
+      "template": "compact",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "K-3309",
+        "supplier_name": "Kestrel IT Solutions Ltd",
+        "invoice_date": "2026-02-27",
+        "due_date": "2026-03-29",
+        "currency": "GBP",
+        "subtotal_minor": 41500,
+        "tax_minor": 8300,
+        "total_minor": 49800,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 934 4102 75"
+      }
+    },
+    {
+      "file": "invoices/inv-096.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "60143763",
+        "supplier_name": "Penrose Telecom Ltd",
+        "invoice_date": "2026-03-26",
+        "due_date": "2026-04-05",
+        "currency": "GBP",
+        "subtotal_minor": 109952,
+        "tax_minor": 21990,
+        "total_minor": 131942,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 288 1150 06"
+      }
+    },
+    {
+      "file": "invoices/inv-097.pdf",
+      "doc_type": "INVOICE",
+      "template": "boxed",
+      "scanned": true,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "RS0218/26",
+        "supplier_name": "Ridgeway Security Systems Ltd",
+        "invoice_date": "2026-04-06",
+        "due_date": "2026-05-06",
+        "currency": "GBP",
+        "subtotal_minor": 42000,
+        "tax_minor": 8400,
+        "total_minor": 50400,
+        "discount_minor": 0,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 377 6612 08"
+      }
+    },
+    {
+      "file": "invoices/inv-098.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "OC/26/1027",
+        "supplier_name": "Oakfield Catering Co.",
+        "invoice_date": "2026-03-19",
+        "due_date": "2026-04-09",
+        "currency": "GBP",
+        "subtotal_minor": 62775,
+        "tax_minor": 0,
+        "total_minor": 62775,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 905 3321 64"
+      }
+    },
+    {
+      "file": "invoices/inv-099.pdf",
+      "doc_type": "INVOICE",
+      "template": "letter",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "PS/07737",
+        "supplier_name": "Pemberton & Sayle Solicitors LLP",
+        "invoice_date": "2026-03-09",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal_minor": 44280,
+        "tax_minor": 8856,
+        "total_minor": 53136,
+        "discount_minor": 4920,
+        "vat_rate_percent": 20,
+        "po_number": null,
+        "supplier_tax_id": "GB 120 7745 33"
+      }
+    },
+    {
+      "file": "invoices/inv-100.pdf",
+      "doc_type": "INVOICE",
+      "template": "classic",
+      "scanned": false,
+      "pages": 1,
+      "invoice": {
+        "invoice_number": "WWC050350",
+        "supplier_name": "Wexford Water Coolers Ltd",
+        "invoice_date": "2026-03-16",
+        "due_date": "2026-03-30",
+        "currency": "GBP",
+        "subtotal_minor": 18350,
+        "tax_minor": 0,
+        "total_minor": 18350,
+        "discount_minor": 0,
+        "vat_rate_percent": 0,
+        "po_number": null,
+        "supplier_tax_id": "GB 213 9007 64"
+      }
+    },
+    {
+      "file": "receipts/rcp-01.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Copperleaf Café",
+        "receipt_date": "2026-04-12",
+        "currency": "GBP",
+        "total_minor": 1875,
+        "tax_minor": 313,
+        "receipt_number": "CL22368",
+        "payment_method": "CONTACTLESS ****9021"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-02.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "photo",
+      "receipt": {
+        "merchant_name": "Riverside Fuel",
+        "receipt_date": "2026-04-28",
+        "currency": "GBP",
+        "total_minor": 23469,
+        "tax_minor": 3912,
+        "receipt_number": "96036",
+        "payment_method": "CASH"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-03.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Pennyworth Stationers",
+        "receipt_date": "2026-04-08",
+        "currency": "GBP",
+        "total_minor": 2697,
+        "tax_minor": 450,
+        "receipt_number": "PW-72114",
+        "payment_method": "CASH"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-04.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Fenwick Taxis",
+        "receipt_date": "2026-04-25",
+        "currency": "GBP",
+        "total_minor": 12850,
+        "tax_minor": 0,
+        "receipt_number": "FT42583",
+        "payment_method": "CONTACTLESS ****9021"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-05.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "The Marlowe Hotel",
+        "receipt_date": "2026-03-16",
+        "currency": "GBP",
+        "total_minor": 3450,
+        "tax_minor": 575,
+        "receipt_number": "MH57233",
+        "payment_method": "VISA DEBIT ****4417"
+      },
+      "card_payment_line": "S-028"
+    },
+    {
+      "file": "receipts/rcp-06.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Brindle & Oak Hardware",
+        "receipt_date": "2026-04-22",
+        "currency": "GBP",
+        "total_minor": 1887,
+        "tax_minor": 315,
+        "receipt_number": "BO57302",
+        "payment_method": "VISA DEBIT ****4417"
+      },
+      "card_payment_line": "S-101"
+    },
+    {
+      "file": "receipts/rcp-07.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Northgate Car Park",
+        "receipt_date": "2026-04-18",
+        "currency": "GBP",
+        "total_minor": 6600,
+        "tax_minor": 1100,
+        "receipt_number": "12900",
+        "payment_method": "VISA DEBIT ****4417"
+      },
+      "card_payment_line": "S-097"
+    },
+    {
+      "file": "receipts/rcp-08.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "photo",
+      "receipt": {
+        "merchant_name": "Wren's Bakery",
+        "receipt_date": "2026-03-07",
+        "currency": "GBP",
+        "total_minor": 9450,
+        "tax_minor": 0,
+        "receipt_number": "W91924",
+        "payment_method": "CONTACTLESS ****9021"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-09.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "photo",
+      "receipt": {
+        "merchant_name": "Pennine Rail",
+        "receipt_date": "2026-04-06",
+        "currency": "GBP",
+        "total_minor": 28620,
+        "tax_minor": 0,
+        "receipt_number": "PR41301",
+        "payment_method": "CASH"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-10.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "photo",
+      "receipt": {
+        "merchant_name": "Mosswood Garden Centre",
+        "receipt_date": "2026-04-02",
+        "currency": "GBP",
+        "total_minor": 17895,
+        "tax_minor": 2983,
+        "receipt_number": "MG94266",
+        "payment_method": "CASH"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-11.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Copperleaf Café",
+        "receipt_date": "2026-04-02",
+        "currency": "GBP",
+        "total_minor": 650,
+        "tax_minor": 108,
+        "receipt_number": "CL92988",
+        "payment_method": "CASH"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-12.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Riverside Fuel",
+        "receipt_date": "2026-03-09",
+        "currency": "GBP",
+        "total_minor": 6402,
+        "tax_minor": 1067,
+        "receipt_number": "57192",
+        "payment_method": "VISA DEBIT ****4417"
+      },
+      "card_payment_line": "S-018"
+    },
+    {
+      "file": "receipts/rcp-13.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Pennyworth Stationers",
+        "receipt_date": "2026-03-13",
+        "currency": "GBP",
+        "total_minor": 7386,
+        "tax_minor": 1231,
+        "receipt_number": "PW-70278",
+        "payment_method": "CASH"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-14.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "scan",
+      "receipt": {
+        "merchant_name": "Fenwick Taxis",
+        "receipt_date": "2026-03-22",
+        "currency": "GBP",
+        "total_minor": 7600,
+        "tax_minor": 0,
+        "receipt_number": "FT10019",
+        "payment_method": "CONTACTLESS ****9021"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-15.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "The Marlowe Hotel",
+        "receipt_date": "2026-03-30",
+        "currency": "GBP",
+        "total_minor": 1200,
+        "tax_minor": 200,
+        "receipt_number": "MH57407",
+        "payment_method": "VISA DEBIT ****4417"
+      },
+      "card_payment_line": "S-052"
+    },
+    {
+      "file": "receipts/rcp-16.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Brindle & Oak Hardware",
+        "receipt_date": "2026-03-31",
+        "currency": "GBP",
+        "total_minor": 8039,
+        "tax_minor": 1340,
+        "receipt_number": "BO95952",
+        "payment_method": "CONTACTLESS ****9021"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-17.pdf",
+      "doc_type": "RECEIPT",
+      "scanned": false,
+      "capture": "pdf",
+      "receipt": {
+        "merchant_name": "Northgate Car Park",
+        "receipt_date": "2026-04-01",
+        "currency": "GBP",
+        "total_minor": 6050,
+        "tax_minor": 1008,
+        "receipt_number": "65859",
+        "payment_method": "CONTACTLESS ****9021"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-18.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "scan",
+      "receipt": {
+        "merchant_name": "Wren's Bakery",
+        "receipt_date": "2026-03-30",
+        "currency": "GBP",
+        "total_minor": 3500,
+        "tax_minor": 0,
+        "receipt_number": "W61012",
+        "payment_method": "VISA DEBIT ****4417"
+      },
+      "card_payment_line": "S-053"
+    },
+    {
+      "file": "receipts/rcp-19.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "photo",
+      "receipt": {
+        "merchant_name": "Pennine Rail",
+        "receipt_date": "2026-04-09",
+        "currency": "GBP",
+        "total_minor": 1890,
+        "tax_minor": 0,
+        "receipt_number": "PR61464",
+        "payment_method": "CONTACTLESS ****9021"
+      },
+      "card_payment_line": null
+    },
+    {
+      "file": "receipts/rcp-20.jpg",
+      "doc_type": "RECEIPT",
+      "scanned": true,
+      "capture": "photo",
+      "receipt": {
+        "merchant_name": "Mosswood Garden Centre",
+        "receipt_date": "2026-04-12",
+        "currency": "GBP",
+        "total_minor": 3849,
+        "tax_minor": 642,
+        "receipt_number": "MG95830",
+        "payment_method": "VISA DEBIT ****4417"
+      },
+      "card_payment_line": "S-084"
+    },
+    {
+      "file": "bank-statement.pdf",
+      "doc_type": "BANK_STATEMENT",
+      "scanned": false,
+      "opening_balance_minor": 18642055,
+      "closing_balance_minor": 10935338,
+      "transactions": [
+        {
+          "key": "S-001",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 553320,
+          "description": "FASTER PAYMENT QUAYSIDE COURIERS QC-26-0310 QC-26-0326",
+          "balance_minor": 18088735
+        },
+        {
+          "key": "S-002",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 40200,
+          "description": "DD PENROSE TELECOM",
+          "balance_minor": 18048535
+        },
+        {
+          "key": "S-003",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 52080,
+          "description": "DD HARLOW VEHICLE LEAS",
+          "balance_minor": 17996455
+        },
+        {
+          "key": "S-004",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 23424,
+          "description": "FP NORTHWIND OFFICE SU NW-2026-0031",
+          "balance_minor": 17973031
+        },
+        {
+          "key": "S-005",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 425000,
+          "description": "SO HARBOURSIDE ESTATES RENT",
+          "balance_minor": 17548031
+        },
+        {
+          "key": "S-006",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 18940,
+          "description": "CARD 4417 SKYLARK AIRWAYS",
+          "balance_minor": 17529091
+        },
+        {
+          "key": "S-007",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 1199,
+          "description": "CARD 4417 NIMBUS CLOUD STORAGE",
+          "balance_minor": 17527892
+        },
+        {
+          "key": "S-008",
+          "txn_date": "2026-03-03",
+          "direction": "DEBIT",
+          "amount_minor": 9360,
+          "description": "DD WEXFORD WATER",
+          "balance_minor": 17518532
+        },
+        {
+          "key": "S-009",
+          "txn_date": "2026-03-03",
+          "direction": "DEBIT",
+          "amount_minor": 531960,
+          "description": "FP KESTREL IT SOLUTION K3302",
+          "balance_minor": 16986572
+        },
+        {
+          "key": "S-010",
+          "txn_date": "2026-03-06",
+          "direction": "DEBIT",
+          "amount_minor": 28680,
+          "description": "FASTER PAYMENT FERNHILL SOFTWARE FS-2026-00118",
+          "balance_minor": 16957892
+        },
+        {
+          "key": "S-011",
+          "txn_date": "2026-03-06",
+          "direction": "DEBIT",
+          "amount_minor": 93930,
+          "description": "FP BRIGHTWATER CLEANIN BCS01184",
+          "balance_minor": 16863962
+        },
+        {
+          "key": "S-012",
+          "txn_date": "2026-03-06",
+          "direction": "DEBIT",
+          "amount_minor": 62775,
+          "description": "TFR OAKFIELD CATERING REF OC",
+          "balance_minor": 16801187
+        },
+        {
+          "key": "S-013",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 129300,
+          "description": "FP NORTHWIND OFFICE SU NW-2026-0035",
+          "balance_minor": 16671887
+        },
+        {
+          "key": "S-014",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 53760,
+          "description": "TFR QUAYSIDE COURIERS REF QC",
+          "balance_minor": 16618127
+        },
+        {
+          "key": "S-015",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 28800,
+          "description": "TFR OAKFIELD CATERING REF OC",
+          "balance_minor": 16589327
+        },
+        {
+          "key": "S-016",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 34200,
+          "description": "FP KESTREL IT SOLUTION K3303",
+          "balance_minor": 16555127
+        },
+        {
+          "key": "S-017",
+          "txn_date": "2026-03-11",
+          "direction": "DEBIT",
+          "amount_minor": 676170,
+          "description": "FP SALTMARSH RECRUITME SR33190",
+          "balance_minor": 15878957
+        },
+        {
+          "key": "S-018",
+          "txn_date": "2026-03-11",
+          "direction": "DEBIT",
+          "amount_minor": 6402,
+          "description": "CARD 4417 RIVERSIDE FUEL KIRKS",
+          "balance_minor": 15872555
+        },
+        {
+          "key": "S-019",
+          "txn_date": "2026-03-12",
+          "direction": "DEBIT",
+          "amount_minor": 268140,
+          "description": "FP HOLLOWBROOK ELECTRI HEC-1424",
+          "balance_minor": 15604415
+        },
+        {
+          "key": "S-020",
+          "txn_date": "2026-03-12",
+          "direction": "DEBIT",
+          "amount_minor": 58734,
+          "description": "DD WEXFORD WATER",
+          "balance_minor": 15545681
+        },
+        {
+          "key": "S-021",
+          "txn_date": "2026-03-12",
+          "direction": "DEBIT",
+          "amount_minor": 48334,
+          "description": "DD BRAMBLE ENERGY",
+          "balance_minor": 15497347
+        },
+        {
+          "key": "S-022",
+          "txn_date": "2026-03-13",
+          "direction": "DEBIT",
+          "amount_minor": 31140,
+          "description": "FP HOLLOWBROOK ELECTRI HEC-1408",
+          "balance_minor": 15466207
+        },
+        {
+          "key": "S-023",
+          "txn_date": "2026-03-16",
+          "direction": "DEBIT",
+          "amount_minor": 80400,
+          "description": "FP QUAYSIDE COURIERS QC260346",
+          "balance_minor": 15385807
+        },
+        {
+          "key": "S-024",
+          "txn_date": "2026-03-16",
+          "direction": "DEBIT",
+          "amount_minor": 22680,
+          "description": "FP T CLARKE TC041",
+          "balance_minor": 15363127
+        },
+        {
+          "key": "S-025",
+          "txn_date": "2026-03-16",
+          "direction": "DEBIT",
+          "amount_minor": 52080,
+          "description": "DD HARLOW VEHICLE LEAS",
+          "balance_minor": 15311047
+        },
+        {
+          "key": "S-026",
+          "txn_date": "2026-03-16",
+          "direction": "CREDIT",
+          "amount_minor": 1923850,
+          "description": "BGC HOLLIS AND SONS LT REF SINV-1040",
+          "balance_minor": 17234897
+        },
+        {
+          "key": "S-027",
+          "txn_date": "2026-03-18",
+          "direction": "DEBIT",
+          "amount_minor": 2500,
+          "description": "CHAPS PAYMENT FEE",
+          "balance_minor": 17232397
+        },
+        {
+          "key": "S-028",
+          "txn_date": "2026-03-18",
+          "direction": "DEBIT",
+          "amount_minor": 3450,
+          "description": "CARD 4417 MARLOWE HOTEL YORK",
+          "balance_minor": 17228947
+        },
+        {
+          "key": "S-029",
+          "txn_date": "2026-03-19",
+          "direction": "DEBIT",
+          "amount_minor": 254100,
+          "description": "FP BRACKENBURY MARKETI BM-0905",
+          "balance_minor": 16974847
+        },
+        {
+          "key": "S-030",
+          "txn_date": "2026-03-19",
+          "direction": "DEBIT",
+          "amount_minor": 54720,
+          "description": "FASTER PAYMENT RIDGEWAY SECURITY RS0212/26",
+          "balance_minor": 16920127
+        },
+        {
+          "key": "S-031",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 74250,
+          "description": "FP SALTMARSH RECRUITME SR33195",
+          "balance_minor": 16845877
+        },
+        {
+          "key": "S-032",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 56520,
+          "description": "BACS PEMBERTON & SAYLE",
+          "balance_minor": 16789357
+        },
+        {
+          "key": "S-033",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 96380,
+          "description": "TFR OAKFIELD CATERING REF OC",
+          "balance_minor": 16692977
+        },
+        {
+          "key": "S-034",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 1199,
+          "description": "CARD 4417 NIMBUS CLOUD STORAGE",
+          "balance_minor": 16691778
+        },
+        {
+          "key": "S-035",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 6120,
+          "description": "CARD 4417 RIVERSIDE FUEL KIRKS",
+          "balance_minor": 16685658
+        },
+        {
+          "key": "S-036",
+          "txn_date": "2026-03-24",
+          "direction": "DEBIT",
+          "amount_minor": 279060,
+          "description": "FP KESTREL IT SOLUTION K3308",
+          "balance_minor": 16406598
+        },
+        {
+          "key": "S-037",
+          "txn_date": "2026-03-24",
+          "direction": "DEBIT",
+          "amount_minor": 11760,
+          "description": "FP HOLLOWBROOK ELECTRI HEC-1416",
+          "balance_minor": 16394838
+        },
+        {
+          "key": "S-038",
+          "txn_date": "2026-03-25",
+          "direction": "DEBIT",
+          "amount_minor": 3935487,
+          "description": "BACS SALARIES MAR26",
+          "balance_minor": 12459351
+        },
+        {
+          "key": "S-039",
+          "txn_date": "2026-03-26",
+          "direction": "DEBIT",
+          "amount_minor": 2399,
+          "description": "CARD 4417 BYTEHOST WEB SERVICES",
+          "balance_minor": 12456952
+        },
+        {
+          "key": "S-040",
+          "txn_date": "2026-03-27",
+          "direction": "DEBIT",
+          "amount_minor": 85032,
+          "description": "FASTER PAYMENT COTSWOLD PACKAGING CPS/22104",
+          "balance_minor": 12371920
+        },
+        {
+          "key": "S-041",
+          "txn_date": "2026-03-27",
+          "direction": "CREDIT",
+          "amount_minor": 13500,
+          "description": "FP KESTREL IT SOLUTION REFUND CN0117",
+          "balance_minor": 12385420
+        },
+        {
+          "key": "S-042",
+          "txn_date": "2026-03-27",
+          "direction": "DEBIT",
+          "amount_minor": 1265,
+          "description": "CARD 4417 COPPERLEAF CAFE",
+          "balance_minor": 12384155
+        },
+        {
+          "key": "S-043",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 60912,
+          "description": "FP ASHCOMBE TIMBER AT88120 AT88123",
+          "balance_minor": 12323243
+        },
+        {
+          "key": "S-044",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 115140,
+          "description": "TFR OAKFIELD CATERING REF OC",
+          "balance_minor": 12208103
+        },
+        {
+          "key": "S-045",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 83835,
+          "description": "FASTER PAYMENT MERIDIAN FREIGHT MF118230",
+          "balance_minor": 12124268
+        },
+        {
+          "key": "S-046",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 40320,
+          "description": "FASTER PAYMENT KESTREL IT SOLUTION K-3319",
+          "balance_minor": 12083948
+        },
+        {
+          "key": "S-047",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 72952,
+          "description": "DD PENROSE TELECOM",
+          "balance_minor": 12010996
+        },
+        {
+          "key": "S-048",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 86274,
+          "description": "TFR NORTHWIND OFFICE SU REF",
+          "balance_minor": 11924722
+        },
+        {
+          "key": "S-049",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 379200,
+          "description": "FP GREYSTONE FACILITIE GFM40215",
+          "balance_minor": 11545522
+        },
+        {
+          "key": "S-050",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 49800,
+          "description": "FP KESTREL IT SOLUTION K3309",
+          "balance_minor": 11495722
+        },
+        {
+          "key": "S-051",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 18350,
+          "description": "DD WEXFORD WATER",
+          "balance_minor": 11477372
+        },
+        {
+          "key": "S-052",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 1200,
+          "description": "CARD 4417 MARLOWE HOTEL YORK",
+          "balance_minor": 11476172
+        },
+        {
+          "key": "S-053",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 3500,
+          "description": "CARD 4417 WRENS BAKERY",
+          "balance_minor": 11472672
+        },
+        {
+          "key": "S-054",
+          "txn_date": "2026-03-31",
+          "direction": "DEBIT",
+          "amount_minor": 194048,
+          "description": "FP NORTHWIND OFFICE SU NW-2026-0035",
+          "balance_minor": 11278624
+        },
+        {
+          "key": "S-055",
+          "txn_date": "2026-03-31",
+          "direction": "DEBIT",
+          "amount_minor": 48461,
+          "description": "FP NORTHWIND OFFICE SU NW-2026-0046",
+          "balance_minor": 11230163
+        },
+        {
+          "key": "S-056",
+          "txn_date": "2026-03-31",
+          "direction": "DEBIT",
+          "amount_minor": 9480,
+          "description": "FP NORTHWIND OFFICE SU NW-2026-0037",
+          "balance_minor": 11220683
+        },
+        {
+          "key": "S-057",
+          "txn_date": "2026-03-31",
+          "direction": "DEBIT",
+          "amount_minor": 1850,
+          "description": "SERVICE CHARGE MAR",
+          "balance_minor": 11218833
+        },
+        {
+          "key": "S-058",
+          "txn_date": "2026-03-31",
+          "direction": "CREDIT",
+          "amount_minor": 301,
+          "description": "GROSS INTEREST",
+          "balance_minor": 11219134
+        },
+        {
+          "key": "S-059",
+          "txn_date": "2026-04-01",
+          "direction": "DEBIT",
+          "amount_minor": 24960,
+          "description": "FP HOLLOWBROOK ELECTRI HEC1430",
+          "balance_minor": 11194174
+        },
+        {
+          "key": "S-060",
+          "txn_date": "2026-04-01",
+          "direction": "DEBIT",
+          "amount_minor": 425000,
+          "description": "SO HARBOURSIDE ESTATES RENT",
+          "balance_minor": 10769174
+        },
+        {
+          "key": "S-061",
+          "txn_date": "2026-04-02",
+          "direction": "DEBIT",
+          "amount_minor": 93430,
+          "description": "BACS BRIGHTWATER CLEANIN",
+          "balance_minor": 10675744
+        },
+        {
+          "key": "S-062",
+          "txn_date": "2026-04-02",
+          "direction": "DEBIT",
+          "amount_minor": 78000,
+          "description": "FP KESTREL IT SOLUTION K3313",
+          "balance_minor": 10597744
+        },
+        {
+          "key": "S-063",
+          "txn_date": "2026-04-03",
+          "direction": "DEBIT",
+          "amount_minor": 163860,
+          "description": "FP KESTREL IT SOLUTION K3322",
+          "balance_minor": 10433884
+        },
+        {
+          "key": "S-064",
+          "txn_date": "2026-04-03",
+          "direction": "CREDIT",
+          "amount_minor": 1935500,
+          "description": "BGC HOLLIS AND SONS LT REF SINV-1059",
+          "balance_minor": 12369384
+        },
+        {
+          "key": "S-065",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 390000,
+          "description": "FP BRACKENBURY MARKETI BM-0918",
+          "balance_minor": 11979384
+        },
+        {
+          "key": "S-066",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 136440,
+          "description": "FP KESTREL IT SOLUTION K3316",
+          "balance_minor": 11842944
+        },
+        {
+          "key": "S-067",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 11760,
+          "description": "FP RIDGEWAY SECURITY RS0213/26",
+          "balance_minor": 11831184
+        },
+        {
+          "key": "S-068",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 495000,
+          "description": "FP SALTMARSH RECRUITME SR33201",
+          "balance_minor": 11336184
+        },
+        {
+          "key": "S-069",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 26694,
+          "description": "FP QUAYSIDE COURIERS QC-26-0358",
+          "balance_minor": 11309490
+        },
+        {
+          "key": "S-070",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 3192,
+          "description": "BACS PEMBERTON & SAYLE",
+          "balance_minor": 11306298
+        },
+        {
+          "key": "S-071",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 131942,
+          "description": "DD PENROSE TELECOM",
+          "balance_minor": 11174356
+        },
+        {
+          "key": "S-072",
+          "txn_date": "2026-04-06",
+          "direction": "CREDIT",
+          "amount_minor": 460850,
+          "description": "FP FAIRHAVEN HOMES LT SINV1046",
+          "balance_minor": 11635206
+        },
+        {
+          "key": "S-073",
+          "txn_date": "2026-04-07",
+          "direction": "DEBIT",
+          "amount_minor": 28680,
+          "description": "FP FERNHILL SOFTWARE FS-2026-00119",
+          "balance_minor": 11606526
+        },
+        {
+          "key": "S-074",
+          "txn_date": "2026-04-07",
+          "direction": "DEBIT",
+          "amount_minor": 1284020,
+          "description": "DD HMRC VAT",
+          "balance_minor": 10322506
+        },
+        {
+          "key": "S-075",
+          "txn_date": "2026-04-07",
+          "direction": "CREDIT",
+          "amount_minor": 1794450,
+          "description": "FP BRIAR LANE DEVELOP SINV1053",
+          "balance_minor": 12116956
+        },
+        {
+          "key": "S-076",
+          "txn_date": "2026-04-09",
+          "direction": "DEBIT",
+          "amount_minor": 207600,
+          "description": "FP BRACKENBURY MARKETI BM-0929",
+          "balance_minor": 11909356
+        },
+        {
+          "key": "S-077",
+          "txn_date": "2026-04-09",
+          "direction": "DEBIT",
+          "amount_minor": 292980,
+          "description": "FASTER PAYMENT MERIDIAN FREIGHT MF118288",
+          "balance_minor": 11616376
+        },
+        {
+          "key": "S-078",
+          "txn_date": "2026-04-09",
+          "direction": "DEBIT",
+          "amount_minor": 54160,
+          "description": "FP RIDGEWAY SECURITY RS0219/26",
+          "balance_minor": 11562216
+        },
+        {
+          "key": "S-079",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 273960,
+          "description": "BACS LARKSPUR PRINT REMITTANCE 3 INVOICES",
+          "balance_minor": 11288256
+        },
+        {
+          "key": "S-080",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 106400,
+          "description": "TFR T CLARKE REF TC044",
+          "balance_minor": 11181856
+        },
+        {
+          "key": "S-081",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 100000,
+          "description": "FASTER PAYMENT MERIDIAN FREIGHT MF118317",
+          "balance_minor": 11081856
+        },
+        {
+          "key": "S-082",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 625878,
+          "description": "FASTER PAYMENT COTSWOLD PACKAGING CPS/22130",
+          "balance_minor": 10455978
+        },
+        {
+          "key": "S-083",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 51254,
+          "description": "DD BRAMBLE ENERGY",
+          "balance_minor": 10404724
+        },
+        {
+          "key": "S-084",
+          "txn_date": "2026-04-14",
+          "direction": "DEBIT",
+          "amount_minor": 3849,
+          "description": "CARD 4417 MOSSWOOD GARDEN CTR",
+          "balance_minor": 10400875
+        },
+        {
+          "key": "S-085",
+          "txn_date": "2026-04-15",
+          "direction": "DEBIT",
+          "amount_minor": 61032,
+          "description": "FASTER PAYMENT COTSWOLD PACKAGING CPS/22176",
+          "balance_minor": 10339843
+        },
+        {
+          "key": "S-086",
+          "txn_date": "2026-04-15",
+          "direction": "DEBIT",
+          "amount_minor": 58548,
+          "description": "FASTER PAYMENT COTSWOLD PACKAGING CPS/22142",
+          "balance_minor": 10281295
+        },
+        {
+          "key": "S-087",
+          "txn_date": "2026-04-15",
+          "direction": "DEBIT",
+          "amount_minor": 52080,
+          "description": "DD HARLOW VEHICLE LEAS",
+          "balance_minor": 10229215
+        },
+        {
+          "key": "S-088",
+          "txn_date": "2026-04-16",
+          "direction": "DEBIT",
+          "amount_minor": 41230,
+          "description": "FASTER PAYMENT MERIDIAN FREIGHT MF118315",
+          "balance_minor": 10187985
+        },
+        {
+          "key": "S-089",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 6975,
+          "description": "DD WEXFORD WATER",
+          "balance_minor": 10181010
+        },
+        {
+          "key": "S-090",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 203400,
+          "description": "FP KESTREL IT SOLUTION K3324",
+          "balance_minor": 9977610
+        },
+        {
+          "key": "S-091",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 882,
+          "description": "FP ASHCOMBE TIMBER AT88134",
+          "balance_minor": 9976728
+        },
+        {
+          "key": "S-092",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 92040,
+          "description": "TFR OAKFIELD CATERING REF OC",
+          "balance_minor": 9884688
+        },
+        {
+          "key": "S-093",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 77320,
+          "description": "FP ASHCOMBE TIMBER AT88133",
+          "balance_minor": 9807368
+        },
+        {
+          "key": "S-094",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 5875,
+          "description": "FP NORTHWIND OFFICE SU NW-2026-0040",
+          "balance_minor": 9801493
+        },
+        {
+          "key": "S-095",
+          "txn_date": "2026-04-20",
+          "direction": "CREDIT",
+          "amount_minor": 1125299,
+          "description": "BGC CALLOWAY DESIGN ST REF SINV-1049",
+          "balance_minor": 10926792
+        },
+        {
+          "key": "S-096",
+          "txn_date": "2026-04-20",
+          "direction": "CREDIT",
+          "amount_minor": 1817899,
+          "description": "FP THISTLEDOWN HOTELS SINV1055",
+          "balance_minor": 12744691
+        },
+        {
+          "key": "S-097",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 6600,
+          "description": "CARD 4417 NORTHGATE PARKING",
+          "balance_minor": 12738091
+        },
+        {
+          "key": "S-098",
+          "txn_date": "2026-04-21",
+          "direction": "DEBIT",
+          "amount_minor": 76800,
+          "description": "FP GREYSTONE FACILITIE GFM40243",
+          "balance_minor": 12661291
+        },
+        {
+          "key": "S-099",
+          "txn_date": "2026-04-21",
+          "direction": "DEBIT",
+          "amount_minor": 35640,
+          "description": "FP SALTMARSH RECRUITME SR33206",
+          "balance_minor": 12625651
+        },
+        {
+          "key": "S-100",
+          "txn_date": "2026-04-24",
+          "direction": "DEBIT",
+          "amount_minor": 408600,
+          "description": "FP BRACKENBURY MARKETI BM-0931",
+          "balance_minor": 12217051
+        },
+        {
+          "key": "S-101",
+          "txn_date": "2026-04-24",
+          "direction": "DEBIT",
+          "amount_minor": 1887,
+          "description": "CARD 4417 BRINDLE AND OAK",
+          "balance_minor": 12215164
+        },
+        {
+          "key": "S-102",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 106432,
+          "description": "FP T CLARKE TC044",
+          "balance_minor": 12108732
+        },
+        {
+          "key": "S-103",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 54499,
+          "description": "FP MERIDIAN FREIGHT MF118317",
+          "balance_minor": 12054233
+        },
+        {
+          "key": "S-104",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 22752,
+          "description": "FASTER PAYMENT COTSWOLD PACKAGING CPS/22165",
+          "balance_minor": 12031481
+        },
+        {
+          "key": "S-105",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 3896293,
+          "description": "BACS SALARIES APR26",
+          "balance_minor": 8135188
+        },
+        {
+          "key": "S-106",
+          "txn_date": "2026-04-27",
+          "direction": "CREDIT",
+          "amount_minor": 1888500,
+          "description": "FP AMBERLEY RETAIL GR SINV1044",
+          "balance_minor": 10023688
+        },
+        {
+          "key": "S-107",
+          "txn_date": "2026-04-27",
+          "direction": "CREDIT",
+          "amount_minor": 1007850,
+          "description": "FP AMBERLEY RETAIL GR SINV1062",
+          "balance_minor": 11031538
+        },
+        {
+          "key": "S-108",
+          "txn_date": "2026-04-30",
+          "direction": "DEBIT",
+          "amount_minor": 44000,
+          "description": "TFR MERIDIAN FREIGHT REF MF1",
+          "balance_minor": 10987538
+        },
+        {
+          "key": "S-109",
+          "txn_date": "2026-04-30",
+          "direction": "DEBIT",
+          "amount_minor": 50400,
+          "description": "FASTER PAYMENT RIDGEWAY SECURITY RS0218/26",
+          "balance_minor": 10937138
+        },
+        {
+          "key": "S-110",
+          "txn_date": "2026-04-30",
+          "direction": "DEBIT",
+          "amount_minor": 2140,
+          "description": "SERVICE CHARGE APR",
+          "balance_minor": 10934998
+        },
+        {
+          "key": "S-111",
+          "txn_date": "2026-04-30",
+          "direction": "CREDIT",
+          "amount_minor": 340,
+          "description": "GROSS INTEREST",
+          "balance_minor": 10935338
+        }
+      ]
+    },
+    {
+      "file": "transaction-listing.xlsx",
+      "doc_type": "TRANSACTION_LISTING",
+      "scanned": false,
+      "opening_balance_minor": 18642055,
+      "closing_balance_minor": 10893588,
+      "transactions": [
+        {
+          "key": "L-001",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 553320,
+          "description": "Quayside Couriers Ltd",
+          "reference": "QC-26-0310, QC-26-0326",
+          "balance_minor": 18088735,
+          "same_payment_as": "S-001"
+        },
+        {
+          "key": "L-002",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 40200,
+          "description": "Penrose Telecom Ltd",
+          "reference": "60142257",
+          "balance_minor": 18048535,
+          "same_payment_as": "S-002"
+        },
+        {
+          "key": "L-003",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 52080,
+          "description": "Harlow Vehicle Leasing Ltd",
+          "reference": "HVL4410082",
+          "balance_minor": 17996455,
+          "same_payment_as": "S-003"
+        },
+        {
+          "key": "L-004",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 531960,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": null,
+          "balance_minor": 17464495,
+          "same_payment_as": "S-009"
+        },
+        {
+          "key": "L-005",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 23424,
+          "description": "Northwind Office Supplies Ltd",
+          "reference": "NW-2026-0031",
+          "balance_minor": 17441071,
+          "same_payment_as": "S-004"
+        },
+        {
+          "key": "L-006",
+          "txn_date": "2026-03-02",
+          "direction": "DEBIT",
+          "amount_minor": 425000,
+          "description": "Harbourside Estates",
+          "reference": "Rent Unit 12 March",
+          "balance_minor": 17016071,
+          "same_payment_as": "S-005"
+        },
+        {
+          "key": "L-007",
+          "txn_date": "2026-03-03",
+          "direction": "DEBIT",
+          "amount_minor": 9360,
+          "description": "Wexford Water Coolers Ltd",
+          "reference": "WWC050318",
+          "balance_minor": 17006711,
+          "same_payment_as": "S-008"
+        },
+        {
+          "key": "L-008",
+          "txn_date": "2026-03-06",
+          "direction": "DEBIT",
+          "amount_minor": 28680,
+          "description": "Fernhill Software Ltd",
+          "reference": "FS-2026-00118",
+          "balance_minor": 16978031,
+          "same_payment_as": "S-010"
+        },
+        {
+          "key": "L-009",
+          "txn_date": "2026-03-06",
+          "direction": "DEBIT",
+          "amount_minor": 93930,
+          "description": "Brightwater Cleaning Services",
+          "reference": "BCS01184",
+          "balance_minor": 16884101,
+          "same_payment_as": "S-011"
+        },
+        {
+          "key": "L-010",
+          "txn_date": "2026-03-06",
+          "direction": "DEBIT",
+          "amount_minor": 62775,
+          "description": "Oakfield Catering Co.",
+          "reference": "OC/26/0052",
+          "balance_minor": 16821326,
+          "same_payment_as": "S-012"
+        },
+        {
+          "key": "L-011",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 129300,
+          "description": "Northwind Office Supplies Ltd",
+          "reference": "NW-2026-0035",
+          "balance_minor": 16692026,
+          "same_payment_as": "S-013"
+        },
+        {
+          "key": "L-012",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 53760,
+          "description": "Quayside Couriers Ltd",
+          "reference": "QC-26-0341",
+          "balance_minor": 16638266,
+          "same_payment_as": "S-014"
+        },
+        {
+          "key": "L-013",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 28800,
+          "description": "Oakfield Catering Co.",
+          "reference": "OC/26/0050",
+          "balance_minor": 16609466,
+          "same_payment_as": "S-015"
+        },
+        {
+          "key": "L-014",
+          "txn_date": "2026-03-09",
+          "direction": "DEBIT",
+          "amount_minor": 34200,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3303",
+          "balance_minor": 16575266,
+          "same_payment_as": "S-016"
+        },
+        {
+          "key": "L-015",
+          "txn_date": "2026-03-11",
+          "direction": "DEBIT",
+          "amount_minor": 676170,
+          "description": "Saltmarsh Recruitment Ltd",
+          "reference": "SR-33190",
+          "balance_minor": 15899096,
+          "same_payment_as": "S-017"
+        },
+        {
+          "key": "L-016",
+          "txn_date": "2026-03-12",
+          "direction": "DEBIT",
+          "amount_minor": 268140,
+          "description": "Hollowbrook Electrical Contractors Ltd",
+          "reference": "HEC-1424",
+          "balance_minor": 15630956,
+          "same_payment_as": "S-019"
+        },
+        {
+          "key": "L-017",
+          "txn_date": "2026-03-12",
+          "direction": "DEBIT",
+          "amount_minor": 58734,
+          "description": "Wexford Water Coolers Ltd",
+          "reference": "WWC050337",
+          "balance_minor": 15572222,
+          "same_payment_as": "S-020"
+        },
+        {
+          "key": "L-018",
+          "txn_date": "2026-03-12",
+          "direction": "DEBIT",
+          "amount_minor": 48334,
+          "description": "Bramble Energy",
+          "reference": null,
+          "balance_minor": 15523888,
+          "same_payment_as": "S-021"
+        },
+        {
+          "key": "L-019",
+          "txn_date": "2026-03-13",
+          "direction": "DEBIT",
+          "amount_minor": 31140,
+          "description": "Hollowbrook Electrical Contractors Ltd",
+          "reference": null,
+          "balance_minor": 15492748,
+          "same_payment_as": "S-022"
+        },
+        {
+          "key": "L-020",
+          "txn_date": "2026-03-16",
+          "direction": "DEBIT",
+          "amount_minor": 80400,
+          "description": "Quayside Couriers Ltd",
+          "reference": "QC-26-0346",
+          "balance_minor": 15412348,
+          "same_payment_as": "S-023"
+        },
+        {
+          "key": "L-021",
+          "txn_date": "2026-03-16",
+          "direction": "DEBIT",
+          "amount_minor": 22680,
+          "description": "Tamsin Clarke Interiors",
+          "reference": "TC041",
+          "balance_minor": 15389668,
+          "same_payment_as": "S-024"
+        },
+        {
+          "key": "L-022",
+          "txn_date": "2026-03-16",
+          "direction": "DEBIT",
+          "amount_minor": 52080,
+          "description": "Harlow Vehicle Leasing Ltd",
+          "reference": null,
+          "balance_minor": 15337588,
+          "same_payment_as": "S-025"
+        },
+        {
+          "key": "L-023",
+          "txn_date": "2026-03-16",
+          "direction": "CREDIT",
+          "amount_minor": 1923850,
+          "description": "Hollis & Sons Ltd",
+          "reference": "SINV-1040",
+          "balance_minor": 17261438,
+          "same_payment_as": "S-026"
+        },
+        {
+          "key": "L-024",
+          "txn_date": "2026-03-19",
+          "direction": "DEBIT",
+          "amount_minor": 254100,
+          "description": "Brackenbury Marketing Ltd",
+          "reference": "BM-0905",
+          "balance_minor": 17007338,
+          "same_payment_as": "S-029"
+        },
+        {
+          "key": "L-025",
+          "txn_date": "2026-03-19",
+          "direction": "DEBIT",
+          "amount_minor": 54720,
+          "description": "Ridgeway Security Systems Ltd",
+          "reference": "RS0212/26",
+          "balance_minor": 16952618,
+          "same_payment_as": "S-030"
+        },
+        {
+          "key": "L-026",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 74250,
+          "description": "Saltmarsh Recruitment Ltd",
+          "reference": "SR-33195",
+          "balance_minor": 16878368,
+          "same_payment_as": "S-031"
+        },
+        {
+          "key": "L-027",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 56520,
+          "description": "Pemberton & Sayle Solicitors LLP",
+          "reference": "PS/07713",
+          "balance_minor": 16821848,
+          "same_payment_as": "S-032"
+        },
+        {
+          "key": "L-028",
+          "txn_date": "2026-03-23",
+          "direction": "DEBIT",
+          "amount_minor": 96380,
+          "description": "Oakfield Catering Co.",
+          "reference": "OC/26/0060",
+          "balance_minor": 16725468,
+          "same_payment_as": "S-033"
+        },
+        {
+          "key": "L-029",
+          "txn_date": "2026-03-24",
+          "direction": "DEBIT",
+          "amount_minor": 279060,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3308",
+          "balance_minor": 16446408,
+          "same_payment_as": "S-036"
+        },
+        {
+          "key": "L-030",
+          "txn_date": "2026-03-24",
+          "direction": "DEBIT",
+          "amount_minor": 11760,
+          "description": "Hollowbrook Electrical Contractors Ltd",
+          "reference": "HEC-1416",
+          "balance_minor": 16434648,
+          "same_payment_as": "S-037"
+        },
+        {
+          "key": "L-031",
+          "txn_date": "2026-03-25",
+          "direction": "DEBIT",
+          "amount_minor": 3935487,
+          "description": "Payroll",
+          "reference": "Salaries March 2026",
+          "balance_minor": 12499161,
+          "same_payment_as": "S-038"
+        },
+        {
+          "key": "L-032",
+          "txn_date": "2026-03-27",
+          "direction": "DEBIT",
+          "amount_minor": 85032,
+          "description": "Cotswold Packaging Supplies Ltd",
+          "reference": "CPS/22104",
+          "balance_minor": 12414129,
+          "same_payment_as": "S-040"
+        },
+        {
+          "key": "L-033",
+          "txn_date": "2026-03-27",
+          "direction": "CREDIT",
+          "amount_minor": 13500,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "Credit note CN-0117",
+          "balance_minor": 12427629,
+          "same_payment_as": "S-041"
+        },
+        {
+          "key": "L-034",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 60912,
+          "description": "Ashcombe Timber Merchants",
+          "reference": "AT88120, AT88123",
+          "balance_minor": 12366717,
+          "same_payment_as": "S-043"
+        },
+        {
+          "key": "L-035",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 115140,
+          "description": "Oakfield Catering Co.",
+          "reference": "OC/26/0056",
+          "balance_minor": 12251577,
+          "same_payment_as": "S-044"
+        },
+        {
+          "key": "L-036",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 83835,
+          "description": "Meridian Freight Ltd",
+          "reference": null,
+          "balance_minor": 12167742,
+          "same_payment_as": "S-045"
+        },
+        {
+          "key": "L-037",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 40320,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3319",
+          "balance_minor": 12127422,
+          "same_payment_as": "S-046"
+        },
+        {
+          "key": "L-038",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 72952,
+          "description": "Penrose Telecom Ltd",
+          "reference": null,
+          "balance_minor": 12054470,
+          "same_payment_as": "S-047"
+        },
+        {
+          "key": "L-039",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 86274,
+          "description": "Northwind Office Supplies Ltd",
+          "reference": "NW-2026-0044",
+          "balance_minor": 11968196,
+          "same_payment_as": "S-048"
+        },
+        {
+          "key": "L-040",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 379200,
+          "description": "Greystone Facilities Management Ltd",
+          "reference": "GFM40215",
+          "balance_minor": 11588996,
+          "same_payment_as": "S-049"
+        },
+        {
+          "key": "L-041",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 48461,
+          "description": "Northwind Office Supplies Ltd",
+          "reference": "NW-2026-0046",
+          "balance_minor": 11540535,
+          "same_payment_as": "S-055"
+        },
+        {
+          "key": "L-042",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 49800,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3309",
+          "balance_minor": 11490735,
+          "same_payment_as": "S-050"
+        },
+        {
+          "key": "L-043",
+          "txn_date": "2026-03-30",
+          "direction": "DEBIT",
+          "amount_minor": 18350,
+          "description": "Wexford Water Coolers Ltd",
+          "reference": "WWC050350",
+          "balance_minor": 11472385,
+          "same_payment_as": "S-051"
+        },
+        {
+          "key": "L-044",
+          "txn_date": "2026-03-31",
+          "direction": "DEBIT",
+          "amount_minor": 194048,
+          "description": "Northwind Office Supplies Ltd",
+          "reference": "NW-2026-0035",
+          "balance_minor": 11278337,
+          "same_payment_as": "S-054"
+        },
+        {
+          "key": "L-045",
+          "txn_date": "2026-03-31",
+          "direction": "DEBIT",
+          "amount_minor": 9480,
+          "description": "Northwind Office Supplies Ltd",
+          "reference": "NW-2026-0037",
+          "balance_minor": 11268857,
+          "same_payment_as": "S-056"
+        },
+        {
+          "key": "L-046",
+          "txn_date": "2026-04-01",
+          "direction": "DEBIT",
+          "amount_minor": 24960,
+          "description": "Hollowbrook Electrical Contractors Ltd",
+          "reference": "HEC-1430",
+          "balance_minor": 11243897,
+          "same_payment_as": "S-059"
+        },
+        {
+          "key": "L-047",
+          "txn_date": "2026-04-01",
+          "direction": "DEBIT",
+          "amount_minor": 425000,
+          "description": "Harbourside Estates",
+          "reference": "Rent Unit 12 April",
+          "balance_minor": 10818897,
+          "same_payment_as": "S-060"
+        },
+        {
+          "key": "L-048",
+          "txn_date": "2026-04-02",
+          "direction": "DEBIT",
+          "amount_minor": 93430,
+          "description": "Brightwater Cleaning Services",
+          "reference": "BCS01185",
+          "balance_minor": 10725467,
+          "same_payment_as": "S-061"
+        },
+        {
+          "key": "L-049",
+          "txn_date": "2026-04-02",
+          "direction": "DEBIT",
+          "amount_minor": 78000,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3313",
+          "balance_minor": 10647467,
+          "same_payment_as": "S-062"
+        },
+        {
+          "key": "L-050",
+          "txn_date": "2026-04-03",
+          "direction": "DEBIT",
+          "amount_minor": 163860,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3322",
+          "balance_minor": 10483607,
+          "same_payment_as": "S-063"
+        },
+        {
+          "key": "L-051",
+          "txn_date": "2026-04-03",
+          "direction": "CREDIT",
+          "amount_minor": 1935500,
+          "description": "Hollis & Sons Ltd",
+          "reference": "SINV-1059",
+          "balance_minor": 12419107,
+          "same_payment_as": "S-064"
+        },
+        {
+          "key": "L-052",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 390000,
+          "description": "Brackenbury Marketing Ltd",
+          "reference": "BM-0918",
+          "balance_minor": 12029107,
+          "same_payment_as": "S-065"
+        },
+        {
+          "key": "L-053",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 136440,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3316",
+          "balance_minor": 11892667,
+          "same_payment_as": "S-066"
+        },
+        {
+          "key": "L-054",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 11760,
+          "description": "Ridgeway Security Systems Ltd",
+          "reference": "RS0213/26",
+          "balance_minor": 11880907,
+          "same_payment_as": "S-067"
+        },
+        {
+          "key": "L-055",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 495000,
+          "description": "Saltmarsh Recruitment Ltd",
+          "reference": "SR-33201",
+          "balance_minor": 11385907,
+          "same_payment_as": "S-068"
+        },
+        {
+          "key": "L-056",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 26694,
+          "description": "Quayside Couriers Ltd",
+          "reference": "QC-26-0358",
+          "balance_minor": 11359213,
+          "same_payment_as": "S-069"
+        },
+        {
+          "key": "L-057",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 3192,
+          "description": "Pemberton & Sayle Solicitors LLP",
+          "reference": "PS/07716",
+          "balance_minor": 11356021,
+          "same_payment_as": "S-070"
+        },
+        {
+          "key": "L-058",
+          "txn_date": "2026-04-06",
+          "direction": "DEBIT",
+          "amount_minor": 131942,
+          "description": "Penrose Telecom Ltd",
+          "reference": "60143763",
+          "balance_minor": 11224079,
+          "same_payment_as": "S-071"
+        },
+        {
+          "key": "L-059",
+          "txn_date": "2026-04-06",
+          "direction": "CREDIT",
+          "amount_minor": 460850,
+          "description": "Fairhaven Homes Ltd",
+          "reference": "SINV-1046",
+          "balance_minor": 11684929,
+          "same_payment_as": "S-072"
+        },
+        {
+          "key": "L-060",
+          "txn_date": "2026-04-07",
+          "direction": "DEBIT",
+          "amount_minor": 28680,
+          "description": "Fernhill Software Ltd",
+          "reference": "FS-2026-00119",
+          "balance_minor": 11656249,
+          "same_payment_as": "S-073"
+        },
+        {
+          "key": "L-061",
+          "txn_date": "2026-04-07",
+          "direction": "DEBIT",
+          "amount_minor": 1284020,
+          "description": "HMRC VAT",
+          "reference": "VAT return Q4 2025",
+          "balance_minor": 10372229,
+          "same_payment_as": "S-074"
+        },
+        {
+          "key": "L-062",
+          "txn_date": "2026-04-07",
+          "direction": "CREDIT",
+          "amount_minor": 1794450,
+          "description": "Briar Lane Developments",
+          "reference": "SINV-1053",
+          "balance_minor": 12166679,
+          "same_payment_as": "S-075"
+        },
+        {
+          "key": "L-063",
+          "txn_date": "2026-04-09",
+          "direction": "DEBIT",
+          "amount_minor": 207600,
+          "description": "Brackenbury Marketing Ltd",
+          "reference": "BM-0929",
+          "balance_minor": 11959079,
+          "same_payment_as": "S-076"
+        },
+        {
+          "key": "L-064",
+          "txn_date": "2026-04-09",
+          "direction": "DEBIT",
+          "amount_minor": 292980,
+          "description": "Meridian Freight Ltd",
+          "reference": "MF118288",
+          "balance_minor": 11666099,
+          "same_payment_as": "S-077"
+        },
+        {
+          "key": "L-065",
+          "txn_date": "2026-04-09",
+          "direction": "DEBIT",
+          "amount_minor": 54160,
+          "description": "Ridgeway Security Systems Ltd",
+          "reference": "RS0219/26",
+          "balance_minor": 11611939,
+          "same_payment_as": "S-078"
+        },
+        {
+          "key": "L-066",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 273960,
+          "description": "Larkspur Print & Design",
+          "reference": "See remittance advice",
+          "balance_minor": 11337979,
+          "same_payment_as": "S-079"
+        },
+        {
+          "key": "L-067",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 106400,
+          "description": "Tamsin Clarke Interiors",
+          "reference": "TC044",
+          "balance_minor": 11231579,
+          "same_payment_as": "S-080"
+        },
+        {
+          "key": "L-068",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 100000,
+          "description": "Meridian Freight Ltd",
+          "reference": "MF118317",
+          "balance_minor": 11131579,
+          "same_payment_as": "S-081"
+        },
+        {
+          "key": "L-069",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 625878,
+          "description": "Cotswold Packaging Supplies Ltd",
+          "reference": "CPS/22130",
+          "balance_minor": 10505701,
+          "same_payment_as": "S-082"
+        },
+        {
+          "key": "L-070",
+          "txn_date": "2026-04-13",
+          "direction": "DEBIT",
+          "amount_minor": 51254,
+          "description": "Bramble Energy",
+          "reference": null,
+          "balance_minor": 10454447,
+          "same_payment_as": "S-083"
+        },
+        {
+          "key": "L-071",
+          "txn_date": "2026-04-15",
+          "direction": "DEBIT",
+          "amount_minor": 61032,
+          "description": "Cotswold Packaging Supplies Ltd",
+          "reference": "CPS/22176",
+          "balance_minor": 10393415,
+          "same_payment_as": "S-085"
+        },
+        {
+          "key": "L-072",
+          "txn_date": "2026-04-15",
+          "direction": "DEBIT",
+          "amount_minor": 58548,
+          "description": "Cotswold Packaging Supplies Ltd",
+          "reference": "CPS/22142",
+          "balance_minor": 10334867,
+          "same_payment_as": "S-086"
+        },
+        {
+          "key": "L-073",
+          "txn_date": "2026-04-15",
+          "direction": "DEBIT",
+          "amount_minor": 52080,
+          "description": "Harlow Vehicle Leasing Ltd",
+          "reference": "HVL4410084",
+          "balance_minor": 10282787,
+          "same_payment_as": "S-087"
+        },
+        {
+          "key": "L-074",
+          "txn_date": "2026-04-16",
+          "direction": "DEBIT",
+          "amount_minor": 41230,
+          "description": "Meridian Freight Ltd",
+          "reference": null,
+          "balance_minor": 10241557,
+          "same_payment_as": "S-088"
+        },
+        {
+          "key": "L-075",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 203400,
+          "description": "Kestrel IT Solutions Ltd",
+          "reference": "K-3324",
+          "balance_minor": 10038157,
+          "same_payment_as": "S-090"
+        },
+        {
+          "key": "L-076",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 882,
+          "description": "Ashcombe Timber Merchants",
+          "reference": "AT88134",
+          "balance_minor": 10037275,
+          "same_payment_as": "S-091"
+        },
+        {
+          "key": "L-077",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 92040,
+          "description": "Oakfield Catering Co.",
+          "reference": "OC/26/0064",
+          "balance_minor": 9945235,
+          "same_payment_as": "S-092"
+        },
+        {
+          "key": "L-078",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 77320,
+          "description": "Ashcombe Timber Merchants",
+          "reference": "AT88133",
+          "balance_minor": 9867915,
+          "same_payment_as": "S-093"
+        },
+        {
+          "key": "L-079",
+          "txn_date": "2026-04-20",
+          "direction": "DEBIT",
+          "amount_minor": 5875,
+          "description": "Northwind Office Supplies Ltd",
+          "reference": "NW-2026-0040",
+          "balance_minor": 9862040,
+          "same_payment_as": "S-094"
+        },
+        {
+          "key": "L-080",
+          "txn_date": "2026-04-20",
+          "direction": "CREDIT",
+          "amount_minor": 1125299,
+          "description": "Calloway Design Studio",
+          "reference": "SINV-1049",
+          "balance_minor": 10987339,
+          "same_payment_as": "S-095"
+        },
+        {
+          "key": "L-081",
+          "txn_date": "2026-04-20",
+          "direction": "CREDIT",
+          "amount_minor": 1817899,
+          "description": "Thistledown Hotels Ltd",
+          "reference": "SINV-1055",
+          "balance_minor": 12805238,
+          "same_payment_as": "S-096"
+        },
+        {
+          "key": "L-082",
+          "txn_date": "2026-04-21",
+          "direction": "DEBIT",
+          "amount_minor": 76800,
+          "description": "Greystone Facilities Management Ltd",
+          "reference": "GFM40243",
+          "balance_minor": 12728438,
+          "same_payment_as": "S-098"
+        },
+        {
+          "key": "L-083",
+          "txn_date": "2026-04-21",
+          "direction": "DEBIT",
+          "amount_minor": 35640,
+          "description": "Saltmarsh Recruitment Ltd",
+          "reference": "SR-33206",
+          "balance_minor": 12692798,
+          "same_payment_as": "S-099"
+        },
+        {
+          "key": "L-084",
+          "txn_date": "2026-04-23",
+          "direction": "DEBIT",
+          "amount_minor": 408600,
+          "description": "Brackenbury Marketing Ltd",
+          "reference": "BM-0931",
+          "balance_minor": 12284198,
+          "same_payment_as": "S-100"
+        },
+        {
+          "key": "L-085",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 106432,
+          "description": "Tamsin Clarke Interiors",
+          "reference": "TC044",
+          "balance_minor": 12177766,
+          "same_payment_as": "S-102"
+        },
+        {
+          "key": "L-086",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 54499,
+          "description": "Meridian Freight Ltd",
+          "reference": "MF118317",
+          "balance_minor": 12123267,
+          "same_payment_as": "S-103"
+        },
+        {
+          "key": "L-087",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 22752,
+          "description": "Cotswold Packaging Supplies Ltd",
+          "reference": "CPS/22165",
+          "balance_minor": 12100515,
+          "same_payment_as": "S-104"
+        },
+        {
+          "key": "L-088",
+          "txn_date": "2026-04-27",
+          "direction": "DEBIT",
+          "amount_minor": 3896293,
+          "description": "Payroll",
+          "reference": "Salaries April 2026",
+          "balance_minor": 8204222,
+          "same_payment_as": "S-105"
+        },
+        {
+          "key": "L-089",
+          "txn_date": "2026-04-27",
+          "direction": "CREDIT",
+          "amount_minor": 1888500,
+          "description": "Amberley Retail Group",
+          "reference": "SINV-1044",
+          "balance_minor": 10092722,
+          "same_payment_as": "S-106"
+        },
+        {
+          "key": "L-090",
+          "txn_date": "2026-04-27",
+          "direction": "CREDIT",
+          "amount_minor": 1007850,
+          "description": "Amberley Retail Group",
+          "reference": "SINV-1062",
+          "balance_minor": 11100572,
+          "same_payment_as": "S-107"
+        },
+        {
+          "key": "L-091",
+          "txn_date": "2026-04-29",
+          "direction": "DEBIT",
+          "amount_minor": 28680,
+          "description": "Fernhill Software Ltd",
+          "reference": "FS-2026-00120",
+          "balance_minor": 11071892,
+          "same_payment_as": null
+        },
+        {
+          "key": "L-092",
+          "txn_date": "2026-04-30",
+          "direction": "DEBIT",
+          "amount_minor": 83904,
+          "description": "Greystone Facilities Management Ltd",
+          "reference": "GFM40244",
+          "balance_minor": 10987988,
+          "same_payment_as": null
+        },
+        {
+          "key": "L-093",
+          "txn_date": "2026-04-30",
+          "direction": "DEBIT",
+          "amount_minor": 44000,
+          "description": "Meridian Freight Ltd",
+          "reference": "MF118289",
+          "balance_minor": 10943988,
+          "same_payment_as": "S-108"
+        },
+        {
+          "key": "L-094",
+          "txn_date": "2026-04-30",
+          "direction": "DEBIT",
+          "amount_minor": 50400,
+          "description": "Ridgeway Security Systems Ltd",
+          "reference": null,
+          "balance_minor": 10893588,
+          "same_payment_as": "S-109"
+        }
+      ]
+    }
+  ],
+  "duplicate_pairs": [
+    {
+      "files": [
+        "invoices/inv-074.pdf",
+        "invoices/inv-071.pdf"
+      ],
+      "kind": "EXACT_RERENDER",
+      "case": "RESCANNED",
+      "detail": "The same invoice scanned from paper."
+    },
+    {
+      "files": [
+        "invoices/inv-045.pdf",
+        "invoices/inv-005.pdf"
+      ],
+      "kind": "EXACT_RERENDER",
+      "case": "RESCANNED",
+      "detail": "The same invoice scanned from paper."
+    },
+    {
+      "files": [
+        "invoices/inv-041.pdf",
+        "invoices/inv-032.pdf"
+      ],
+      "kind": "EXACT_RERENDER",
+      "case": "RESCANNED",
+      "detail": "The same invoice scanned from paper."
+    },
+    {
+      "files": [
+        "invoices/inv-001.pdf",
+        "invoices/inv-058.pdf"
+      ],
+      "kind": "EXACT_RERENDER",
+      "case": "EXPORTED_AGAIN",
+      "detail": "The same invoice exported again: the file differs, the content does not."
+    },
+    {
+      "files": [
+        "invoices/inv-050.pdf",
+        "invoices/inv-039.pdf"
+      ],
+      "kind": "EXACT_RERENDER",
+      "case": "COPY_STAMP",
+      "detail": "The same invoice sent again with a \"COPY\" stamp."
+    },
+    {
+      "files": [
+        "invoices/inv-087.pdf",
+        "invoices/inv-098.pdf"
+      ],
+      "kind": "NEAR_DUPLICATE",
+      "case": "REISSUED_NEW_NUMBER",
+      "detail": "Re-issued three weeks later under a new number and date (the supplier's system raised it again); same supplier, lines and total."
+    },
+    {
+      "files": [
+        "invoices/inv-099.pdf",
+        "invoices/inv-061.pdf"
+      ],
+      "kind": "NEAR_DUPLICATE",
+      "case": "NUMBER_SUFFIX",
+      "detail": "Sent again as a revised copy: the number gains \"-A\"; same date, lines and total."
+    },
+    {
+      "files": [
+        "invoices/inv-064.pdf",
+        "invoices/inv-027.pdf"
+      ],
+      "kind": "NEAR_DUPLICATE",
+      "case": "LETTER_O_FOR_ZERO",
+      "detail": "The same invoice with the letter O for a zero in its number."
+    },
+    {
+      "files": [
+        "invoices/inv-059.pdf",
+        "invoices/inv-020.pdf"
+      ],
+      "kind": "NEAR_DUPLICATE",
+      "case": "NUMBER_WITHOUT_SEPARATORS",
+      "detail": "The same invoice from the supplier's portal, its number printed without separators."
+    },
+    {
+      "files": [
+        "invoices/inv-078.pdf",
+        "invoices/inv-053.pdf"
+      ],
+      "kind": "NEAR_DUPLICATE",
+      "case": "NAME_WRITTEN_OUT",
+      "detail": "Re-issued a week later with the same number; the supplier name is written out."
+    }
+  ],
+  "hard_negatives": [
+    {
+      "files": [
+        "invoices/inv-026.pdf",
+        "invoices/inv-082.pdf",
+        "invoices/inv-083.pdf"
+      ],
+      "kind": "RECURRING_SAME_TOTAL",
+      "detail": "Three invoices for a monthly van lease: same supplier, lines and total, consecutive numbers, one month apart. Each is due and paid."
+    },
+    {
+      "files": [
+        "invoices/inv-066.pdf",
+        "invoices/inv-042.pdf",
+        "invoices/inv-004.pdf"
+      ],
+      "kind": "RECURRING_SAME_TOTAL",
+      "detail": "Three invoices for a monthly cleaning contract: same supplier, lines and total, consecutive numbers, one month apart. Each is due and paid."
+    },
+    {
+      "files": [
+        "invoices/inv-003.pdf",
+        "invoices/inv-048.pdf",
+        "invoices/inv-069.pdf"
+      ],
+      "kind": "RECURRING_SAME_TOTAL",
+      "detail": "Three invoices for a monthly software subscription: same supplier, lines and total, consecutive numbers, one month apart. Each is due and paid."
+    },
+    {
+      "files": [
+        "invoices/inv-089.pdf",
+        "invoices/inv-018.pdf"
+      ],
+      "kind": "SAME_TOTAL_OTHER_SUPPLIER",
+      "detail": "Two suppliers bill the same total on the same day for different work."
+    }
+  ],
+  "payments": [
+    {
+      "key": "P-001",
+      "transactions": [
+        "S-001",
+        "L-001"
+      ],
+      "kind": "MULTI_INVOICE",
+      "amount_minor": 553320,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-031.pdf",
+          "amount_minor": 120894
+        },
+        {
+          "invoice": "invoices/inv-093.pdf",
+          "amount_minor": 432426
+        }
+      ]
+    },
+    {
+      "key": "P-002",
+      "transactions": [
+        "S-002",
+        "L-002"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 40200,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-015.pdf",
+          "amount_minor": 40200
+        }
+      ]
+    },
+    {
+      "key": "P-003",
+      "transactions": [
+        "S-003",
+        "L-003"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 52080,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-026.pdf",
+          "amount_minor": 52080
+        }
+      ]
+    },
+    {
+      "key": "P-004",
+      "transactions": [
+        "S-004",
+        "L-005"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 23424,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-065.pdf",
+          "amount_minor": 23424
+        }
+      ]
+    },
+    {
+      "key": "P-005",
+      "transactions": [
+        "S-008",
+        "L-007"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 9360,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-052.pdf",
+          "amount_minor": 9360
+        }
+      ]
+    },
+    {
+      "key": "P-006",
+      "transactions": [
+        "S-009",
+        "L-004"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 531960,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-063.pdf",
+          "amount_minor": 531960
+        }
+      ]
+    },
+    {
+      "key": "P-007",
+      "transactions": [
+        "S-010",
+        "L-008"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 28680,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-003.pdf",
+          "amount_minor": 28680
+        }
+      ]
+    },
+    {
+      "key": "P-008",
+      "transactions": [
+        "S-011",
+        "L-009"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 93930,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-066.pdf",
+          "amount_minor": 93930
+        }
+      ]
+    },
+    {
+      "key": "P-009",
+      "transactions": [
+        "S-012",
+        "L-010"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 62775,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-087.pdf",
+          "amount_minor": 62775
+        }
+      ]
+    },
+    {
+      "key": "P-010",
+      "transactions": [
+        "S-013",
+        "L-011"
+      ],
+      "kind": "SPLIT",
+      "amount_minor": 129300,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-033.pdf",
+          "amount_minor": 129300
+        }
+      ]
+    },
+    {
+      "key": "P-011",
+      "transactions": [
+        "S-014",
+        "L-012"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 53760,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-084.pdf",
+          "amount_minor": 53760
+        }
+      ]
+    },
+    {
+      "key": "P-012",
+      "transactions": [
+        "S-015",
+        "L-013"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 28800,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-091.pdf",
+          "amount_minor": 28800
+        }
+      ]
+    },
+    {
+      "key": "P-013",
+      "transactions": [
+        "S-016",
+        "L-014"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 34200,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-094.pdf",
+          "amount_minor": 34200
+        }
+      ]
+    },
+    {
+      "key": "P-014",
+      "transactions": [
+        "S-017",
+        "L-015"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 676170,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-049.pdf",
+          "amount_minor": 676170
+        }
+      ]
+    },
+    {
+      "key": "P-015",
+      "transactions": [
+        "S-019",
+        "L-016"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 268140,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-057.pdf",
+          "amount_minor": 268140
+        }
+      ]
+    },
+    {
+      "key": "P-016",
+      "transactions": [
+        "S-020",
+        "L-017"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 58734,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-062.pdf",
+          "amount_minor": 58734
+        }
+      ]
+    },
+    {
+      "key": "P-017",
+      "transactions": [
+        "S-022",
+        "L-019"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 31140,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-076.pdf",
+          "amount_minor": 31140
+        }
+      ]
+    },
+    {
+      "key": "P-018",
+      "transactions": [
+        "S-023",
+        "L-020"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 80400,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-030.pdf",
+          "amount_minor": 80400
+        }
+      ]
+    },
+    {
+      "key": "P-019",
+      "transactions": [
+        "S-024",
+        "L-021"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 22680,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-034.pdf",
+          "amount_minor": 22680
+        }
+      ]
+    },
+    {
+      "key": "P-020",
+      "transactions": [
+        "S-025",
+        "L-022"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 52080,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-082.pdf",
+          "amount_minor": 52080
+        }
+      ]
+    },
+    {
+      "key": "P-021",
+      "transactions": [
+        "S-029",
+        "L-024"
+      ],
+      "kind": "FEE_REDUCED",
+      "amount_minor": 254100,
+      "fee_minor": 1500,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-022.pdf",
+          "amount_minor": 255600
+        }
+      ]
+    },
+    {
+      "key": "P-022",
+      "transactions": [
+        "S-030",
+        "L-025"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 54720,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-079.pdf",
+          "amount_minor": 54720
+        }
+      ]
+    },
+    {
+      "key": "P-023",
+      "transactions": [
+        "S-031",
+        "L-026"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 74250,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-074.pdf",
+          "amount_minor": 74250
+        }
+      ]
+    },
+    {
+      "key": "P-024",
+      "transactions": [
+        "S-032",
+        "L-027"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 56520,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-086.pdf",
+          "amount_minor": 56520
+        }
+      ]
+    },
+    {
+      "key": "P-025",
+      "transactions": [
+        "S-033",
+        "L-028"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 96380,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-088.pdf",
+          "amount_minor": 96380
+        }
+      ]
+    },
+    {
+      "key": "P-026",
+      "transactions": [
+        "S-036",
+        "L-029"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 279060,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-046.pdf",
+          "amount_minor": 279060
+        }
+      ]
+    },
+    {
+      "key": "P-027",
+      "transactions": [
+        "S-037",
+        "L-030"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 11760,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-089.pdf",
+          "amount_minor": 11760
+        }
+      ]
+    },
+    {
+      "key": "P-028",
+      "transactions": [
+        "S-040",
+        "L-032"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 85032,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-085.pdf",
+          "amount_minor": 85032
+        }
+      ]
+    },
+    {
+      "key": "P-029",
+      "transactions": [
+        "S-043",
+        "L-034"
+      ],
+      "kind": "MULTI_INVOICE",
+      "amount_minor": 60912,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-025.pdf",
+          "amount_minor": 43200
+        },
+        {
+          "invoice": "invoices/inv-024.pdf",
+          "amount_minor": 17712
+        }
+      ]
+    },
+    {
+      "key": "P-030",
+      "transactions": [
+        "S-044",
+        "L-035"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 115140,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-016.pdf",
+          "amount_minor": 115140
+        }
+      ]
+    },
+    {
+      "key": "P-031",
+      "transactions": [
+        "S-045",
+        "L-036"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 83835,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-036.pdf",
+          "amount_minor": 83835
+        }
+      ]
+    },
+    {
+      "key": "P-032",
+      "transactions": [
+        "S-046",
+        "L-037"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 40320,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-038.pdf",
+          "amount_minor": 40320
+        }
+      ]
+    },
+    {
+      "key": "P-033",
+      "transactions": [
+        "S-047",
+        "L-038"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 72952,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-047.pdf",
+          "amount_minor": 72952
+        }
+      ]
+    },
+    {
+      "key": "P-034",
+      "transactions": [
+        "S-048",
+        "L-039"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 86274,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-050.pdf",
+          "amount_minor": 86274
+        }
+      ]
+    },
+    {
+      "key": "P-035",
+      "transactions": [
+        "S-049",
+        "L-040"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 379200,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-064.pdf",
+          "amount_minor": 379200
+        }
+      ]
+    },
+    {
+      "key": "P-036",
+      "transactions": [
+        "S-050",
+        "L-042"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 49800,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-095.pdf",
+          "amount_minor": 49800
+        }
+      ]
+    },
+    {
+      "key": "P-037",
+      "transactions": [
+        "S-051",
+        "L-043"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 18350,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-100.pdf",
+          "amount_minor": 18350
+        }
+      ]
+    },
+    {
+      "key": "P-038",
+      "transactions": [
+        "S-054",
+        "L-044"
+      ],
+      "kind": "SPLIT",
+      "amount_minor": 194048,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-033.pdf",
+          "amount_minor": 194048
+        }
+      ]
+    },
+    {
+      "key": "P-039",
+      "transactions": [
+        "S-055",
+        "L-041"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 48461,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-067.pdf",
+          "amount_minor": 48461
+        }
+      ]
+    },
+    {
+      "key": "P-040",
+      "transactions": [
+        "S-056",
+        "L-045"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 9480,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-073.pdf",
+          "amount_minor": 9480
+        }
+      ]
+    },
+    {
+      "key": "P-041",
+      "transactions": [
+        "S-059",
+        "L-046"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 24960,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-013.pdf",
+          "amount_minor": 24960
+        }
+      ]
+    },
+    {
+      "key": "P-042",
+      "transactions": [
+        "S-061",
+        "L-048"
+      ],
+      "kind": "FEE_REDUCED",
+      "amount_minor": 93430,
+      "fee_minor": 500,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-042.pdf",
+          "amount_minor": 93930
+        }
+      ]
+    },
+    {
+      "key": "P-043",
+      "transactions": [
+        "S-062",
+        "L-049"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 78000,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-059.pdf",
+          "amount_minor": 78000
+        }
+      ]
+    },
+    {
+      "key": "P-044",
+      "transactions": [
+        "S-063",
+        "L-050"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 163860,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-080.pdf",
+          "amount_minor": 163860
+        }
+      ]
+    },
+    {
+      "key": "P-045",
+      "transactions": [
+        "S-065",
+        "L-052"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 390000,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-009.pdf",
+          "amount_minor": 390000
+        }
+      ]
+    },
+    {
+      "key": "P-046",
+      "transactions": [
+        "S-066",
+        "L-053"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 136440,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-014.pdf",
+          "amount_minor": 136440
+        }
+      ]
+    },
+    {
+      "key": "P-047",
+      "transactions": [
+        "S-067",
+        "L-054"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 11760,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-018.pdf",
+          "amount_minor": 11760
+        }
+      ]
+    },
+    {
+      "key": "P-048",
+      "transactions": [
+        "S-068",
+        "L-055"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 495000,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-019.pdf",
+          "amount_minor": 495000
+        }
+      ]
+    },
+    {
+      "key": "P-049",
+      "transactions": [
+        "S-069",
+        "L-056"
+      ],
+      "kind": "FEE_REDUCED",
+      "amount_minor": 26694,
+      "fee_minor": 1500,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-077.pdf",
+          "amount_minor": 28194
+        }
+      ]
+    },
+    {
+      "key": "P-050",
+      "transactions": [
+        "S-070",
+        "L-057"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 3192,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-090.pdf",
+          "amount_minor": 3192
+        }
+      ]
+    },
+    {
+      "key": "P-051",
+      "transactions": [
+        "S-071",
+        "L-058"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 131942,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-096.pdf",
+          "amount_minor": 131942
+        }
+      ]
+    },
+    {
+      "key": "P-052",
+      "transactions": [
+        "S-073",
+        "L-060"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 28680,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-048.pdf",
+          "amount_minor": 28680
+        }
+      ]
+    },
+    {
+      "key": "P-053",
+      "transactions": [
+        "S-076",
+        "L-063"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 207600,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-007.pdf",
+          "amount_minor": 207600
+        }
+      ]
+    },
+    {
+      "key": "P-054",
+      "transactions": [
+        "S-077",
+        "L-064"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 292980,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-040.pdf",
+          "amount_minor": 292980
+        }
+      ]
+    },
+    {
+      "key": "P-055",
+      "transactions": [
+        "S-078",
+        "L-065"
+      ],
+      "kind": "FEE_REDUCED",
+      "amount_minor": 54160,
+      "fee_minor": 2000,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-060.pdf",
+          "amount_minor": 56160
+        }
+      ]
+    },
+    {
+      "key": "P-056",
+      "transactions": [
+        "S-079",
+        "L-066"
+      ],
+      "kind": "MULTI_INVOICE",
+      "amount_minor": 273960,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-054.pdf",
+          "amount_minor": 107160
+        },
+        {
+          "invoice": "invoices/inv-021.pdf",
+          "amount_minor": 107400
+        },
+        {
+          "invoice": "invoices/inv-008.pdf",
+          "amount_minor": 59400
+        }
+      ]
+    },
+    {
+      "key": "P-057",
+      "transactions": [
+        "S-080",
+        "L-067"
+      ],
+      "kind": "SPLIT",
+      "amount_minor": 106400,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-028.pdf",
+          "amount_minor": 106400
+        }
+      ]
+    },
+    {
+      "key": "P-058",
+      "transactions": [
+        "S-081",
+        "L-068"
+      ],
+      "kind": "SPLIT",
+      "amount_minor": 100000,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-056.pdf",
+          "amount_minor": 100000
+        }
+      ]
+    },
+    {
+      "key": "P-059",
+      "transactions": [
+        "S-082",
+        "L-069"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 625878,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-006.pdf",
+          "amount_minor": 625878
+        }
+      ]
+    },
+    {
+      "key": "P-060",
+      "transactions": [
+        "S-085",
+        "L-071"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 61032,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-010.pdf",
+          "amount_minor": 61032
+        }
+      ]
+    },
+    {
+      "key": "P-061",
+      "transactions": [
+        "S-086",
+        "L-072"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 58548,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-011.pdf",
+          "amount_minor": 58548
+        }
+      ]
+    },
+    {
+      "key": "P-062",
+      "transactions": [
+        "S-087",
+        "L-073"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 52080,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-083.pdf",
+          "amount_minor": 52080
+        }
+      ]
+    },
+    {
+      "key": "P-063",
+      "transactions": [
+        "S-088",
+        "L-074"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 41230,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-068.pdf",
+          "amount_minor": 41230
+        }
+      ]
+    },
+    {
+      "key": "P-064",
+      "transactions": [
+        "S-089"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 6975,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-017.pdf",
+          "amount_minor": 6975
+        }
+      ]
+    },
+    {
+      "key": "P-065",
+      "transactions": [
+        "S-090",
+        "L-075"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 203400,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-029.pdf",
+          "amount_minor": 203400
+        }
+      ]
+    },
+    {
+      "key": "P-066",
+      "transactions": [
+        "S-091",
+        "L-076"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 882,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-037.pdf",
+          "amount_minor": 882
+        }
+      ]
+    },
+    {
+      "key": "P-067",
+      "transactions": [
+        "S-092",
+        "L-077"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 92040,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-044.pdf",
+          "amount_minor": 92040
+        }
+      ]
+    },
+    {
+      "key": "P-068",
+      "transactions": [
+        "S-093",
+        "L-078"
+      ],
+      "kind": "FEE_REDUCED",
+      "amount_minor": 77320,
+      "fee_minor": 800,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-045.pdf",
+          "amount_minor": 78120
+        }
+      ]
+    },
+    {
+      "key": "P-069",
+      "transactions": [
+        "S-094",
+        "L-079"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 5875,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-070.pdf",
+          "amount_minor": 5875
+        }
+      ]
+    },
+    {
+      "key": "P-070",
+      "transactions": [
+        "S-098",
+        "L-082"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 76800,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-043.pdf",
+          "amount_minor": 76800
+        }
+      ]
+    },
+    {
+      "key": "P-071",
+      "transactions": [
+        "S-099",
+        "L-083"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 35640,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-081.pdf",
+          "amount_minor": 35640
+        }
+      ]
+    },
+    {
+      "key": "P-072",
+      "transactions": [
+        "S-100",
+        "L-084"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 408600,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-078.pdf",
+          "amount_minor": 408600
+        }
+      ]
+    },
+    {
+      "key": "P-073",
+      "transactions": [
+        "S-102",
+        "L-085"
+      ],
+      "kind": "SPLIT",
+      "amount_minor": 106432,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-028.pdf",
+          "amount_minor": 106432
+        }
+      ]
+    },
+    {
+      "key": "P-074",
+      "transactions": [
+        "S-103",
+        "L-086"
+      ],
+      "kind": "SPLIT",
+      "amount_minor": 54499,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-056.pdf",
+          "amount_minor": 54499
+        }
+      ]
+    },
+    {
+      "key": "P-075",
+      "transactions": [
+        "S-104",
+        "L-087"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 22752,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-001.pdf",
+          "amount_minor": 22752
+        }
+      ]
+    },
+    {
+      "key": "P-076",
+      "transactions": [
+        "L-091"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 28680,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-069.pdf",
+          "amount_minor": 28680
+        }
+      ]
+    },
+    {
+      "key": "P-077",
+      "transactions": [
+        "L-092"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 83904,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-002.pdf",
+          "amount_minor": 83904
+        }
+      ]
+    },
+    {
+      "key": "P-078",
+      "transactions": [
+        "S-108",
+        "L-093"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 44000,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-035.pdf",
+          "amount_minor": 44000
+        }
+      ]
+    },
+    {
+      "key": "P-079",
+      "transactions": [
+        "S-109",
+        "L-094"
+      ],
+      "kind": "EXACT",
+      "amount_minor": 50400,
+      "fee_minor": 0,
+      "allocations": [
+        {
+          "invoice": "invoices/inv-097.pdf",
+          "amount_minor": 50400
+        }
+      ]
+    }
+  ]
+}

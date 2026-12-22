@@ -71,3 +71,18 @@ export function sentence(text: string): string {
   const start = text.charAt(0).toUpperCase() + text.slice(1);
   return /[.!?]$/.test(start) ? start : `${start}.`;
 }
+
+/**
+ * The first or the last instant of a calendar day (YYYY-MM-DD) in the viewer's own time zone, as an
+ * ISO instant in UTC. Times are shown in local time, so a day picked by the viewer means their day.
+ */
+export function localDayBound(value: string, end: "start" | "end"): string | undefined {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return undefined;
+  const [year, month, day] = [Number(match[1]), Number(match[2]) - 1, Number(match[3])];
+  const date =
+    end === "start"
+      ? new Date(year, month, day, 0, 0, 0, 0)
+      : new Date(year, month, day, 23, 59, 59, 999);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+}

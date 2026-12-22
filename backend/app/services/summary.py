@@ -55,21 +55,25 @@ class SummaryService:
 
     def summary(self, batch_id: int) -> BatchSummary:
         with self._db.read() as session:
-            batch = get_batch(session, batch_id)
-            job = self._queue.active_batch_job(session, batch_id)
-            return BatchSummary(
-                documents=_documents(session, batch_id),
-                invoices=_invoices(session, batch),
-                transactions=_transactions(session, batch_id),
-                receipts=_receipts(session, batch_id),
-                matches=_matches(session, batch_id),
-                exceptions=_exceptions(session, batch_id),
-                matching=MatchingSummary(
-                    last_run=last_run(session, batch_id),
-                    is_stale=is_stale(session, batch),
-                    job=to_schema(job) if job else None,
-                ),
-            )
+            return batch_summary(session, self._queue, get_batch(session, batch_id))
+
+
+def batch_summary(session: Session, queue: JobQueue, batch: Batch) -> BatchSummary:
+    """Also what exports show, so that their figures equal the overview's."""
+    job = queue.active_batch_job(session, batch.id)
+    return BatchSummary(
+        documents=_documents(session, batch.id),
+        invoices=_invoices(session, batch),
+        transactions=_transactions(session, batch.id),
+        receipts=_receipts(session, batch.id),
+        matches=_matches(session, batch.id),
+        exceptions=_exceptions(session, batch.id),
+        matching=MatchingSummary(
+            last_run=last_run(session, batch.id),
+            is_stale=is_stale(session, batch),
+            job=to_schema(job) if job else None,
+        ),
+    )
 
 
 def _counts(session: Session, column: Any, *conditions: Any) -> dict[Any, int]:

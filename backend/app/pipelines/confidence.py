@@ -24,6 +24,8 @@ CRITICAL_FIELDS: dict[DocType, frozenset[str]] = {
 REVIEW_THRESHOLD = 0.8
 # Rows that the model put together are never more certain than this (specification 9.5.2).
 MODEL_ROWS_LIMIT = 0.7
+# Nor are values read from part of a document that was too long for the model (scenario E11).
+PARTLY_READ_LIMIT = 0.7
 
 GROUNDING, OCR, FORMAT, CONSISTENCY = 0.40, 0.25, 0.15, 0.20
 FOLDED_GROUNDING = 0.6

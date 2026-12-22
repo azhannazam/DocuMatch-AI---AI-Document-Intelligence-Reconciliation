@@ -192,8 +192,8 @@ it("puts Reconciliation and Exceptions in the phone tab bar", async () => {
     "Batches",
     "Reconciliation",
     "Exceptions",
-    "Settings",
   ]);
+  expect(within(bar).getByRole("button", { name: "More" })).toBeVisible();
   expect(within(bar).getByRole("link", { name: "Reconciliation" })).toHaveAttribute(
     "aria-current",
     "page",

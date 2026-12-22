@@ -101,7 +101,7 @@ it("shows a page for unknown addresses and unknown batches", async () => {
     "GET /auth/me": { body: makeUser() },
     "GET /batches/99": failure(404, "NOT_FOUND", "Batch not found."),
   });
-  const first = renderApp("/evaluation");
+  const first = renderApp("/no-such-page");
   expect(await screen.findByRole("heading", { name: "Page not found" })).toBeInTheDocument();
   first.unmount();
   renderApp("/batches/99");

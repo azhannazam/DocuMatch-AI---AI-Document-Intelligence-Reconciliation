@@ -7,7 +7,7 @@ Updated 2026-12-22. Phases follow section 16 of the specification.
 | 1 Foundation | M1 | **Complete** |
 | 2 AI integration | M2 | **Complete** |
 | 3 Intelligent processing | M3 | **Complete** |
-| 4 Engineering quality | M4 | Not started |
+| 4 Engineering quality | M4 | In progress |
 | 5 Deployment and documentation | M5 | Not started |
 
 # Phase 1

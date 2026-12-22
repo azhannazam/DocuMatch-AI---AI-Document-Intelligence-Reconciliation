@@ -11,6 +11,18 @@ const RECONNECT_AFTER = 5_000;
 
 type ChangeEvent = { document_id: number | null; status?: DocStatus };
 
+/** Phase 4 adds changes that are not about documents. Their exact form is open, so accept several. */
+const KIND_FIELDS = ["kind", "type", "entity", "entity_type", "scope", "topic"] as const;
+
+export function changeKind(event: Record<string, unknown>): "export" | "evaluation" | null {
+  const values = KIND_FIELDS.map((field) => event[field]).filter(
+    (value): value is string => typeof value === "string",
+  );
+  if (values.some((value) => value === "evaluation" || value === "eval_run")) return "evaluation";
+  if (values.includes("export") || typeof event.export_id === "number") return "export";
+  return null;
+}
+
 /**
  * Reloads what the server reports as changed in a batch. Events only say what to reload, so many of
  * them in a short time become one reload. Returns a function that ends the connection.
@@ -26,8 +38,10 @@ export function connectLiveUpdates(client: QueryClient, batchId: number): () => 
   /** Document id to whether more than its progress changed. */
   let changed = new Map<number, boolean>();
   let everything = false;
+  let exportsChanged = false;
+  let evaluationChanged = false;
 
-  const hasChanges = () => everything || changed.size > 0;
+  const hasChanges = () => everything || changed.size > 0 || exportsChanged || evaluationChanged;
 
   const scheduleReload = () => {
     // The next reload starts only after the previous one is complete, so slow ones cannot pile up.
@@ -43,17 +57,24 @@ export function connectLiveUpdates(client: QueryClient, batchId: number): () => 
     const documents = changed;
     const settled = everything || [...documents.values()].some(Boolean);
     const work: Promise<unknown>[] = [];
-    if (everything) work.push(client.invalidateQueries({ queryKey: ["document"] }));
-    else {
-      for (const [id, whole] of documents) {
-        work.push(client.invalidateQueries({ queryKey: keys.document(id), exact: !whole }));
+    if (exportsChanged) work.push(client.invalidateQueries({ queryKey: keys.exports(batchId) }));
+    if (evaluationChanged) work.push(client.invalidateQueries({ queryKey: keys.evaluation }));
+    // Changes to exports or evaluation runs alone leave the documents as they are.
+    if (everything || documents.size > 0) {
+      if (everything) work.push(client.invalidateQueries({ queryKey: ["document"] }));
+      else {
+        for (const [id, whole] of documents) {
+          work.push(client.invalidateQueries({ queryKey: keys.document(id), exact: !whole }));
+        }
+      }
+      if (settled) work.push(invalidateBatchContents(client, batchId));
+      else {
+        work.push(client.invalidateQueries({ queryKey: keys.documents(batchId) }));
+        work.push(client.invalidateQueries({ queryKey: keys.batches }));
       }
     }
-    if (settled) work.push(invalidateBatchContents(client, batchId));
-    else {
-      work.push(client.invalidateQueries({ queryKey: keys.documents(batchId) }));
-      work.push(client.invalidateQueries({ queryKey: keys.batches }));
-    }
+    exportsChanged = false;
+    evaluationChanged = false;
     changed = new Map();
     everything = false;
     await Promise.allSettled(work);
@@ -91,7 +112,15 @@ export function connectLiveUpdates(client: QueryClient, batchId: number): () => 
       }
     });
     opened.addEventListener("change", (message: MessageEvent<string>) => {
-      const event = JSON.parse(message.data) as ChangeEvent;
+      const data = JSON.parse(message.data) as ChangeEvent & Record<string, unknown>;
+      const kind = changeKind(data);
+      if (kind === "export") exportsChanged = true;
+      if (kind === "evaluation") evaluationChanged = true;
+      if (kind !== null && typeof data.document_id !== "number") {
+        scheduleReload();
+        return;
+      }
+      const event: ChangeEvent = data;
       // Also sent when too many documents changed to name them.
       if (event.document_id === null) everything = true;
       else {

@@ -1,4 +1,4 @@
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Ellipsis, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { useIsDesktop, useIsPhone } from "../hooks/useMediaQuery";
@@ -9,12 +9,13 @@ import { cx } from "./cx";
 import { useLiveUpdates } from "../api/live";
 import {
   batchesItem,
-  settingsItem,
+  otherItems,
   useBatchNavigation,
   useCurrentBatch,
   type NavItem,
 } from "./navigation";
 import { SystemStatus } from "./SystemStatus";
+import { usePopover } from "./usePopover";
 import { UserMenu } from "./UserMenu";
 
 export function AppShell() {
@@ -106,7 +107,9 @@ function Sidebar({ wide }: { wide: boolean }) {
             ))}
           </div>
         )}
-        <SideLink {...settingsItem} wide={wide} />
+        {otherItems.map((item) => (
+          <SideLink key={item.to} {...item} wide={wide} />
+        ))}
       </nav>
     </aside>
   );
@@ -137,7 +140,11 @@ function BatchTabs() {
   const batch = useBatchNavigation();
   if (!batch) return null;
   return (
-    <nav aria-label="Batch pages" className="flex border-b border-line bg-surface px-2">
+    // Scrolls sideways inside itself when the batch has more pages than fit.
+    <nav
+      aria-label="Batch pages"
+      className="flex overflow-x-auto overscroll-x-contain border-b border-line bg-surface px-2"
+    >
       {batch.items
         .filter((item) => !item.bottom)
         .map(({ to, label, end, contains }) => (
@@ -147,7 +154,7 @@ function BatchTabs() {
             end={end}
             className={({ isActive }) =>
               cx(
-                "flex min-h-11 flex-1 items-center justify-center border-b-2 px-2 focus-visible:-outline-offset-2",
+                "flex min-h-11 flex-auto shrink-0 items-center justify-center border-b-2 px-2 whitespace-nowrap focus-visible:-outline-offset-2",
                 isActive || contains
                   ? "border-accent font-semibold text-accent"
                   : "border-transparent",
@@ -161,7 +168,13 @@ function BatchTabs() {
   );
 }
 
-/** Phone: the main places, and the review pages of the open batch (spec 8.1). */
+const tabClass = (marked: boolean) =>
+  cx(
+    "flex h-[calc(var(--tabbar)-1px)] min-w-0 flex-auto flex-col items-center justify-center gap-0.5 px-1 text-sm focus-visible:-outline-offset-2",
+    marked ? "font-semibold text-accent" : "text-muted",
+  );
+
+/** Phone: the main places, the review pages of the open batch, and "More" (spec 8.1). */
 function TabBar() {
   const batch = useBatchNavigation();
   const inBatch = useCurrentBatch() !== undefined;
@@ -174,7 +187,7 @@ function TabBar() {
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-surface pb-(--safe-bottom)"
     >
-      {[batchesItem, ...review, settingsItem].map(({ to, label, icon: Icon, contains }) => (
+      {[batchesItem, ...review].map(({ to, label, icon: Icon, contains }) => (
         <NavLink
           key={to}
           to={to}
@@ -183,16 +196,70 @@ function TabBar() {
           className={({ isActive }) => {
             const marked =
               to === batchesItem.to ? (isActive || inBatch) && !inReview : isActive || contains;
-            return cx(
-              "flex h-[calc(var(--tabbar)-1px)] min-w-0 flex-auto flex-col items-center justify-center gap-0.5 px-1 text-sm focus-visible:-outline-offset-2",
-              marked ? "font-semibold text-accent" : "text-muted",
-            );
+            return tabClass(marked === true);
           }}
         >
           <Icon aria-hidden className="size-5" />
           <span className="max-w-full truncate">{label}</span>
         </NavLink>
       ))}
+      <MoreMenu />
     </nav>
+  );
+}
+
+/**
+ * Phone: Evaluation, Audit and Settings, which do not fit in the tab bar. A disclosure with a list
+ * of ordinary links, not a menu: links are reached with Tab like everywhere else.
+ */
+function MoreMenu() {
+  const { pathname } = useLocation();
+  const { open, setOpen, rootRef, triggerRef, panelId } = usePopover();
+  const here = otherItems.find((item) => pathname.startsWith(item.to));
+
+  // Also closes when the page changes some other way, e.g. with the browser's Back button.
+  useEffect(() => setOpen(false), [pathname, setOpen]);
+
+  return (
+    <div ref={rootRef} className="relative flex min-w-0 flex-auto">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(!open)}
+        className={cx(tabClass(here !== undefined), "w-full")}
+      >
+        <Ellipsis aria-hidden className="size-5" />
+        <span className="max-w-full truncate">
+          More
+          {here && <span className="sr-only">, {here.label} is open</span>}
+        </span>
+      </button>
+      <ul
+        id={panelId}
+        hidden={!open}
+        aria-label="More pages"
+        className="absolute right-1 bottom-full z-40 mb-1 w-52 rounded-lg border border-line bg-surface p-1 shadow-float"
+      >
+        {otherItems.map(({ to, label, icon: Icon }) => (
+          <li key={to}>
+            <NavLink
+              to={to}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                cx(
+                  "flex min-h-11 items-center gap-2.5 rounded-md px-2.5 hover:bg-sunken",
+                  isActive && "font-semibold text-accent",
+                )
+              }
+            >
+              <Icon aria-hidden className="size-4.5" />
+              {label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

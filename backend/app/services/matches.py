@@ -65,7 +65,7 @@ class MatchService:
     ) -> Page[MatchOut]:
         with self._db.read() as session:
             get_batch(session, batch_id)
-            groups, total = fetch_page(session, _match_query(batch_id, wanted), paging)
+            groups, total = fetch_page(session, match_query(batch_id, wanted), paging)
             items = match_outs(session, groups)
         return Page(items=items, page=paging.page, page_size=paging.page_size, total=total)
 
@@ -546,7 +546,7 @@ def _candidates(
     return candidate_outs(session, ranked, left, rejected)
 
 
-def _match_query(batch_id: int, wanted: MatchFilter) -> Select[tuple[MatchGroup]]:
+def match_query(batch_id: int, wanted: MatchFilter) -> Select[tuple[MatchGroup]]:
     payments = (
         select(
             MatchGroupItem.match_group_id.label("group_id"),

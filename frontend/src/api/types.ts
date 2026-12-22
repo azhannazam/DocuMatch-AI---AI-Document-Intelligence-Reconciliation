@@ -500,3 +500,121 @@ export type NewMatch = {
   allocations?: Allocation[];
   justification?: string;
 };
+
+/* ---------- Audit, exports and evaluation (docs/phase-4-contract.md) ---------- */
+
+export type ActorType = "USER" | "SYSTEM" | "AI";
+
+export type AuditEntry = {
+  id: number;
+  occurred_at: string;
+  actor_type: ActorType;
+  actor: UserRef | null;
+  action: string;
+  entity_type: string;
+  entity_id: number | null;
+  /** Null also when the batch was deleted. */
+  batch_id: number | null;
+  batch_name: string | null;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  metadata: Record<string, unknown> | null;
+  entry_hash: string;
+  prev_hash: string;
+};
+
+export type AuditVocabulary = { actions: string[]; entity_types: string[] };
+
+export type ChainCheck = {
+  valid: boolean;
+  /** Entries checked: all of them, or those before the break. */
+  entries: number;
+  /** All entries in the log. Absent from an older backend. */
+  total_entries?: number;
+  /** The newest entry's hash, to note and compare later. Absent from an older backend. */
+  head_hash?: string | null;
+  first_invalid_id: number | null;
+  checked_at: string;
+};
+
+export type ExportFormat = "XLSX" | "PDF";
+export type ExportStatus = "PENDING" | "READY" | "FAILED";
+
+export type Export = {
+  id: number;
+  batch_id: number;
+  format: ExportFormat;
+  status: ExportStatus;
+  created_by: UserRef;
+  created_at: string;
+  finished_at: string | null;
+  error_message: string | null;
+  file_size_bytes: number | null;
+};
+
+/** `value` is null when there was nothing to count: "not measured", never 0 % or 100 %. */
+export type Metric = { value: number | null; numerator: number; denominator: number };
+
+export type EvalMetrics = {
+  invoice_number: Metric;
+  total_amount: Metric;
+  invoice_date: Metric;
+  supplier_name: Metric;
+  duplicates: Metric & {
+    precision: number | null;
+    recall: number | null;
+    tp: number;
+    fp: number;
+    fn: number;
+  };
+  matching: Metric & {
+    precision: number | null;
+    recall: number | null;
+    auto_precision: number | null;
+    auto_pairs: number;
+    wrong_auto_pairs: number;
+    /** Errors where the payment went to the other copy of a duplicate pair. Absent in older runs. */
+    duplicate_mixups?: number;
+    /** Invoices counted right whose payment also pays an invoice that got nothing. */
+    partial_multi?: number;
+  };
+  human_review: Metric & { by_status: Record<string, number> };
+  review_usefulness: Metric;
+};
+
+export type EvalRunStatus = "RUNNING" | "SUCCEEDED" | "FAILED";
+
+export type EvalRun = {
+  id: number;
+  status: EvalRunStatus;
+  dataset_name: string;
+  dataset_version: string;
+  model_name: string;
+  prompt_version: string;
+  ocr_engine: string;
+  git_commit: string | null;
+  n_documents: number;
+  started_at: string;
+  finished_at: string | null;
+  /** 0 to 1 while running. */
+  progress: number | null;
+  /** Lists may carry only the headline metrics, so every part may be missing there. */
+  metrics: Partial<EvalMetrics> | null;
+  environment: Record<string, unknown> | null;
+  error_message: string | null;
+  source: "APP" | "CLI";
+};
+
+export type EvalOutcome =
+  "CORRECT" | "INCORRECT" | "TP" | "FP" | "FN" | "TN" | "FLAGGED" | "NOT_FLAGGED";
+
+export type EvalItem = {
+  id: number;
+  metric_group: string;
+  item_key: string;
+  expected: string | null;
+  actual: string | null;
+  outcome: string;
+};
+
+export type EvalDataset = { version: string; documents: number; available: boolean };

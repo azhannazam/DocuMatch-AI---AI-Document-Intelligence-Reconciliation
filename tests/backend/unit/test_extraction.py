@@ -6,6 +6,7 @@ import pytest
 
 from app.models.enums import DocType
 from app.pipelines import model_calls
+from app.pipelines.confidence import PARTLY_READ_LIMIT
 from app.pipelines.extraction import (
     INVOICE_FIELDS,
     RECEIPT_FIELDS,
@@ -269,6 +270,18 @@ def test_credit_notes(title: str) -> None:
     assert any("credit note" in issue for issue in result.issues)
 
 
+def test_negative_total_is_handled_like_a_credit_note() -> None:
+    """Scenario E15: a negative total sends the document to review even without the title.
+    Totals are kept without their sign (phase 2 contract); the issue says why it is held back.
+    """
+    text = INVOICE_TEXT.replace("Total USD    1,080.00", "Total USD   (1,080.00)")
+    result = extract(text, total=-1080.0, evidence={"total": "Total USD   (1,080.00)"})
+    assert fields(result)["total"].value == "1080.00"
+    assert any("credit note" in issue for issue in result.issues)
+    assert review(result)
+    assert not any("credit note" in issue for issue in extract().issues)
+
+
 def test_several_invoices_in_one_file() -> None:
     result = extract(INVOICE_TEXT + "\nInvoice number: INV-2026/0043\n")
     assert any("several invoices" in issue for issue in result.issues)
@@ -469,6 +482,8 @@ def test_timeout_then_first_two_pages() -> None:
     assert "marker3" in llm.calls[0]["user"]
     assert "marker3" not in llm.calls[1]["user"]
     assert SHORTENED_AFTER_TIMEOUT in result.issues
+    assert all(field.confidence is not None for field in result.fields)
+    assert max(field.confidence or 0 for field in result.fields) == PARTLY_READ_LIMIT
 
 
 def test_two_timeouts() -> None:
@@ -504,6 +519,19 @@ def test_long_documents_keep_their_first_and_last_pages() -> None:
     result, _ = Extractor(llm).extract(DocType.INVOICE, texts, "MYR", DMY)
     assert TRUNCATED in result.issues
     assert llm.calls[0]["num_ctx"] == 16384
+
+
+def test_values_from_part_of_a_long_document_are_less_certain() -> None:
+    """Scenario E11: at most 0.7, even when every value is printed on the pages that were read."""
+    filler = [page("word 123.45 " * 300, number) for number in range(2, 30)]
+    texts = [page(INVOICE_TEXT), *filler, page(INVOICE_TEXT, 30)]
+    result, _ = Extractor(FakeLlm(invoice_answer())).extract(DocType.INVOICE, texts, "MYR", DMY)
+    assert TRUNCATED in result.issues
+    assert fields(result)["total"].is_grounded
+    assert max(field.confidence or 0 for field in result.fields) == PARTLY_READ_LIMIT
+    assert review(result)
+    whole = Extractor(FakeLlm(invoice_answer())).extract(DocType.INVOICE, texts[:1], "MYR", DMY)
+    assert fields(whole[0])["total"].confidence == 1.0
 
 
 def test_one_very_long_page_loses_its_middle() -> None:

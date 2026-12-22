@@ -1,5 +1,11 @@
 import { vi } from "vitest";
 import type {
+  AuditEntry,
+  ChainCheck,
+  EvalItem,
+  EvalMetrics,
+  EvalRun,
+  Export,
   Batch,
   BatchSummary,
   BatchTransaction,
@@ -411,5 +417,103 @@ export const makeExceptionDetail = (change: Partial<ExceptionDetail> = {}): Exce
   receipts: [],
   transactions: [],
   match: null,
+  ...change,
+});
+
+export const makeAuditEntry = (change: Partial<AuditEntry> = {}): AuditEntry => ({
+  id: 120,
+  occurred_at: "2026-02-02T09:05:11.000Z",
+  actor_type: "USER",
+  actor: { id: 1, display_name: "Ada Okafor" },
+  action: "BATCH_UPDATED",
+  entity_type: "batch",
+  entity_id: 7,
+  batch_id: 7,
+  batch_name: "January invoices",
+  before: { name: "Jan", currency: "EUR" },
+  after: { name: "January invoices", currency: "EUR" },
+  metadata: null,
+  entry_hash: "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+  prev_hash: "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+  ...change,
+});
+
+export const makeChainCheck = (change: Partial<ChainCheck> = {}): ChainCheck => ({
+  valid: true,
+  entries: 1234,
+  total_entries: 1234,
+  head_hash: "ffee0011ffee0011ffee0011ffee0011ffee0011ffee0011ffee0011ffee0011",
+  first_invalid_id: null,
+  checked_at: "2026-02-03T10:00:00Z",
+  ...change,
+});
+
+export const makeExport = (change: Partial<Export> = {}): Export => ({
+  id: 41,
+  batch_id: 7,
+  format: "XLSX",
+  status: "READY",
+  created_by: { id: 1, display_name: "Ada Okafor" },
+  created_at: "2026-02-03T10:00:00.000Z",
+  finished_at: "2026-02-03T10:00:04.000Z",
+  error_message: null,
+  file_size_bytes: 48_128,
+  ...change,
+});
+
+const metric = (numerator: number, denominator: number) => ({
+  value: denominator === 0 ? null : numerator / denominator,
+  numerator,
+  denominator,
+});
+
+export const makeMetrics = (change: Partial<EvalMetrics> = {}): EvalMetrics => ({
+  invoice_number: metric(92, 100),
+  total_amount: metric(95, 100),
+  invoice_date: metric(97, 100),
+  supplier_name: metric(99, 100),
+  duplicates: { ...metric(8, 10), precision: 0.8, recall: 0.8, tp: 8, fp: 2, fn: 2 },
+  matching: {
+    ...metric(86, 100),
+    precision: 0.9,
+    recall: 0.88,
+    auto_precision: 0.96,
+    auto_pairs: 50,
+    wrong_auto_pairs: 2,
+    duplicate_mixups: 3,
+    partial_multi: 1,
+  },
+  human_review: { ...metric(31, 122), by_status: { NEEDS_REVIEW: 29, FAILED: 2 } },
+  review_usefulness: metric(6, 8),
+  ...change,
+});
+
+export const makeEvalRun = (change: Partial<EvalRun> = {}): EvalRun => ({
+  id: 3,
+  status: "SUCCEEDED",
+  dataset_name: "documatch-synthetic",
+  dataset_version: "v1",
+  model_name: "qwen2.5:7b",
+  prompt_version: "invoice_v3+receipt_v2",
+  ocr_engine: "tesseract",
+  git_commit: "bae646b",
+  n_documents: 122,
+  started_at: "2026-12-01T09:00:00.000Z",
+  finished_at: "2026-12-01T09:42:00.000Z",
+  progress: null,
+  metrics: makeMetrics(),
+  environment: { cpu: "Ryzen 7 5800X", ram_gb: 32, gpu: "RTX 3060", os: "Windows 11" },
+  error_message: null,
+  source: "APP",
+  ...change,
+});
+
+export const makeEvalItem = (change: Partial<EvalItem> = {}): EvalItem => ({
+  id: 1,
+  metric_group: "INVOICE_NUMBER",
+  item_key: "invoices/inv-017.pdf",
+  expected: "NW-2026-0042",
+  actual: "NW-2026-OO42",
+  outcome: "INCORRECT",
   ...change,
 });

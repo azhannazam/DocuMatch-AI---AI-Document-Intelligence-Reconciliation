@@ -10,7 +10,12 @@ from typing import Any
 from app.models.enums import DocType
 from app.pipelines import labels
 from app.pipelines.classify import is_credit_note
-from app.pipelines.confidence import CRITICAL_FIELDS, REVIEW_THRESHOLD, score_fields
+from app.pipelines.confidence import (
+    CRITICAL_FIELDS,
+    PARTLY_READ_LIMIT,
+    REVIEW_THRESHOLD,
+    score_fields,
+)
 from app.pipelines.currencies import labelled_currencies, said_of_all_amounts
 from app.pipelines.grounding import AmountSpot, DateSpot, SearchableText, Spot, best_spot
 from app.pipelines.model_calls import Answer, ChatModel, ask
@@ -103,6 +108,10 @@ class Extractor:
         answer = ask(self._llm, load_prompt(prompt), load_schema(schema), pages, tidy=tidy_document)
         checker = _Checker(doc_type, answer.data, pages, batch_currency, date_order)
         result = checker.result()
+        if answer.issues:
+            # The model saw only part of the document, so what is missing may contradict it.
+            capped = tuple(_at_most(field, PARTLY_READ_LIMIT) for field in result.fields)
+            result = replace(result, fields=capped)
         return replace(result, issues=answer.issues + result.issues), answer.attempts
 
     def needs_review(
@@ -835,6 +844,12 @@ def _instead(labelled: ExtractedField, given: str | None) -> ExtractedField:
         return replace(labelled, model_value=given)
     issue = f'The AI gave "{given}", but this is what stands at the label in the document.'
     return replace(labelled, issue=issue, model_value=given)
+
+
+def _at_most(field: ExtractedField, limit: float) -> ExtractedField:
+    if field.confidence is None or field.confidence <= limit:
+        return field
+    return replace(field, confidence=limit)
 
 
 def _plain_number(text: str | None) -> Decimal | None:

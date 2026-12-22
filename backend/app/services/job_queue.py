@@ -1,7 +1,8 @@
 """Creating, claiming and finishing background jobs, and the states that follow from them.
 
-Two kinds of job: PROCESS_DOCUMENT works on one document; RUN_MATCHING and RUN_VALIDATION work on
-a whole batch, one at a time per batch.
+PROCESS_DOCUMENT works on one document; RUN_MATCHING and RUN_VALIDATION work on a whole batch, one
+at a time per batch. GENERATE_EXPORT only reads a batch and has a worker of its own, so that an
+export neither waits for nor holds up the others.
 """
 
 import json
@@ -22,6 +23,8 @@ from app.models import (
     BatchStatus,
     DocStatus,
     Document,
+    Export,
+    ExportStatus,
     Job,
     JobStatus,
     JobType,
@@ -43,6 +46,10 @@ MAX_ATTEMPTS = len(RETRY_DELAYS) + 1
 # A document that stops the whole process gets fewer chances than one that waits for Ollama.
 MAX_CRASHES = 3
 BATCH_JOBS = (JobType.RUN_MATCHING, JobType.RUN_VALIDATION)
+# What the document workers take, and what the export worker takes.
+WORKER_JOBS = (JobType.PROCESS_DOCUMENT, *BATCH_JOBS)
+EXPORT_JOBS = (JobType.GENERATE_EXPORT,)
+_EXPORT_CANCELLED = "The export was cancelled. Start a new one when you need it."
 
 CANCELLED_CODE = "CANCELLED"
 _CANCELLED_MESSAGE = "Processing was cancelled. Process the document again when you are ready."
@@ -82,6 +89,15 @@ class BatchJob(ClaimedJob):
 
     run_id: int | None
     started_by: int | None
+
+
+@dataclass(slots=True, kw_only=True)
+class ExportJob(ClaimedJob):
+    export_id: int
+
+    @property
+    def log_context(self) -> dict[str, int]:
+        return {"job_id": self.id, "export_id": self.export_id, "batch_id": self.batch_id}
 
 
 def derive_batch_status(
@@ -179,6 +195,18 @@ class JobQueue:
         job = self._new_job(session, job_type, batch_id, payload, max_attempts=1)
         self.refresh_batch(session, batch_id)
         self._events.announce(session, Change(batch_id))
+        return job
+
+    def enqueue_export(self, session: Session, export: Export) -> Job:
+        """Allowed whatever the batch is doing: an export changes nothing in it."""
+        job = self._new_job(
+            session,
+            JobType.GENERATE_EXPORT,
+            export.batch_id,
+            {"export_id": export.id},
+            max_attempts=1,
+        )
+        self._events.announce(session, Change(export.batch_id))
         return job
 
     def _new_job(
@@ -316,17 +344,19 @@ class JobQueue:
 
     # --- For the worker ---
 
-    def claim(self) -> ClaimedJob | None:
+    def claim(self, job_types: tuple[JobType, ...] = WORKER_JOBS) -> ClaimedJob | None:
         now = self._now()
         with self._db.read() as session:  # Looking does not need the write lock.
-            if not repository.has_due(session, now):
+            if not repository.has_due(session, now, job_types):
                 return None
         with self._db.write() as session:
-            job = repository.claim_next(session, now)
+            job = repository.claim_next(session, now, job_types)
             if job is None:
                 return None
             if job.job_type in BATCH_JOBS:
                 return self._claim_batch_job(session, job, now)
+            if job.job_type == JobType.GENERATE_EXPORT:
+                return self._claim_export_job(session, job, now)
             document = _document_of(session, job)
             if document is None:
                 self._finish(session, job, JobStatus.CANCELLED)
@@ -363,6 +393,22 @@ class JobQueue:
             started_by=content.get("started_by"),
         )
 
+    def _claim_export_job(self, session: Session, job: Job, now: str) -> ExportJob | None:
+        export_id = repository.payload(job).get("export_id")
+        export = session.get(Export, export_id) if isinstance(export_id, int) else None
+        if export is None or export.status != ExportStatus.PENDING:
+            self._finish(session, job, JobStatus.CANCELLED)
+            return None
+        return ExportJob(
+            id=job.id,
+            job_type=JobType.GENERATE_EXPORT,
+            batch_id=export.batch_id,
+            attempt=job.attempts,
+            max_attempts=job.max_attempts,
+            lease=now,
+            export_id=export.id,
+        )
+
     def lock_current(self, session: Session, claimed: DocumentJob) -> tuple[Job, Document] | None:
         """The rows to store a result in, or None when the result is no longer wanted."""
         if claimed.abandoned.is_set():
@@ -370,7 +416,7 @@ class JobQueue:
         job = self._find_current(session, claimed)
         return None if job is None else (job, session.get_one(Document, claimed.document_id))
 
-    def lock_batch_job(self, session: Session, claimed: BatchJob) -> Job | None:
+    def lock_batch_job(self, session: Session, claimed: BatchJob | ExportJob) -> Job | None:
         return None if claimed.abandoned.is_set() else self._find_current(session, claimed)
 
     def _find_current(self, session: Session, claimed: ClaimedJob) -> Job | None:
@@ -381,7 +427,9 @@ class JobQueue:
         missing = isinstance(claimed, DocumentJob) and (
             session.get(Document, claimed.document_id) is None
         )
-        if missing or batch is None or batch.closed_at is not None:
+        # Closing a batch does not stop its exports.
+        closed = batch is not None and batch.closed_at is not None
+        if missing or batch is None or (closed and not isinstance(claimed, ExportJob)):
             self._cancel(session, job)
             self.refresh_batch(session, claimed.batch_id)
             return None
@@ -418,7 +466,9 @@ class JobQueue:
         batch_data.settle(session, None, document.batch_id, [document.id])
 
     def finish_batch_job(self, session: Session, job: Job, error: str | None = None) -> None:
-        """Mark matching or validation done, or failed with ``error`` in words for a user."""
+        """Mark matching, validation or an export done, or failed with ``error`` in words for a
+        user.
+        """
         self._finish(session, job, JobStatus.FAILED if error else JobStatus.SUCCEEDED, error)
         if not error:
             job.progress = 1
@@ -456,7 +506,7 @@ class JobQueue:
                 current = self.lock_current(session, claimed)
                 if current is not None:
                     self.fail(session, *current, ErrorCode.INTERNAL_ERROR, message)
-            elif isinstance(claimed, BatchJob):
+            elif isinstance(claimed, BatchJob | ExportJob):
                 job = self.lock_batch_job(session, claimed)
                 if job is not None:
                     self.finish_batch_job(session, job, message)
@@ -466,7 +516,7 @@ class JobQueue:
         with self._db.write() as session:
             for job in repository.running(session):
                 document = _document_of(session, job)
-                is_batch_job = job.job_type in BATCH_JOBS
+                is_batch_job = job.job_type in (*BATCH_JOBS, *EXPORT_JOBS)
                 if document is None and not is_batch_job:
                     self._finish(session, job, JobStatus.CANCELLED)
                     continue
@@ -533,6 +583,8 @@ class JobQueue:
             job.last_error = error
         if job.job_type in BATCH_JOBS and status is not JobStatus.SUCCEEDED:
             self._close_run(session, job, status, error)
+        if job.job_type == JobType.GENERATE_EXPORT and status is not JobStatus.SUCCEEDED:
+            _close_export(session, job, error or _EXPORT_CANCELLED)
 
     def _close_run(self, session: Session, job: Job, status: JobStatus, error: str | None) -> None:
         """A matching run that did not store a result failed with its job."""
@@ -567,6 +619,27 @@ class JobQueue:
             return
         progress = 0 if document.status == DocStatus.QUEUED else 1
         self._events.announce_document(session, document, progress)
+
+
+def _close_export(session: Session, job: Job, message: str) -> None:
+    """An export whose job ended without a file failed with it (E22). A new request retries."""
+    export_id = repository.payload(job).get("export_id")
+    export = session.get(Export, export_id) if isinstance(export_id, int) else None
+    if export is None or export.status != ExportStatus.PENDING:
+        return
+    export.status = ExportStatus.FAILED.value
+    export.error_message = message
+    export.finished_at = job.finished_at
+    audit.record(
+        session,
+        SYSTEM,
+        Action.EXPORT_FAILED,
+        EntityType.EXPORT,
+        export.id,
+        batch_id=export.batch_id,
+        after={"status": export.status, "error_message": message},
+        metadata={"format": export.format, "job_id": job.id},
+    )
 
 
 def _update_payload(job: Job, **changes: Any) -> None:

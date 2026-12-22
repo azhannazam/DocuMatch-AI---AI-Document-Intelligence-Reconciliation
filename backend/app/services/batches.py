@@ -232,6 +232,8 @@ class BatchService:
                 before=before,
             )
             removal.stage(self._files.batch_dir(batch_id))
+        # Reports can be made again, so they need no undo; leftovers go at the next start.
+        self._files.remove_exports(batch_id)
 
 
 def _with_count(session: Session, batch: Batch) -> BatchOut:

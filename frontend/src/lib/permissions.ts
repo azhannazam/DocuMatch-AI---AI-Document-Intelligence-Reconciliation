@@ -7,6 +7,10 @@ export function permissions(user: User) {
   return {
     createBatch: edits,
     manageUsers: admin,
+    /** Also on a closed batch: an export changes no business data. */
+    createExport: edits,
+    verifyAudit: admin,
+    runEvaluation: admin,
     batch: (batch: Pick<Batch, "status">) => {
       const open = batch.status !== "CLOSED";
       return {

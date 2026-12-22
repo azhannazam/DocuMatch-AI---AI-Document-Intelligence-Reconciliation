@@ -104,11 +104,18 @@ ADDED_COLUMNS = {
     ("batches", "data_version"): ("INTEGER", 1, "0", 0),
     ("bank_transactions", "ai_hints_json"): ("TEXT", 0, "None", 0),
     ("matching_runs", "data_version"): ("INTEGER", 1, "None", 0),
+    # Phase 4 contract, section 2.
+    ("exports", "finished_at"): ("TEXT", 0, "None", 0),
+    ("exports", "error_message"): ("TEXT", 0, "None", 0),
+    ("eval_runs", "environment_json"): ("TEXT", 0, "None", 0),
+    ("eval_runs", "error_message"): ("TEXT", 0, "None", 0),
 }
 ADDED_CHECKS = {"batches": ["date_orderIN('DMY','MDY')"]}
 ADDED_INDEXES = {
     # Deleting a statement of 5,000 rows takes seconds without it.
     "bank_transactions": ("ix_bt_twin", 0, (("cross_source_twin_id", "BINARY"),)),
+    # Listing the exports of a batch.
+    "exports": ("ix_exports_batch", 0, (("batch_id", "BINARY"), ("created_at", "BINARY"))),
 }
 SPECIFIED_TABLES = (
     "users",
@@ -129,6 +136,9 @@ SPECIFIED_TABLES = (
     "match_groups",
     "match_group_items",
     "exceptions",
+    "exports",
+    "eval_runs",
+    "eval_items",
 )
 
 

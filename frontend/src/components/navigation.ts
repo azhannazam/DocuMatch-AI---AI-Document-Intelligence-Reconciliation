@@ -1,5 +1,8 @@
 import {
+  ChartColumn,
+  FileDown,
   FileUp,
+  ScrollText,
   Files,
   FolderOpen,
   GitCompareArrows,
@@ -26,7 +29,15 @@ export type NavItem = {
 };
 
 export const batchesItem: NavItem = { to: "/batches", label: "Batches", icon: LayoutList };
+export const evaluationItem: NavItem = {
+  to: "/evaluation",
+  label: "Evaluation",
+  icon: ChartColumn,
+};
+export const auditItem: NavItem = { to: "/audit", label: "Audit", icon: ScrollText };
 export const settingsItem: NavItem = { to: "/settings", label: "Settings", icon: Settings };
+/** Places outside the batches, after them in the sidebar and under "More" on phones. */
+export const otherItems: NavItem[] = [evaluationItem, auditItem, settingsItem];
 
 /** The open batch: the one in the address, or the one that the open document belongs to. */
 export function useCurrentBatch(): { id: number; section: string } | undefined {
@@ -72,5 +83,6 @@ export function useBatchNavigation(): { name: string; items: NavItem[] } | null 
   if (can.batch(batch).change) {
     items.push({ to: `${base}/upload`, label: "Upload", icon: FileUp });
   }
+  items.push({ to: `${base}/exports`, label: "Exports", icon: FileDown });
   return { name: batch.name, items };
 }

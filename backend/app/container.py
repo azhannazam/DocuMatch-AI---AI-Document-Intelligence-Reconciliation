@@ -10,14 +10,24 @@ from app.db import Database
 from app.schemas.settings import MatchingSettings
 from app.security import LoginLimiter, Passwords, Sessions, load_or_create_secret
 from app.services import batch_data
+from app.services.audit_log import AuditLog
 from app.services.batches import BatchService
 from app.services.documents import DocumentService
 from app.services.engines import build_engines
+from app.services.evaluation import EvaluationService
 from app.services.events import EventHub
 from app.services.exception_service import ExceptionService
+from app.services.exports import ExportService
 from app.services.file_store import FileStore
 from app.services.health import HealthService
-from app.services.job_queue import BatchJob, ClaimedJob, DocumentJob, JobQueue
+from app.services.job_queue import (
+    EXPORT_JOBS,
+    BatchJob,
+    ClaimedJob,
+    DocumentJob,
+    ExportJob,
+    JobQueue,
+)
 from app.services.mappings import MappingService
 from app.services.matches import MatchService
 from app.services.matching import MatchingService
@@ -56,16 +66,25 @@ class Container:
     matches: MatchService
     exceptions: ExceptionService
     summary: SummaryService
+    exports: ExportService
+    export_worker: Worker
+    audit: AuditLog
+    evaluation: EvaluationService
 
     def start(self) -> None:
         """Begin background work. Call on the event loop that serves the requests."""
         self.events.open()
         self.worker.start()
+        self.export_worker.start()
+        self.evaluation.start()
 
     def close(self) -> None:
         self.events.close()
+        self.evaluation.request_stop()
         # Closing its connections makes a waiting model call fail at once in most cases.
         self.worker.stop(_SHUTDOWN_GRACE_SECONDS, before_waiting=self.ollama.close)
+        self.export_worker.stop(_SHUTDOWN_GRACE_SECONDS)
+        self.evaluation.join(_SHUTDOWN_GRACE_SECONDS)
         self.db.dispose()
 
 
@@ -114,6 +133,25 @@ def build_container(settings: Settings, engines: Engines | None = None) -> Conta
         max_files_per_batch=settings.max_files_per_batch,
     )
     documents.recover_files()
+    exports = ExportService(db, files, queue)
+    exports.recover_files()
+
+    def export(claimed: ClaimedJob) -> None:
+        if isinstance(claimed, ExportJob):
+            exports.process(claimed)
+
+    evaluation = EvaluationService(
+        db,
+        events,
+        settings,
+        parts,
+        # Engines given by a test need no Ollama.
+        (lambda: True) if engines else (lambda: ollama.status().model_present),
+        # None when the tests run jobs themselves.
+        background=settings.job_workers > 0,
+    )
+    # Before the queue's recovery, which would otherwise cancel the run's job without a word.
+    evaluation.recover()
     queue.recover()
     return Container(
         settings=settings,
@@ -137,4 +175,11 @@ def build_container(settings: Settings, engines: Engines | None = None) -> Conta
         matches=MatchService(db, events),
         exceptions=ExceptionService(db, events),
         summary=SummaryService(db, queue),
+        exports=exports,
+        # One thread is plenty for reports; none when the tests run jobs themselves.
+        export_worker=Worker(
+            queue, export, min(settings.job_workers, 1), EXPORT_JOBS, name="export-worker"
+        ),
+        audit=AuditLog(db),
+        evaluation=evaluation,
     )

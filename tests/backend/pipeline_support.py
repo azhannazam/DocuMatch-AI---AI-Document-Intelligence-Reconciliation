@@ -46,6 +46,9 @@ class FakeLlm:
         self._answers = list(answers)
         self.calls: list[dict[str, Any]] = []
 
+    def add(self, *answers: object) -> None:
+        self._answers.extend(answers)
+
     def chat(self, system: str, user: str, schema: dict[str, Any], *, num_ctx: int) -> str:
         self.calls.append({"system": system, "user": user, "schema": schema, "num_ctx": num_ctx})
         answer = self._answers.pop(0)
@@ -69,6 +72,9 @@ class FakeEngine:
 
     def available(self) -> bool:
         return self._available
+
+    def add(self, *readings: object) -> None:
+        self._readings.extend(readings)
 
     def read(self, image: Image.Image) -> list[Token]:
         self.images.append(image)

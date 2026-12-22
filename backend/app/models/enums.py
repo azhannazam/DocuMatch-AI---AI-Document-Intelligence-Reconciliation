@@ -101,3 +101,41 @@ class ExceptionStatus(StrEnum):
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
     RESOLVED = "RESOLVED"
+
+
+class ExportFormat(StrEnum):
+    XLSX = "XLSX"
+    PDF = "PDF"
+
+
+class ExportStatus(StrEnum):
+    PENDING = "PENDING"
+    READY = "READY"
+    FAILED = "FAILED"
+
+
+class EvalRunStatus(StrEnum):
+    RUNNING = "RUNNING"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+
+
+class EvalMetricGroup(StrEnum):
+    INVOICE_NUMBER = "INVOICE_NUMBER"
+    TOTAL_AMOUNT = "TOTAL_AMOUNT"
+    INVOICE_DATE = "INVOICE_DATE"
+    SUPPLIER_NAME = "SUPPLIER_NAME"
+    DUPLICATE_DETECTION = "DUPLICATE_DETECTION"
+    TRANSACTION_MATCHING = "TRANSACTION_MATCHING"
+    HUMAN_REVIEW = "HUMAN_REVIEW"
+
+
+class EvalOutcome(StrEnum):
+    CORRECT = "CORRECT"
+    INCORRECT = "INCORRECT"
+    TP = "TP"
+    FP = "FP"
+    FN = "FN"
+    TN = "TN"
+    FLAGGED = "FLAGGED"
+    NOT_FLAGGED = "NOT_FLAGGED"

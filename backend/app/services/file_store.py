@@ -1,6 +1,7 @@
 """Files on disk, always inside the data directory and under generated names."""
 
 import logging
+import os
 import re
 import shutil
 import time
@@ -14,6 +15,8 @@ from app.errors import ApiError, ErrorCode
 logger = logging.getLogger(__name__)
 
 _FILES = "files"
+_EXPORTS = "exports"
+_EXPORT_PREFIX = "export"
 _TRASH_PREFIX = "trash"
 _TRASH_NAME = re.compile(rf"{_TRASH_PREFIX}-(\d+(?:-\d+)?)-[0-9a-f]{{32}}")
 _UPLOAD_PREFIX = "upload"
@@ -99,6 +102,7 @@ class FileStore:
     def __init__(self, data_dir: Path) -> None:
         self._root = data_dir.resolve()
         self.files_dir = self._root / _FILES
+        self.exports_dir = self._root / _EXPORTS
         self.temp_dir = self._root / "tmp"
 
     def prepare(self) -> None:
@@ -134,6 +138,55 @@ class FileStore:
         """The absolute path, or ``None`` if it is missing or outside the file directory."""
         path = (self._root / stored_path).resolve()
         return path if path.is_relative_to(self.files_dir) and path.is_file() else None
+
+    # --- Exports ---
+
+    @staticmethod
+    def export_path(batch_id: int, export_id: int, extension: str) -> str:
+        """The path kept in the database, relative to the data directory."""
+        return f"{_EXPORTS}/{batch_id}/{export_id}.{extension}"
+
+    def write_temp(self, content: bytes) -> Path:
+        """``content`` on disk under a temporary name, or nothing at all if writing fails."""
+        path = self.temp_dir / f"{_EXPORT_PREFIX}-{uuid.uuid4().hex}"
+        try:
+            with path.open("xb") as handle:
+                handle.write(content)
+                handle.flush()
+                os.fsync(handle.fileno())
+        except BaseException:
+            path.unlink(missing_ok=True)
+            raise
+        return path
+
+    def place_export(self, temp_path: Path, stored_path: str) -> None:
+        target = self._root / stored_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        _rename(temp_path, target)
+
+    def locate_export(self, stored_path: str) -> Path | None:
+        path = (self._root / stored_path).resolve()
+        return path if path.is_relative_to(self.exports_dir) and path.is_file() else None
+
+    def remove_export(self, stored_path: str) -> None:
+        (self._root / stored_path).unlink(missing_ok=True)
+
+    def remove_exports(self, batch_id: int) -> None:
+        """Best effort; a file that is being downloaded goes at the next start."""
+        shutil.rmtree(self.exports_dir / str(batch_id), ignore_errors=True)
+
+    def recover_exports(self, kept: Collection[str]) -> None:
+        """Clear up after a crash: unfinished files, and files that no ready export refers to."""
+        for path in self.temp_dir.glob(f"{_EXPORT_PREFIX}-*"):
+            path.unlink(missing_ok=True)
+        if not self.exports_dir.exists():
+            return
+        for path in self.exports_dir.rglob("*"):
+            if path.is_file() and path.relative_to(self._root).as_posix() not in kept:
+                path.unlink(missing_ok=True)
+        for directory in self.exports_dir.iterdir():
+            if directory.is_dir() and not any(directory.iterdir()):
+                directory.rmdir()
 
     # --- Page images ---
 

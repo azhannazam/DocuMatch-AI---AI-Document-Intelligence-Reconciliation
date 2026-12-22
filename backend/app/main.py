@@ -10,7 +10,18 @@ from types import FrameType
 from fastapi import FastAPI
 
 from app.api import docs
-from app.api.v1 import auth, batches, documents, jobs, reconciliation, system, users
+from app.api.v1 import (
+    audit,
+    auth,
+    batches,
+    documents,
+    evaluation,
+    exports,
+    jobs,
+    reconciliation,
+    system,
+    users,
+)
 from app.api.v1 import settings as settings_api
 from app.config import Settings
 from app.container import build_container
@@ -114,6 +125,9 @@ def create_app(settings: Settings | None = None, engines: Engines | None = None)
         jobs.router,
         reconciliation.router,
         settings_api.router,
+        exports.router,
+        audit.router,
+        evaluation.router,
         docs.router,
     ):
         app.include_router(router, prefix=API_PREFIX)

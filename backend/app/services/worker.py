@@ -5,7 +5,8 @@ import threading
 import time
 from collections.abc import Callable
 
-from app.services.job_queue import ClaimedJob, JobQueue
+from app.models import JobType
+from app.services.job_queue import WORKER_JOBS, ClaimedJob, JobQueue
 
 logger = logging.getLogger(__name__)
 
@@ -19,13 +20,19 @@ class Worker:
     """
 
     def __init__(
-        self, queue: JobQueue, process: Callable[[ClaimedJob], None], threads: int
+        self,
+        queue: JobQueue,
+        process: Callable[[ClaimedJob], None],
+        threads: int,
+        job_types: tuple[JobType, ...] = WORKER_JOBS,
+        name: str = "worker",
     ) -> None:
         self._queue = queue
         self._process = process
+        self._job_types = job_types
         # Daemons, because a model call cannot be interrupted and must not keep Python alive.
         self._threads = [
-            threading.Thread(target=self._loop, name=f"worker-{number}", daemon=True)
+            threading.Thread(target=self._loop, name=f"{name}-{number}", daemon=True)
             for number in range(1, threads + 1)
         ]
         self._lock = threading.Lock()
@@ -38,7 +45,7 @@ class Worker:
 
     def run_one(self) -> bool:
         """Process one due job, if there is one. Tests call this instead of ``start``."""
-        claimed = self._queue.claim()
+        claimed = self._queue.claim(self._job_types)
         if claimed is None:
             return False
         with self._lock:
