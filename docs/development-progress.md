@@ -320,7 +320,7 @@ The shared plan is [phase-5-contract.md](phase-5-contract.md). Decisions D59–D
 | AC-15 No paid or cloud service | Pass | No such dependency or reference in the code or configuration |
 | AC-16 Ollama stopped | Pass | Tested with an unreachable Ollama address: the app loads, shows "Limited", uploads queue and finish once Ollama answers |
 | AC-20 Docker on a clean machine | Waiting for the owner | `docker compose up` worked twice on this machine from a fresh clone, following the guide literally |
-| AC-21 GitHub Actions | See below | All jobs green locally; the new `docker` job runs on GitHub with the push |
+| AC-21 GitHub Actions | Pass | All six jobs green on GitHub (run 51128225198): backend on Python 3.11 and 3.13, frontend, browser tests, `docker` (image build and Compose smoke test) and the secret scan |
 | AC-22 Coverage | Pass | 97 % of backend lines; engines 98 %, `normalise.py` 97 %, `confidence.py` 98 % |
 | AC-23 to AC-27 | Pass | Required files; README sections in order with real screenshots and figures; architecture and design documents; demo video and screenshots linked; gitleaks over the full history found nothing, and the repository holds synthetic data only |
 
@@ -370,7 +370,7 @@ the condition that the status text is updated, CI runs on GitHub, and the owner 
 | Finding | Severity | State |
 |---|---|---|
 | Status text still said Phase 5 was unfinished | Medium | Fixed |
-| CI had not run on the release commits | Medium | Pushed; see the CI result |
+| CI had not run on the release commits | Medium | Fixed: run 51128225198 green |
 | The code layout differs from the spec's example tree | Low | Documented (D66) |
 | A PDF section heading could end a page with its table on the next | Low | Fixed: headings stay with their table |
 | `make dev-backend` ignored `BACKEND_PORT` | Low | Fixed |
@@ -390,5 +390,6 @@ on one line; system entries in the audit log without an empty name.
 
 - The owner's checks: AC-13 on a real phone, AC-14 with the internet disconnected, AC-20 on a clean machine if one
   is available. Then tag `v1.0.0`.
-- Spec 14.2: the repository name (`documatch-ai`), description and topics on GitHub.
+- Spec 14.2: the description and topics (Python, FastAPI, React, Ollama, OCR) were set on GitHub on 2026-12-23. The
+  owner keeps the repository name `DocuMatch-AI---AI-Document-Intelligence-Reconciliation` instead of `documatch-ai`.
 - Not tested: Safari, Firefox, a real phone camera, a screen reader.

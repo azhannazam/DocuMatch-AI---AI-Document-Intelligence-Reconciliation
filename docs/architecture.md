@@ -288,7 +288,7 @@ documents the system.
 | Item | State |
 |---|---|
 | Docker images for the backend and frontend, `docker-compose.yml`, optional `ollama` profile | Done; tested on Windows 11 with Docker Desktop. The `ollama` profile is configured but not run |
-| Docker build and Compose smoke test in GitHub Actions | Done; first run on GitHub with the release push |
+| Docker build and Compose smoke test in GitHub Actions | Done; green on GitHub |
 | `scripts/seed_demo.py`: loads `sample-data/` into a "Demo" batch | Done, tested natively and in the container |
 | Installation guide, [installation.md](installation.md) | Written |
 | Phone browser pass: every page at 360 to 430 px wide, Playwright checks | Done: every route at 360 and 430 px, the core flow at 360 px |
