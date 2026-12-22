@@ -145,6 +145,7 @@ reconciled status exists without gates passing or human approval."
 | Receipts, statement and listing twins, duplicates, suspicious rules | Pass | Engine unit tests, property tests with Hypothesis, integration tests |
 | One-to-many | Pass, suggestions only | D42 |
 | Upgrade of a Phase 2 database | Pass | Migration 0003, upgrade and downgrade tested |
+| GitHub Actions CI green | Pass | All jobs, on Linux with Python 3.11 and 3.13. The first run had one frontend test time out; it found a real focus race, fixed |
 
 The sample set is synthetic and was used during development, so these are working checks and **not accuracy figures**.
 Reading the 27 documents took 144 s and matching 3 s, on an RTX 3070 Ti that another program was also using. Matching a
@@ -165,9 +166,9 @@ Run on Windows 11, 2026-12-22.
 
 | Suite | Result |
 |---|---|
-| Backend (Pytest, Python 3.11) | 1,349 passed, 96% line and branch coverage; engines 97% |
+| Backend (Pytest, Python 3.11) | 1,358 passed, 96% line and branch coverage; engines 97% |
 | Tests with the real models (`pytest -m llm`) | 4 passed |
-| Frontend (Vitest) | 272 passed |
+| Frontend (Vitest) | 275 passed |
 | Browser (Playwright, Chromium, desktop and phone size) | 25 passed |
 | Ruff, mypy, ESLint, Prettier, TypeScript, production build | No errors |
 
