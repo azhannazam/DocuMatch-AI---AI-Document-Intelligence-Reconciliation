@@ -1,5 +1,5 @@
 import { ArrowLeft, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ApiError, errorMessage } from "../../api/client";
 import { useBatchRow, useCandidates, useCreateMatch } from "../../api/review";
@@ -135,6 +135,10 @@ function Builder({ batch, invoiceId, transactionId }: BuilderProps) {
       : [];
   const broken = asked ? brokenRules({ rule_checks: [] }, create.error) : knownBroken;
   const needsJustification = asked || knownBroken.length > 0;
+  // Once the server asked for a justification and its field is shown, the cursor goes there.
+  useEffect(() => {
+    if (asked) justificationRef.current?.focus();
+  }, [asked]);
 
   const reset = () => {
     setTyped({});
@@ -173,11 +177,6 @@ function Builder({ batch, invoiceId, transactionId }: BuilderProps) {
         onSuccess: (match) => {
           toast("Match created");
           void navigate(`/batches/${batch.id}/reconciliation?tab=matched&match=${match.id}`);
-        },
-        onError: (error) => {
-          if (error instanceof ApiError && error.status === 422) {
-            requestAnimationFrame(() => justificationRef.current?.focus());
-          }
         },
       },
     );
