@@ -7,7 +7,7 @@ Updated 2026-12-22. Phases follow section 16 of the specification.
 | 1 Foundation | M1 | **Complete** |
 | 2 AI integration | M2 | **Complete** |
 | 3 Intelligent processing | M3 | **Complete** |
-| 4 Engineering quality | M4 | In progress |
+| 4 Engineering quality | M4 | **Complete** |
 | 5 Deployment and documentation | M5 | Not started |
 
 # Phase 1
@@ -85,7 +85,7 @@ editable fields."
 | Clean installation | Pass | `scripts/setup.ps1` in a fresh copy, including the download of the OCR models |
 
 The sample set is synthetic and was used during development, so this is a working check and **not an accuracy figure**.
-Accuracy is measured in Phase 4. One run took 131 s with an RTX 3070 Ti that another program was also using.
+Accuracy was measured in Phase 4. One run took 131 s with an RTX 3070 Ti that another program was also using.
 
 ## Test results
 
@@ -214,7 +214,96 @@ findings were fixed with regression tests; the second check, which also attacked
 - A payment that is a little short leaves the invoice partly paid; there is no write-off (D43).
 - Matches by hand use one currency (D44); exports and the audit page come in Phase 4.
 
+# Phase 4
+
+## M4 checklist
+
+"CI green with coverage target met; first real evaluation run stored and visible; exports work."
+
+| Check | Result | Evidence |
+|---|---|---|
+| Coverage target (80 %) | Pass | 96 % line and branch coverage of the backend; engines 97 % |
+| Real evaluation run stored | Pass | Run of 2026-12-22 on commit `967eb09`: [evaluation/results/20261222-122301-qwen2.5-7b.md](../evaluation/results/20261222-122301-qwen2.5-7b.md) and `.json`, summarised in the README |
+| Run visible on the Evaluation page | Waiting for the owner | The page shows runs stored in the app's own database. The run above was made with `--no-store`, so that the owner's data was not touched; a run started from the page, or `run_eval.py` without `--no-store`, stores one |
+| Exports work | Pass | Excel and PDF downloaded in browser tests on both layouts; their figures equal the API and the dashboard (integration tests, and checked by QA) |
+| Audit log page and chain check | Pass | Browser tests; tampering found in tests and by QA on database copies |
+| Spec 13.2, 13.3, 13.5 and 11.1 covered | Pass | Every item has a named test: [test-coverage.md](test-coverage.md) |
+| Upgrade of a Phase 3 database | Pass | Migration 0004, upgrade and downgrade tested |
+| GitHub Actions CI green | See below | |
+
+## Phase 4 tasks
+
+Done: audit API and page (filters, before and after, chain check); Excel and PDF export; synthetic evaluation dataset
+(100 invoices, statement, listing, receipts, ground truth) and its generator; evaluation runner, metrics, in-app runs and
+`run_eval.py`; evaluation dashboard; tests for every item of spec 13.2, 13.3, 13.5 and 11.1, with edge-case fixtures;
+error-handling pass over 11.1 (one fix: E11, D55).
+
+## AI evaluation
+
+Real run on 2026-12-22 with `qwen2.5:7b`, PaddleOCR, RTX 3070 Ti, 122 synthetic documents, 18 minutes. Invoice number
+99 % (99/100), total 100 % (100/100), date 100 %, supplier 99 %; duplicates precision 100 % (9/9), recall 90 % (9/10);
+matching 86 % of invoices (86/100), automatic matches 18 of 18 correct; review 2 of 122 documents; neither of the two
+wrong values was sent to review. Synthetic documents: **these results may not transfer to real documents.** How to read
+them is in the README and in [evaluation/README.md](../evaluation/README.md).
+
+A trial run before the QA fixes, on an earlier version of the dataset, is not published.
+
+## Test results
+
+Run on Windows 11, 2026-12-22.
+
+| Suite | Result |
+|---|---|
+| Backend (Pytest, Python 3.11) | 1,505 passed, 96 % line and branch coverage; engines 97 % |
+| Tests with the real models (`pytest -m llm`) | 4 passed |
+| Frontend (Vitest) | 323 passed |
+| Browser (Playwright, Chromium, desktop and phone size) | 32 passed |
+| Ruff, mypy, ESLint, Prettier, TypeScript, production build | No errors |
+
+Two timing checks (the engine speed test and two frontend tests with a 5 s limit) fail when every suite runs at once on
+this machine and pass when run alone; CI runs them alone.
+
+## Independent QA of Phase 4
+
+**Evaluation.** A reviewer who did not write the harness checked the dataset against the printed documents, recomputed
+the metrics by hand on edge cases, and attacked the runner's isolation. First verdict go, with two High findings in the
+dashboard; second verdict go.
+
+| Finding | Severity | State |
+|---|---|---|
+| "What the AI got wrong" listed correct documents as errors | High | Fixed, tested |
+| The metric filter of that list sent names the API refuses | High | Fixed; a test ties the page's names to the API's |
+| Values measured are the app's, not the model's raw answers; docs said otherwise | Medium | Docs corrected (D51) |
+| Every near-duplicate was a case the app's rules look for; no look-alikes | Medium | Dataset changed: 11 look-alike invoices, 2 duplicate kinds the rules are not built for |
+| Payments given to a duplicate's copy make up much of the matching errors | Medium | Counted and shown next to the figure |
+| Lines paired with the ground truth greedily | Low | Fixed: best assignment, tested |
+| Reproducibility details missing (dataset fingerprint, settings, commit at start) | Low | Fixed |
+| Other Lows (empty predictions, ties, copies, path tests) | Low | Explained in the results, tested |
+
+**Whole system.** A second tester used the running application in every role at phone and desktop size, opened the
+exported files, tampered with copies of the database and ran accessibility scans. Both verdicts go.
+
+| Finding | Severity | State |
+|---|---|---|
+| PDF lost text outside Latin-1 (Ł, Cyrillic, Greek) | Medium | Fixed: bundled DejaVu Sans; Chinese, Japanese, Korean shown as □ with a note (D56) |
+| Audit date filters used UTC days while times are shown in local time | Medium | Fixed, tested in several time zones |
+| Verify said "nothing removed", but removing the newest entries cannot be detected | Low | Wording fixed; newest hash shown |
+| PDF tiles counted differently from the dashboard; no currency column; raw status names | Low | Fixed |
+| Phone "More" menu lacked arrow keys; accessibility details | Low | Fixed |
+| Deleted batch linked to a missing page; dataset errors showed server paths; raw run details | Low | Fixed |
+| A date at the edge of the calendar gave an internal error | Low | Fixed, tested |
+| Extraction entries in the audit log do not list every value | Low | Accepted, D57 |
+| Emoji copied out of a PDF come out as another character | Low | Accepted, D56 |
+
+## Known limits
+
+- Confidence scoring missed both wrong values in the evaluation; a misread value can look certain.
+- Payments that cover several invoices are found only partly; most matches are suggestions, not automatic.
+- An invoice re-issued under a new number and date is not reported as a duplicate.
+- The PDF report cannot show Chinese, Japanese or Korean text; the Excel report can.
+- The audit chain check cannot detect removal of the newest entries unless the newest hash was noted.
+
 # Open points
 
-- Docker is not installed on the development machine, so the Docker files are untested (Phase 5).
+- Docker Desktop is now installed on the development machine; the Docker files are tested in Phase 5.
 - Not tested: Safari, Firefox, a real phone camera, a screen reader.

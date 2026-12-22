@@ -1,0 +1,5163 @@
+{
+  "run_id": "20261222-122301-qwen2.5-7b",
+  "dataset_name": "documatch-synthetic",
+  "dataset_version": "v1",
+  "model_name": "qwen2.5:7b",
+  "prompt_version": "descriptions_v1+explanation_v1+invoice_v3+receipt_v2",
+  "ocr_engine": "PADDLEOCR",
+  "git_commit": "967eb0927d344193c52c42e0fe14824eba92750f",
+  "n_documents": 122,
+  "started_at": "2026-12-22T12:23:02.030Z",
+  "finished_at": "2026-12-22T12:41:01.762Z",
+  "environment": {
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+    "cpu_count": 16,
+    "ram_gb": 15.9,
+    "gpu": "NVIDIA GeForce RTX 3070 Ti, 8192 MiB",
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "ollama": "0.40.25",
+    "dataset_manifest_sha256": "b6a8675a2236246f29b67dae30f7f255afddbba963278019ad18ad29d29b78c8",
+    "matching_settings": {
+      "review_confidence_threshold": 0.8,
+      "amount_tolerance_minor": 0,
+      "payment_window_days_before": 0,
+      "payment_window_days_after": 90,
+      "auto_match_min_score": 85.0,
+      "auto_match_min_margin": 10.0,
+      "supplier_similarity_min": 85.0,
+      "require_approval_for_auto_matches": false,
+      "expect_receipts": false,
+      "round_amount_threshold_minor": 100000,
+      "duplicate_payment_window_days": 7,
+      "suspicious_rules": [
+        "SUS-1",
+        "SUS-2",
+        "SUS-3",
+        "SUS-4",
+        "SUS-5",
+        "SUS-6",
+        "SUS-7"
+      ]
+    },
+    "ocr_primary": "PADDLEOCR",
+    "llm_timeout_seconds": 120.0,
+    "llm_max_concurrency": 1,
+    "source": "CLI",
+    "durations_seconds": {
+      "upload": 1.5,
+      "processing": 1061.5,
+      "matching": 13.7
+    },
+    "mapping_confirmed_automatically": true,
+    "mappings_confirmed": 0,
+    "invoices_without_payment": 20
+  },
+  "metrics": {
+    "invoice_number": {
+      "value": 0.99,
+      "numerator": 99,
+      "denominator": 100
+    },
+    "total_amount": {
+      "value": 1.0,
+      "numerator": 100,
+      "denominator": 100
+    },
+    "invoice_date": {
+      "value": 1.0,
+      "numerator": 100,
+      "denominator": 100
+    },
+    "supplier_name": {
+      "value": 0.99,
+      "numerator": 99,
+      "denominator": 100
+    },
+    "duplicates": {
+      "value": 1.0,
+      "numerator": 9,
+      "denominator": 9,
+      "precision": 1.0,
+      "recall": 0.9,
+      "tp": 9,
+      "fp": 0,
+      "fn": 1
+    },
+    "matching": {
+      "value": 0.86,
+      "numerator": 86,
+      "denominator": 100,
+      "precision": 0.9259259259259259,
+      "recall": 0.9036144578313253,
+      "auto_precision": 1.0,
+      "auto_pairs": 18,
+      "wrong_auto_pairs": 0,
+      "duplicate_mixups": 11,
+      "partial_multi": 0
+    },
+    "human_review": {
+      "value": 0.01639344262295082,
+      "numerator": 2,
+      "denominator": 122,
+      "by_status": {
+        "EXTRACTED": 120,
+        "NEEDS_REVIEW": 2
+      }
+    },
+    "review_usefulness": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 2
+    }
+  },
+  "items": [
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-001.pdf",
+      "expected": "CPS/22165",
+      "actual": "CPS/22165",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-002.pdf",
+      "expected": "GFM40244",
+      "actual": "GFM40244",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-003.pdf",
+      "expected": "FS-2026-00118",
+      "actual": "FS-2026-00118",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-004.pdf",
+      "expected": "BCS01186",
+      "actual": "BCS01186",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-005.pdf",
+      "expected": "AT88133",
+      "actual": "AT88133",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-006.pdf",
+      "expected": "CPS/22130",
+      "actual": "CPS/22130",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-007.pdf",
+      "expected": "BM-0929",
+      "actual": "BM-0929",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-008.pdf",
+      "expected": "20437",
+      "actual": "20437",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-009.pdf",
+      "expected": "BM-0918",
+      "actual": "BM-0918",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-010.pdf",
+      "expected": "CPS/22176",
+      "actual": "CPS/22176",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-011.pdf",
+      "expected": "CPS/22142",
+      "actual": "CPS/22142",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-012.pdf",
+      "expected": "TC043",
+      "actual": "TC043",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-013.pdf",
+      "expected": "HEC-1430",
+      "actual": "HEC-1430",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-014.pdf",
+      "expected": "K-3316",
+      "actual": "K-3316",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-015.pdf",
+      "expected": "60142257",
+      "actual": "60142257",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-016.pdf",
+      "expected": "OC/26/0056",
+      "actual": "OC/26/0056",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-017.pdf",
+      "expected": "WWC050422",
+      "actual": "WWC050422",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-018.pdf",
+      "expected": "RS0213/26",
+      "actual": "RS0213/26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-019.pdf",
+      "expected": "SR-33201",
+      "actual": "SR-33201",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-020.pdf",
+      "expected": "K3313",
+      "actual": "K3313",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-021.pdf",
+      "expected": "20429",
+      "actual": "20429",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-022.pdf",
+      "expected": "BM-0905",
+      "actual": "BM-0905",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-023.pdf",
+      "expected": "GFM40253",
+      "actual": "GFM40253",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-024.pdf",
+      "expected": "AT88123",
+      "actual": "AT88123",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-025.pdf",
+      "expected": "AT88120",
+      "actual": "AT88120",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-026.pdf",
+      "expected": "HVL4410082",
+      "actual": "HVL4410082",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-027.pdf",
+      "expected": "GFM4O215",
+      "actual": "GFM40215",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-028.pdf",
+      "expected": "TC044",
+      "actual": "TC044",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-029.pdf",
+      "expected": "K-3324",
+      "actual": "K-3324",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-030.pdf",
+      "expected": "QC-26-0346",
+      "actual": "QC-26-0346",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-031.pdf",
+      "expected": "QC-26-0310",
+      "actual": "QC-26-0310",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-032.pdf",
+      "expected": "QC-26-0373",
+      "actual": "QC-26-0373",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-033.pdf",
+      "expected": "NW-2026-0035",
+      "actual": "NW-2026-0035",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-034.pdf",
+      "expected": "TC041",
+      "actual": "TC041",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-035.pdf",
+      "expected": "MF118289",
+      "actual": "MF118289",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-036.pdf",
+      "expected": "MF118230",
+      "actual": "MF118230",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-037.pdf",
+      "expected": "AT88134",
+      "actual": "AT88134",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-038.pdf",
+      "expected": "K-3319",
+      "actual": "K-3319",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-039.pdf",
+      "expected": "NW-2026-0044",
+      "actual": "NW-2026-0044",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-040.pdf",
+      "expected": "MF118288",
+      "actual": "MF118288",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-041.pdf",
+      "expected": "QC-26-0373",
+      "actual": "QC-26-0373",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-042.pdf",
+      "expected": "BCS01185",
+      "actual": "BCS01185",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-043.pdf",
+      "expected": "GFM40243",
+      "actual": "GFM40243",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-044.pdf",
+      "expected": "OC/26/0064",
+      "actual": "OC/26/0064",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-045.pdf",
+      "expected": "AT88133",
+      "actual": "AT88133",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-046.pdf",
+      "expected": "K-3308",
+      "actual": "K-3308",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-047.pdf",
+      "expected": "60142745",
+      "actual": "60142745",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-048.pdf",
+      "expected": "FS-2026-00119",
+      "actual": "FS-2026-00119",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-049.pdf",
+      "expected": "SR-33190",
+      "actual": "SR-33190",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-050.pdf",
+      "expected": "NW-2026-0044",
+      "actual": "NW-2026-0044",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-051.pdf",
+      "expected": "NW-2026-0051",
+      "actual": "NW-2026-0051",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-052.pdf",
+      "expected": "WWC050318",
+      "actual": "WWC050318",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-053.pdf",
+      "expected": "BM-0931",
+      "actual": "BM-0931",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-054.pdf",
+      "expected": "20417",
+      "actual": "20417",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-055.pdf",
+      "expected": "GFM40211",
+      "actual": "GFM40211",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-056.pdf",
+      "expected": "MF118317",
+      "actual": "MF118317",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-057.pdf",
+      "expected": "HEC-1424",
+      "actual": "HEC-1424",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-058.pdf",
+      "expected": "CPS/22165",
+      "actual": "CPS/22165",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-059.pdf",
+      "expected": "K-3313",
+      "actual": "K-3313",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-060.pdf",
+      "expected": "RS0219/26",
+      "actual": "RS0219/26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-061.pdf",
+      "expected": "PS/07737-A",
+      "actual": "PS/07737-A",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-062.pdf",
+      "expected": "WWC050337",
+      "actual": "WWC050337",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-063.pdf",
+      "expected": "K-3302",
+      "actual": "K-3302",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-064.pdf",
+      "expected": "GFM40215",
+      "actual": "GFM40215",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-065.pdf",
+      "expected": "NW-2026-0031",
+      "actual": "NW-2026-0031",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-066.pdf",
+      "expected": "BCS01184",
+      "actual": "BCS01184",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-067.pdf",
+      "expected": "NW-2026-0046",
+      "actual": "NW-2026-0046",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-068.pdf",
+      "expected": "MF118315",
+      "actual": "MF118315",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-069.pdf",
+      "expected": "FS-2026-00120",
+      "actual": "FS-2026-00120",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-070.pdf",
+      "expected": "NW-2026-0040",
+      "actual": "NW-2026-0040",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-071.pdf",
+      "expected": "SR-33195",
+      "actual": "SR-33195",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-072.pdf",
+      "expected": "NW-2026-0047",
+      "actual": "NW-2026-0047",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-073.pdf",
+      "expected": "NW-2026-0037",
+      "actual": "NW-2026-0037",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-074.pdf",
+      "expected": "SR-33195",
+      "actual": "SR-33195",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-075.pdf",
+      "expected": "20440",
+      "actual": "20440",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-076.pdf",
+      "expected": "HEC-1408",
+      "actual": "HEC-1408",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-077.pdf",
+      "expected": "QC-26-0358",
+      "actual": "QC-26-0358",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-078.pdf",
+      "expected": "BM-0931",
+      "actual": "BM-0931",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-079.pdf",
+      "expected": "RS0212/26",
+      "actual": "RS0212/26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-080.pdf",
+      "expected": "K-3322",
+      "actual": "K-3322",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-081.pdf",
+      "expected": "SR-33206",
+      "actual": "SR-33206",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-082.pdf",
+      "expected": "HVL4410083",
+      "actual": "HVL4410083",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-083.pdf",
+      "expected": "HVL4410084",
+      "actual": "HVL4410084",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-084.pdf",
+      "expected": "QC-26-0341",
+      "actual": "QC-26-0341",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-085.pdf",
+      "expected": "CPS/22104",
+      "actual": "CPS/22104",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-086.pdf",
+      "expected": "PS/07713",
+      "actual": "PS/07713",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-087.pdf",
+      "expected": "OC/26/0052",
+      "actual": "OC/26/0052",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-088.pdf",
+      "expected": "OC/26/0060",
+      "actual": "OC/26/0060",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-089.pdf",
+      "expected": "HEC-1416",
+      "actual": "HEC-1416",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-090.pdf",
+      "expected": "PS/07716",
+      "actual": "PS/07716",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-091.pdf",
+      "expected": "OC/26/0050",
+      "actual": "OC/26/0050",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-092.pdf",
+      "expected": "MF118249",
+      "actual": "MF118249",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-093.pdf",
+      "expected": "QC-26-0326",
+      "actual": "QC-26-0326",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-094.pdf",
+      "expected": "K-3303",
+      "actual": "K-3303",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-095.pdf",
+      "expected": "K-3309",
+      "actual": "K-3309",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-096.pdf",
+      "expected": "60143763",
+      "actual": "60143763",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-097.pdf",
+      "expected": "RS0218/26",
+      "actual": "RS0218/26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-098.pdf",
+      "expected": "OC/26/1027",
+      "actual": "OC/26/1027",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-099.pdf",
+      "expected": "PS/07737",
+      "actual": "PS/07737",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_NUMBER",
+      "item_key": "invoices/inv-100.pdf",
+      "expected": "WWC050350",
+      "actual": "WWC050350",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-001.pdf",
+      "expected": "227.52",
+      "actual": "227.52",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-002.pdf",
+      "expected": "839.04",
+      "actual": "839.04",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-003.pdf",
+      "expected": "286.80",
+      "actual": "286.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-004.pdf",
+      "expected": "939.30",
+      "actual": "939.30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-005.pdf",
+      "expected": "781.20",
+      "actual": "781.20",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-006.pdf",
+      "expected": "6258.78",
+      "actual": "6258.78",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-007.pdf",
+      "expected": "2076.00",
+      "actual": "2076.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-008.pdf",
+      "expected": "594.00",
+      "actual": "594.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-009.pdf",
+      "expected": "3900.00",
+      "actual": "3900.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-010.pdf",
+      "expected": "610.32",
+      "actual": "610.32",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-011.pdf",
+      "expected": "585.48",
+      "actual": "585.48",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-012.pdf",
+      "expected": "478.80",
+      "actual": "478.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-013.pdf",
+      "expected": "249.60",
+      "actual": "249.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-014.pdf",
+      "expected": "1364.40",
+      "actual": "1364.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-015.pdf",
+      "expected": "402.00",
+      "actual": "402.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-016.pdf",
+      "expected": "1151.40",
+      "actual": "1151.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-017.pdf",
+      "expected": "69.75",
+      "actual": "69.75",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-018.pdf",
+      "expected": "117.60",
+      "actual": "117.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-019.pdf",
+      "expected": "4950.00",
+      "actual": "4950.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-020.pdf",
+      "expected": "780.00",
+      "actual": "780.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-021.pdf",
+      "expected": "1074.00",
+      "actual": "1074.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-022.pdf",
+      "expected": "2556.00",
+      "actual": "2556.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-023.pdf",
+      "expected": "2868.00",
+      "actual": "2868.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-024.pdf",
+      "expected": "177.12",
+      "actual": "177.12",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-025.pdf",
+      "expected": "432.00",
+      "actual": "432.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-026.pdf",
+      "expected": "520.80",
+      "actual": "520.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-027.pdf",
+      "expected": "3792.00",
+      "actual": "3792.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-028.pdf",
+      "expected": "2128.32",
+      "actual": "2128.32",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-029.pdf",
+      "expected": "2034.00",
+      "actual": "2034.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-030.pdf",
+      "expected": "804.00",
+      "actual": "804.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-031.pdf",
+      "expected": "1208.94",
+      "actual": "1208.94",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-032.pdf",
+      "expected": "704.40",
+      "actual": "704.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-033.pdf",
+      "expected": "3233.48",
+      "actual": "3233.48",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-034.pdf",
+      "expected": "226.80",
+      "actual": "226.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-035.pdf",
+      "expected": "440.00",
+      "actual": "440.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-036.pdf",
+      "expected": "838.35",
+      "actual": "838.35",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-037.pdf",
+      "expected": "8.82",
+      "actual": "8.82",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-038.pdf",
+      "expected": "403.20",
+      "actual": "403.20",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-039.pdf",
+      "expected": "862.74",
+      "actual": "862.74",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-040.pdf",
+      "expected": "2929.80",
+      "actual": "2929.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-041.pdf",
+      "expected": "704.40",
+      "actual": "704.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-042.pdf",
+      "expected": "939.30",
+      "actual": "939.30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-043.pdf",
+      "expected": "768.00",
+      "actual": "768.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-044.pdf",
+      "expected": "920.40",
+      "actual": "920.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-045.pdf",
+      "expected": "781.20",
+      "actual": "781.20",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-046.pdf",
+      "expected": "2790.60",
+      "actual": "2790.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-047.pdf",
+      "expected": "729.52",
+      "actual": "729.52",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-048.pdf",
+      "expected": "286.80",
+      "actual": "286.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-049.pdf",
+      "expected": "6761.70",
+      "actual": "6761.70",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-050.pdf",
+      "expected": "862.74",
+      "actual": "862.74",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-051.pdf",
+      "expected": "1483.00",
+      "actual": "1483.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-052.pdf",
+      "expected": "93.60",
+      "actual": "93.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-053.pdf",
+      "expected": "4086.00",
+      "actual": "4086.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-054.pdf",
+      "expected": "1071.60",
+      "actual": "1071.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-055.pdf",
+      "expected": "4758.48",
+      "actual": "4758.48",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-056.pdf",
+      "expected": "1544.99",
+      "actual": "1544.99",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-057.pdf",
+      "expected": "2681.40",
+      "actual": "2681.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-058.pdf",
+      "expected": "227.52",
+      "actual": "227.52",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-059.pdf",
+      "expected": "780.00",
+      "actual": "780.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-060.pdf",
+      "expected": "561.60",
+      "actual": "561.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-061.pdf",
+      "expected": "531.36",
+      "actual": "531.36",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-062.pdf",
+      "expected": "587.34",
+      "actual": "587.34",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-063.pdf",
+      "expected": "5319.60",
+      "actual": "5319.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-064.pdf",
+      "expected": "3792.00",
+      "actual": "3792.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-065.pdf",
+      "expected": "234.24",
+      "actual": "234.24",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-066.pdf",
+      "expected": "939.30",
+      "actual": "939.30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-067.pdf",
+      "expected": "484.61",
+      "actual": "484.61",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-068.pdf",
+      "expected": "412.30",
+      "actual": "412.30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-069.pdf",
+      "expected": "286.80",
+      "actual": "286.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-070.pdf",
+      "expected": "58.75",
+      "actual": "58.75",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-071.pdf",
+      "expected": "742.50",
+      "actual": "742.50",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-072.pdf",
+      "expected": "26.34",
+      "actual": "26.34",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-073.pdf",
+      "expected": "94.80",
+      "actual": "94.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-074.pdf",
+      "expected": "742.50",
+      "actual": "742.50",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-075.pdf",
+      "expected": "2570.40",
+      "actual": "2570.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-076.pdf",
+      "expected": "311.40",
+      "actual": "311.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-077.pdf",
+      "expected": "281.94",
+      "actual": "281.94",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-078.pdf",
+      "expected": "4086.00",
+      "actual": "4086.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-079.pdf",
+      "expected": "547.20",
+      "actual": "547.20",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-080.pdf",
+      "expected": "1638.60",
+      "actual": "1638.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-081.pdf",
+      "expected": "356.40",
+      "actual": "356.40",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-082.pdf",
+      "expected": "520.80",
+      "actual": "520.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-083.pdf",
+      "expected": "520.80",
+      "actual": "520.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-084.pdf",
+      "expected": "537.60",
+      "actual": "537.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-085.pdf",
+      "expected": "850.32",
+      "actual": "850.32",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-086.pdf",
+      "expected": "565.20",
+      "actual": "565.20",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-087.pdf",
+      "expected": "627.75",
+      "actual": "627.75",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-088.pdf",
+      "expected": "963.80",
+      "actual": "963.80",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-089.pdf",
+      "expected": "117.60",
+      "actual": "117.60",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-090.pdf",
+      "expected": "31.92",
+      "actual": "31.92",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-091.pdf",
+      "expected": "288.00",
+      "actual": "288.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-092.pdf",
+      "expected": "6925.00",
+      "actual": "6925.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-093.pdf",
+      "expected": "4324.26",
+      "actual": "4324.26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-094.pdf",
+      "expected": "342.00",
+      "actual": "342.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-095.pdf",
+      "expected": "498.00",
+      "actual": "498.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-096.pdf",
+      "expected": "1319.42",
+      "actual": "1319.42",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-097.pdf",
+      "expected": "504.00",
+      "actual": "504.00",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-098.pdf",
+      "expected": "627.75",
+      "actual": "627.75",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-099.pdf",
+      "expected": "531.36",
+      "actual": "531.36",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TOTAL_AMOUNT",
+      "item_key": "invoices/inv-100.pdf",
+      "expected": "183.50",
+      "actual": "183.50",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-001.pdf",
+      "expected": "2026-03-27",
+      "actual": "2026-03-27",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-002.pdf",
+      "expected": "2026-04-06",
+      "actual": "2026-04-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-003.pdf",
+      "expected": "2026-02-06",
+      "actual": "2026-02-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-004.pdf",
+      "expected": "2026-04-24",
+      "actual": "2026-04-24",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-005.pdf",
+      "expected": "2026-03-31",
+      "actual": "2026-03-31",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-006.pdf",
+      "expected": "2026-03-11",
+      "actual": "2026-03-11",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-007.pdf",
+      "expected": "2026-03-23",
+      "actual": "2026-03-23",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-008.pdf",
+      "expected": "2026-04-03",
+      "actual": "2026-04-03",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-009.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-010.pdf",
+      "expected": "2026-03-31",
+      "actual": "2026-03-31",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-011.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-012.pdf",
+      "expected": "2026-03-13",
+      "actual": "2026-03-13",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-013.pdf",
+      "expected": "2026-03-10",
+      "actual": "2026-03-10",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-014.pdf",
+      "expected": "2026-03-02",
+      "actual": "2026-03-02",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-015.pdf",
+      "expected": "2026-02-11",
+      "actual": "2026-02-11",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-016.pdf",
+      "expected": "2026-03-09",
+      "actual": "2026-03-09",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-017.pdf",
+      "expected": "2026-04-06",
+      "actual": "2026-04-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-018.pdf",
+      "expected": "2026-03-04",
+      "actual": "2026-03-04",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-019.pdf",
+      "expected": "2026-03-30",
+      "actual": "2026-03-30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-020.pdf",
+      "expected": "2026-03-02",
+      "actual": "2026-03-02",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-021.pdf",
+      "expected": "2026-03-30",
+      "actual": "2026-03-30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-022.pdf",
+      "expected": "2026-03-02",
+      "actual": "2026-03-02",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-023.pdf",
+      "expected": "2026-04-16",
+      "actual": "2026-04-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-024.pdf",
+      "expected": "2026-03-19",
+      "actual": "2026-03-19",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-025.pdf",
+      "expected": "2026-02-26",
+      "actual": "2026-02-26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-026.pdf",
+      "expected": "2026-02-01",
+      "actual": "2026-02-01",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-027.pdf",
+      "expected": "2026-03-17",
+      "actual": "2026-03-17",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-028.pdf",
+      "expected": "2026-03-30",
+      "actual": "2026-03-30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-029.pdf",
+      "expected": "2026-03-23",
+      "actual": "2026-03-23",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-030.pdf",
+      "expected": "2026-03-05",
+      "actual": "2026-03-05",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-031.pdf",
+      "expected": "2026-02-11",
+      "actual": "2026-02-11",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-032.pdf",
+      "expected": "2026-04-13",
+      "actual": "2026-04-13",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-033.pdf",
+      "expected": "2026-03-02",
+      "actual": "2026-03-02",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-034.pdf",
+      "expected": "2026-03-02",
+      "actual": "2026-03-02",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-035.pdf",
+      "expected": "2026-03-26",
+      "actual": "2026-03-26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-036.pdf",
+      "expected": "2026-02-23",
+      "actual": "2026-02-23",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-037.pdf",
+      "expected": "2026-04-06",
+      "actual": "2026-04-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-038.pdf",
+      "expected": "2026-03-09",
+      "actual": "2026-03-09",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-039.pdf",
+      "expected": "2026-03-18",
+      "actual": "2026-03-18",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-040.pdf",
+      "expected": "2026-03-24",
+      "actual": "2026-03-24",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-041.pdf",
+      "expected": "2026-04-13",
+      "actual": "2026-04-13",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-042.pdf",
+      "expected": "2026-03-24",
+      "actual": "2026-03-24",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-043.pdf",
+      "expected": "2026-03-26",
+      "actual": "2026-03-26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-044.pdf",
+      "expected": "2026-04-10",
+      "actual": "2026-04-10",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-045.pdf",
+      "expected": "2026-03-31",
+      "actual": "2026-03-31",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-046.pdf",
+      "expected": "2026-02-25",
+      "actual": "2026-02-25",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-047.pdf",
+      "expected": "2026-03-19",
+      "actual": "2026-03-19",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-048.pdf",
+      "expected": "2026-03-06",
+      "actual": "2026-03-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-049.pdf",
+      "expected": "2026-02-16",
+      "actual": "2026-02-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-050.pdf",
+      "expected": "2026-03-18",
+      "actual": "2026-03-18",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-051.pdf",
+      "expected": "2026-04-15",
+      "actual": "2026-04-15",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-052.pdf",
+      "expected": "2026-02-17",
+      "actual": "2026-02-17",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-053.pdf",
+      "expected": "2026-04-13",
+      "actual": "2026-04-13",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-054.pdf",
+      "expected": "2026-02-11",
+      "actual": "2026-02-11",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-055.pdf",
+      "expected": "2026-02-11",
+      "actual": "2026-02-11",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-056.pdf",
+      "expected": "2026-04-01",
+      "actual": "2026-04-01",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-057.pdf",
+      "expected": "2026-03-05",
+      "actual": "2026-03-05",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-058.pdf",
+      "expected": "2026-03-27",
+      "actual": "2026-03-27",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-059.pdf",
+      "expected": "2026-03-02",
+      "actual": "2026-03-02",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-060.pdf",
+      "expected": "2026-04-06",
+      "actual": "2026-04-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-061.pdf",
+      "expected": "2026-03-09",
+      "actual": "2026-03-09",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-062.pdf",
+      "expected": "2026-02-26",
+      "actual": "2026-02-26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-063.pdf",
+      "expected": "2026-02-11",
+      "actual": "2026-02-11",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-064.pdf",
+      "expected": "2026-03-17",
+      "actual": "2026-03-17",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-065.pdf",
+      "expected": "2026-02-13",
+      "actual": "2026-02-13",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-066.pdf",
+      "expected": "2026-02-24",
+      "actual": "2026-02-24",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-067.pdf",
+      "expected": "2026-03-24",
+      "actual": "2026-03-24",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-068.pdf",
+      "expected": "2026-03-30",
+      "actual": "2026-03-30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-069.pdf",
+      "expected": "2026-04-06",
+      "actual": "2026-04-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-070.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-071.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-072.pdf",
+      "expected": "2026-04-13",
+      "actual": "2026-04-13",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-073.pdf",
+      "expected": "2026-03-05",
+      "actual": "2026-03-05",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-074.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-075.pdf",
+      "expected": "2026-04-15",
+      "actual": "2026-04-15",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-076.pdf",
+      "expected": "2026-02-16",
+      "actual": "2026-02-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-077.pdf",
+      "expected": "2026-03-30",
+      "actual": "2026-03-30",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-078.pdf",
+      "expected": "2026-04-06",
+      "actual": "2026-04-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-079.pdf",
+      "expected": "2026-02-16",
+      "actual": "2026-02-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-080.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-081.pdf",
+      "expected": "2026-04-09",
+      "actual": "2026-04-09",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-082.pdf",
+      "expected": "2026-03-01",
+      "actual": "2026-03-01",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-083.pdf",
+      "expected": "2026-04-01",
+      "actual": "2026-04-01",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-084.pdf",
+      "expected": "2026-02-26",
+      "actual": "2026-02-26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-085.pdf",
+      "expected": "2026-03-06",
+      "actual": "2026-03-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-086.pdf",
+      "expected": "2026-03-02",
+      "actual": "2026-03-02",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-087.pdf",
+      "expected": "2026-02-26",
+      "actual": "2026-02-26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-088.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-089.pdf",
+      "expected": "2026-03-04",
+      "actual": "2026-03-04",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-090.pdf",
+      "expected": "2026-03-04",
+      "actual": "2026-03-04",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-091.pdf",
+      "expected": "2026-02-17",
+      "actual": "2026-02-17",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-092.pdf",
+      "expected": "2026-03-09",
+      "actual": "2026-03-09",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-093.pdf",
+      "expected": "2026-02-18",
+      "actual": "2026-02-18",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-094.pdf",
+      "expected": "2026-02-20",
+      "actual": "2026-02-20",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-095.pdf",
+      "expected": "2026-02-27",
+      "actual": "2026-02-27",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-096.pdf",
+      "expected": "2026-03-26",
+      "actual": "2026-03-26",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-097.pdf",
+      "expected": "2026-04-06",
+      "actual": "2026-04-06",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-098.pdf",
+      "expected": "2026-03-19",
+      "actual": "2026-03-19",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-099.pdf",
+      "expected": "2026-03-09",
+      "actual": "2026-03-09",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "INVOICE_DATE",
+      "item_key": "invoices/inv-100.pdf",
+      "expected": "2026-03-16",
+      "actual": "2026-03-16",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-001.pdf",
+      "expected": "Cotswold Packaging Supplies Ltd",
+      "actual": "Cotswold Packaging Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-002.pdf",
+      "expected": "Greystone Facilities Management Ltd",
+      "actual": "Greystone Facilities Management Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-003.pdf",
+      "expected": "Fernhill Software Ltd",
+      "actual": "Fernhill Software Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-004.pdf",
+      "expected": "Brightwater Cleaning Services",
+      "actual": "Brightwater Cleaning Services",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-005.pdf",
+      "expected": "Ashcombe Timber Merchants",
+      "actual": "Ashcombe Timber Merchants",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-006.pdf",
+      "expected": "Cotswold Packaging Supplies Ltd",
+      "actual": "Cotswold Packaging Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-007.pdf",
+      "expected": "Brackenbury Marketing Ltd",
+      "actual": "Brackenbury Marketing Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-008.pdf",
+      "expected": "Larkspur Print & Design",
+      "actual": "Larkspur Print & Design",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-009.pdf",
+      "expected": "Brackenbury Marketing Ltd",
+      "actual": "Brackenbury Marketing Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-010.pdf",
+      "expected": "Cotswold Packaging Supplies Ltd",
+      "actual": "Cotswold Packaging Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-011.pdf",
+      "expected": "Cotswold Packaging Supplies Ltd",
+      "actual": "Cotswold Packaging Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-012.pdf",
+      "expected": "Tamsin Clarke Interiors",
+      "actual": "Tamsin Clarke Interiors",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-013.pdf",
+      "expected": "Hollowbrook Electrical Contractors Ltd",
+      "actual": "Hollowbrook Electrical Contractors Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-014.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-015.pdf",
+      "expected": "Penrose Telecom Ltd",
+      "actual": "Penrose Telecom Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-016.pdf",
+      "expected": "Oakfield Catering Co.",
+      "actual": "Oakfield Catering Co.",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-017.pdf",
+      "expected": "Wexford Water Coolers Ltd",
+      "actual": "Wexford Water Coolers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-018.pdf",
+      "expected": "Ridgeway Security Systems Ltd",
+      "actual": "Ridgeway Security Systems Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-019.pdf",
+      "expected": "Saltmarsh Recruitment Ltd",
+      "actual": "Saltmarsh Recruitment Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-020.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-021.pdf",
+      "expected": "Larkspur Print & Design",
+      "actual": "Larkspur Print & Design",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-022.pdf",
+      "expected": "Brackenbury Marketing Ltd",
+      "actual": "Brackenbury Marketing Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-023.pdf",
+      "expected": "Greystone Facilities Management Ltd",
+      "actual": "Greystone Facilities Management Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-024.pdf",
+      "expected": "Ashcombe Timber Merchants",
+      "actual": "Ashcombe Timber Merchants",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-025.pdf",
+      "expected": "Ashcombe Timber Merchants",
+      "actual": "Ashcombe Timber Merchants",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-026.pdf",
+      "expected": "Harlow Vehicle Leasing Ltd",
+      "actual": "Harlow Vehicle Leasing Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-027.pdf",
+      "expected": "Greystone Facilities Management Ltd",
+      "actual": "Greystone Facilities Management Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-028.pdf",
+      "expected": "Tamsin Clarke Interiors",
+      "actual": "Harrow & Finch Interiors Ltd",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-029.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-030.pdf",
+      "expected": "Quayside Couriers Ltd",
+      "actual": "Quayside Couriers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-031.pdf",
+      "expected": "Quayside Couriers Ltd",
+      "actual": "Quayside Couriers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-032.pdf",
+      "expected": "Quayside Couriers Ltd",
+      "actual": "Quayside Couriers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-033.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-034.pdf",
+      "expected": "Tamsin Clarke Interiors",
+      "actual": "Tamsin Clarke Interiors",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-035.pdf",
+      "expected": "Meridian Freight Ltd",
+      "actual": "Meridian Freight Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-036.pdf",
+      "expected": "Meridian Freight Ltd",
+      "actual": "Meridian Freight Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-037.pdf",
+      "expected": "Ashcombe Timber Merchants",
+      "actual": "Ashcombe Timber Merchants",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-038.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-039.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-040.pdf",
+      "expected": "Meridian Freight Ltd",
+      "actual": "Meridian Freight Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-041.pdf",
+      "expected": "Quayside Couriers Ltd",
+      "actual": "Quayside Couriers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-042.pdf",
+      "expected": "Brightwater Cleaning Services",
+      "actual": "Brightwater Cleaning Services",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-043.pdf",
+      "expected": "Greystone Facilities Management Ltd",
+      "actual": "Greystone Facilities Management Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-044.pdf",
+      "expected": "Oakfield Catering Co.",
+      "actual": "Oakfield Catering Co.",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-045.pdf",
+      "expected": "Ashcombe Timber Merchants",
+      "actual": "Ashcombe Timber Merchants",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-046.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-047.pdf",
+      "expected": "Penrose Telecom Ltd",
+      "actual": "Penrose Telecom Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-048.pdf",
+      "expected": "Fernhill Software Ltd",
+      "actual": "Fernhill Software Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-049.pdf",
+      "expected": "Saltmarsh Recruitment Ltd",
+      "actual": "Saltmarsh Recruitment Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-050.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-051.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-052.pdf",
+      "expected": "Wexford Water Coolers Ltd",
+      "actual": "Wexford Water Coolers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-053.pdf",
+      "expected": "Brackenbury Marketing Limited",
+      "actual": "Brackenbury Marketing Limited",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-054.pdf",
+      "expected": "Larkspur Print & Design",
+      "actual": "Larkspur Print & Design",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-055.pdf",
+      "expected": "Greystone Facilities Management Ltd",
+      "actual": "Greystone Facilities Management Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-056.pdf",
+      "expected": "Meridian Freight Ltd",
+      "actual": "Meridian Freight Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-057.pdf",
+      "expected": "Hollowbrook Electrical Contractors Ltd",
+      "actual": "Hollowbrook Electrical Contractors Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-058.pdf",
+      "expected": "Cotswold Packaging Supplies Ltd",
+      "actual": "Cotswold Packaging Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-059.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-060.pdf",
+      "expected": "Ridgeway Security Systems Ltd",
+      "actual": "Ridgeway Security Systems Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-061.pdf",
+      "expected": "Pemberton & Sayle Solicitors LLP",
+      "actual": "Pemberton & Sayle Solicitors LLP",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-062.pdf",
+      "expected": "Wexford Water Coolers Ltd",
+      "actual": "Wexford Water Coolers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-063.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-064.pdf",
+      "expected": "Greystone Facilities Management Ltd",
+      "actual": "Greystone Facilities Management Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-065.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-066.pdf",
+      "expected": "Brightwater Cleaning Services",
+      "actual": "Brightwater Cleaning Services",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-067.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-068.pdf",
+      "expected": "Meridian Freight Ltd",
+      "actual": "Meridian Freight Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-069.pdf",
+      "expected": "Fernhill Software Ltd",
+      "actual": "Fernhill Software Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-070.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-071.pdf",
+      "expected": "Saltmarsh Recruitment Ltd",
+      "actual": "Saltmarsh Recruitment Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-072.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-073.pdf",
+      "expected": "Northwind Office Supplies Ltd",
+      "actual": "Northwind Office Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-074.pdf",
+      "expected": "Saltmarsh Recruitment Ltd",
+      "actual": "Saltmarsh Recruitment Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-075.pdf",
+      "expected": "Larkspur Print & Design",
+      "actual": "Larkspur Print & Design",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-076.pdf",
+      "expected": "Hollowbrook Electrical Contractors Ltd",
+      "actual": "Hollowbrook Electrical Contractors Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-077.pdf",
+      "expected": "Quayside Couriers Ltd",
+      "actual": "Quayside Couriers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-078.pdf",
+      "expected": "Brackenbury Marketing Ltd",
+      "actual": "Brackenbury Marketing Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-079.pdf",
+      "expected": "Ridgeway Security Systems Ltd",
+      "actual": "Ridgeway Security Systems Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-080.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-081.pdf",
+      "expected": "Saltmarsh Recruitment Ltd",
+      "actual": "Saltmarsh Recruitment Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-082.pdf",
+      "expected": "Harlow Vehicle Leasing Ltd",
+      "actual": "Harlow Vehicle Leasing Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-083.pdf",
+      "expected": "Harlow Vehicle Leasing Ltd",
+      "actual": "Harlow Vehicle Leasing Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-084.pdf",
+      "expected": "Quayside Couriers Ltd",
+      "actual": "Quayside Couriers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-085.pdf",
+      "expected": "Cotswold Packaging Supplies Ltd",
+      "actual": "Cotswold Packaging Supplies Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-086.pdf",
+      "expected": "Pemberton & Sayle Solicitors LLP",
+      "actual": "Pemberton & Sayle Solicitors LLP",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-087.pdf",
+      "expected": "Oakfield Catering Co.",
+      "actual": "Oakfield Catering Co.",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-088.pdf",
+      "expected": "Oakfield Catering Co.",
+      "actual": "Oakfield Catering Co.",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-089.pdf",
+      "expected": "Hollowbrook Electrical Contractors Ltd",
+      "actual": "Hollowbrook Electrical Contractors Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-090.pdf",
+      "expected": "Pemberton & Sayle Solicitors LLP",
+      "actual": "Pemberton & Sayle Solicitors LLP",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-091.pdf",
+      "expected": "Oakfield Catering Co.",
+      "actual": "Oakfield Catering Co.",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-092.pdf",
+      "expected": "Meridian Freight Ltd",
+      "actual": "Meridian Freight Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-093.pdf",
+      "expected": "Quayside Couriers Ltd",
+      "actual": "Quayside Couriers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-094.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-095.pdf",
+      "expected": "Kestrel IT Solutions Ltd",
+      "actual": "Kestrel IT Solutions Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-096.pdf",
+      "expected": "Penrose Telecom Ltd",
+      "actual": "Penrose Telecom Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-097.pdf",
+      "expected": "Ridgeway Security Systems Ltd",
+      "actual": "Ridgeway Security Systems Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-098.pdf",
+      "expected": "Oakfield Catering Co.",
+      "actual": "Oakfield Catering Co.",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-099.pdf",
+      "expected": "Pemberton & Sayle Solicitors LLP",
+      "actual": "Pemberton & Sayle Solicitors LLP",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "SUPPLIER_NAME",
+      "item_key": "invoices/inv-100.pdf",
+      "expected": "Wexford Water Coolers Ltd",
+      "actual": "Wexford Water Coolers Ltd",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-001.pdf|invoices/inv-058.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-005.pdf|invoices/inv-045.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-020.pdf|invoices/inv-059.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-027.pdf|invoices/inv-064.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-032.pdf|invoices/inv-041.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-039.pdf|invoices/inv-050.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-053.pdf|invoices/inv-078.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-061.pdf|invoices/inv-099.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-071.pdf|invoices/inv-074.pdf",
+      "expected": "duplicate",
+      "actual": "flagged",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "DUPLICATE_DETECTION",
+      "item_key": "invoices/inv-087.pdf|invoices/inv-098.pdf",
+      "expected": "duplicate",
+      "actual": "not flagged",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-001.pdf",
+      "expected": "P-075",
+      "actual": "P-075 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-002.pdf",
+      "expected": "P-077",
+      "actual": "P-077 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-003.pdf",
+      "expected": "P-007",
+      "actual": "P-007 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-004.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-005.pdf",
+      "expected": "none",
+      "actual": "P-068 (SUGGESTED)",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-006.pdf",
+      "expected": "P-059",
+      "actual": "P-059 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-007.pdf",
+      "expected": "P-053",
+      "actual": "P-053 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-008.pdf",
+      "expected": "P-056",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-009.pdf",
+      "expected": "P-045",
+      "actual": "P-045 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-010.pdf",
+      "expected": "P-060",
+      "actual": "P-060 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-011.pdf",
+      "expected": "P-061",
+      "actual": "P-061 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-012.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-013.pdf",
+      "expected": "P-041",
+      "actual": "P-041 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-014.pdf",
+      "expected": "P-046",
+      "actual": "P-046 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-015.pdf",
+      "expected": "P-002",
+      "actual": "P-002 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-016.pdf",
+      "expected": "P-030",
+      "actual": "P-030 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-017.pdf",
+      "expected": "P-064",
+      "actual": "P-064 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-018.pdf",
+      "expected": "P-047",
+      "actual": "P-047 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-019.pdf",
+      "expected": "P-048",
+      "actual": "P-048 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-020.pdf",
+      "expected": "none",
+      "actual": "P-043 (SUGGESTED)",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-021.pdf",
+      "expected": "P-056",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-022.pdf",
+      "expected": "P-021",
+      "actual": "P-021 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-023.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-024.pdf",
+      "expected": "P-029",
+      "actual": "P-029 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-025.pdf",
+      "expected": "P-029",
+      "actual": "P-029 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-026.pdf",
+      "expected": "P-003",
+      "actual": "P-003 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-027.pdf",
+      "expected": "none",
+      "actual": "P-035 (SUGGESTED)",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-028.pdf",
+      "expected": "P-057, P-073",
+      "actual": "P-057, P-073 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-029.pdf",
+      "expected": "P-065",
+      "actual": "P-065 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-030.pdf",
+      "expected": "P-018",
+      "actual": "P-018 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-031.pdf",
+      "expected": "P-001",
+      "actual": "P-001 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-032.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-033.pdf",
+      "expected": "P-010, P-038",
+      "actual": "P-010, P-038 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-034.pdf",
+      "expected": "P-019",
+      "actual": "P-019 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-035.pdf",
+      "expected": "P-078",
+      "actual": "P-078 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-036.pdf",
+      "expected": "P-031",
+      "actual": "P-031 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-037.pdf",
+      "expected": "P-066",
+      "actual": "P-066 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-038.pdf",
+      "expected": "P-032",
+      "actual": "P-032 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-039.pdf",
+      "expected": "none",
+      "actual": "P-034 (SUGGESTED)",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-040.pdf",
+      "expected": "P-054",
+      "actual": "P-054 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-041.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-042.pdf",
+      "expected": "P-042",
+      "actual": "P-042 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-043.pdf",
+      "expected": "P-070",
+      "actual": "P-070 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-044.pdf",
+      "expected": "P-067",
+      "actual": "P-067 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-045.pdf",
+      "expected": "P-068",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-046.pdf",
+      "expected": "P-026",
+      "actual": "P-026 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-047.pdf",
+      "expected": "P-033",
+      "actual": "P-033 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-048.pdf",
+      "expected": "P-052",
+      "actual": "P-052 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-049.pdf",
+      "expected": "P-014",
+      "actual": "P-014 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-050.pdf",
+      "expected": "P-034",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-051.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-052.pdf",
+      "expected": "P-005",
+      "actual": "P-005 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-053.pdf",
+      "expected": "none",
+      "actual": "P-072 (SUGGESTED)",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-054.pdf",
+      "expected": "P-056",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-055.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-056.pdf",
+      "expected": "P-058, P-074",
+      "actual": "P-058, P-074 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-057.pdf",
+      "expected": "P-015",
+      "actual": "P-015 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-058.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-059.pdf",
+      "expected": "P-043",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-060.pdf",
+      "expected": "P-055",
+      "actual": "P-055 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-061.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-062.pdf",
+      "expected": "P-016",
+      "actual": "P-016 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-063.pdf",
+      "expected": "P-006",
+      "actual": "P-006 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-064.pdf",
+      "expected": "P-035",
+      "actual": "P-035 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-065.pdf",
+      "expected": "P-004",
+      "actual": "P-004 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-066.pdf",
+      "expected": "P-008",
+      "actual": "P-008 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-067.pdf",
+      "expected": "P-039",
+      "actual": "P-039 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-068.pdf",
+      "expected": "P-063",
+      "actual": "P-063 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-069.pdf",
+      "expected": "P-076",
+      "actual": "P-076 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-070.pdf",
+      "expected": "P-069",
+      "actual": "P-069 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-071.pdf",
+      "expected": "none",
+      "actual": "P-023 (SUGGESTED)",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-072.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-073.pdf",
+      "expected": "P-040",
+      "actual": "P-040 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-074.pdf",
+      "expected": "P-023",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-075.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-076.pdf",
+      "expected": "P-017",
+      "actual": "P-017 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-077.pdf",
+      "expected": "P-049",
+      "actual": "P-049 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-078.pdf",
+      "expected": "P-072",
+      "actual": "none",
+      "outcome": "INCORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-079.pdf",
+      "expected": "P-022",
+      "actual": "P-022 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-080.pdf",
+      "expected": "P-044",
+      "actual": "P-044 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-081.pdf",
+      "expected": "P-071",
+      "actual": "P-071 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-082.pdf",
+      "expected": "P-020",
+      "actual": "P-020 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-083.pdf",
+      "expected": "P-062",
+      "actual": "P-062 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-084.pdf",
+      "expected": "P-011",
+      "actual": "P-011 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-085.pdf",
+      "expected": "P-028",
+      "actual": "P-028 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-086.pdf",
+      "expected": "P-024",
+      "actual": "P-024 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-087.pdf",
+      "expected": "P-009",
+      "actual": "P-009 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-088.pdf",
+      "expected": "P-025",
+      "actual": "P-025 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-089.pdf",
+      "expected": "P-027",
+      "actual": "P-027 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-090.pdf",
+      "expected": "P-050",
+      "actual": "P-050 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-091.pdf",
+      "expected": "P-012",
+      "actual": "P-012 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-092.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-093.pdf",
+      "expected": "P-001",
+      "actual": "P-001 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-094.pdf",
+      "expected": "P-013",
+      "actual": "P-013 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-095.pdf",
+      "expected": "P-036",
+      "actual": "P-036 (AUTO_MATCHED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-096.pdf",
+      "expected": "P-051",
+      "actual": "P-051 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-097.pdf",
+      "expected": "P-079",
+      "actual": "P-079 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-098.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-099.pdf",
+      "expected": "none",
+      "actual": "none",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-100.pdf",
+      "expected": "P-037",
+      "actual": "P-037 (SUGGESTED)",
+      "outcome": "CORRECT"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-001.pdf|P-075",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-002.pdf|P-077",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-003.pdf|P-007",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-005.pdf|P-068",
+      "expected": "not linked",
+      "actual": "SUGGESTED",
+      "outcome": "FP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-006.pdf|P-059",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-007.pdf|P-053",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-008.pdf|P-056",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-009.pdf|P-045",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-010.pdf|P-060",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-011.pdf|P-061",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-013.pdf|P-041",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-014.pdf|P-046",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-015.pdf|P-002",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-016.pdf|P-030",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-017.pdf|P-064",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-018.pdf|P-047",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-019.pdf|P-048",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-020.pdf|P-043",
+      "expected": "not linked",
+      "actual": "SUGGESTED",
+      "outcome": "FP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-021.pdf|P-056",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-022.pdf|P-021",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-024.pdf|P-029",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-025.pdf|P-029",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-026.pdf|P-003",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-027.pdf|P-035",
+      "expected": "not linked",
+      "actual": "SUGGESTED",
+      "outcome": "FP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-028.pdf|P-057",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-028.pdf|P-073",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-029.pdf|P-065",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-030.pdf|P-018",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-031.pdf|P-001",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-033.pdf|P-010",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-033.pdf|P-038",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-034.pdf|P-019",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-035.pdf|P-078",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-036.pdf|P-031",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-037.pdf|P-066",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-038.pdf|P-032",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-039.pdf|P-034",
+      "expected": "not linked",
+      "actual": "SUGGESTED",
+      "outcome": "FP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-040.pdf|P-054",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-042.pdf|P-042",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-043.pdf|P-070",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-044.pdf|P-067",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-045.pdf|P-068",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-046.pdf|P-026",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-047.pdf|P-033",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-048.pdf|P-052",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-049.pdf|P-014",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-050.pdf|P-034",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-052.pdf|P-005",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-053.pdf|P-072",
+      "expected": "not linked",
+      "actual": "SUGGESTED",
+      "outcome": "FP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-054.pdf|P-056",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-056.pdf|P-058",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-056.pdf|P-074",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-057.pdf|P-015",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-059.pdf|P-043",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-060.pdf|P-055",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-062.pdf|P-016",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-063.pdf|P-006",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-064.pdf|P-035",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-065.pdf|P-004",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-066.pdf|P-008",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-067.pdf|P-039",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-068.pdf|P-063",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-069.pdf|P-076",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-070.pdf|P-069",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-071.pdf|P-023",
+      "expected": "not linked",
+      "actual": "SUGGESTED",
+      "outcome": "FP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-073.pdf|P-040",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-074.pdf|P-023",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-076.pdf|P-017",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-077.pdf|P-049",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-078.pdf|P-072",
+      "expected": "linked",
+      "actual": "not linked",
+      "outcome": "FN"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-079.pdf|P-022",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-080.pdf|P-044",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-081.pdf|P-071",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-082.pdf|P-020",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-083.pdf|P-062",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-084.pdf|P-011",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-085.pdf|P-028",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-086.pdf|P-024",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-087.pdf|P-009",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-088.pdf|P-025",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-089.pdf|P-027",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-090.pdf|P-050",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-091.pdf|P-012",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-093.pdf|P-001",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-094.pdf|P-013",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-095.pdf|P-036",
+      "expected": "linked",
+      "actual": "AUTO_MATCHED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-096.pdf|P-051",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-097.pdf|P-079",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "TRANSACTION_MATCHING",
+      "item_key": "invoices/inv-100.pdf|P-037",
+      "expected": "linked",
+      "actual": "SUGGESTED",
+      "outcome": "TP"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-001.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-002.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-003.pdf",
+      "expected": "all values right",
+      "actual": "NEEDS_REVIEW",
+      "outcome": "FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-004.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-005.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-006.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-007.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-008.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-009.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-010.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-011.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-012.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-013.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-014.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-015.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-016.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-017.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-018.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-019.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-020.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-021.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-022.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-023.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-024.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-025.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-026.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-027.pdf",
+      "expected": "has a wrong value",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-028.pdf",
+      "expected": "has a wrong value",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-029.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-030.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-031.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-032.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-033.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-034.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-035.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-036.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-037.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-038.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-039.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-040.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-041.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-042.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-043.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-044.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-045.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-046.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-047.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-048.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-049.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-050.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-051.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-052.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-053.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-054.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-055.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-056.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-057.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-058.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-059.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-060.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-061.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-062.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-063.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-064.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-065.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-066.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-067.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-068.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-069.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-070.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-071.pdf",
+      "expected": "all values right",
+      "actual": "NEEDS_REVIEW",
+      "outcome": "FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-072.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-073.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-074.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-075.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-076.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-077.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-078.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-079.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-080.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-081.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-082.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-083.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-084.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-085.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-086.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-087.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-088.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-089.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-090.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-091.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-092.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-093.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-094.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-095.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-096.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-097.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-098.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-099.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "invoices/inv-100.pdf",
+      "expected": "all values right",
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-01.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-02.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-03.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-04.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-05.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-06.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-07.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-08.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-09.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-10.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-11.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-12.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-13.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-14.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-15.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-16.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-17.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-18.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-19.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "receipts/rcp-20.jpg",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "bank-statement.pdf",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    },
+    {
+      "metric_group": "HUMAN_REVIEW",
+      "item_key": "transaction-listing.xlsx",
+      "expected": null,
+      "actual": "EXTRACTED",
+      "outcome": "NOT_FLAGGED"
+    }
+  ]
+}

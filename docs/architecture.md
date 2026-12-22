@@ -4,7 +4,7 @@ DocuMatch AI reads invoices, receipts and bank statements, extracts structured d
 local LLM, reconciles invoices against payments with deterministic rules, and sends anything uncertain
 to a person. It runs entirely on one computer and is used from browsers on the same network.
 
-**Status:** Phase 3 (intelligent processing). Sections marked *planned* describe the target design, not existing code.
+**Status:** Phase 4 (engineering quality). Sections marked *planned* describe the target design, not existing code.
 Progress is tracked in [development-progress.md](development-progress.md).
 
 ## System overview
@@ -46,7 +46,7 @@ address, there is no cross-origin traffic, and neither the backend nor Ollama is
 | API routers | Validate requests, authenticate, authorise, shape responses. | Phase 1 |
 | Services | Business logic. Each owns its database transaction and writes the audit entry inside it. | Phase 1 |
 | Ingestion service | Check, hash and store uploaded files. | Phase 1 |
-| Audit service | Append-only, hash-chained log. | Writer in Phase 1; viewer in Phase 4 |
+| Audit service | Append-only, hash-chained log; filtered reading and chain verification. | Writer in Phase 1; page and verification in Phase 4 |
 | SQLite | The single source of truth for all structured data. | Phase 1 |
 | File store | Original uploads at `data/files/<batch>/<document>/<sha256>.<ext>`. User filenames are never used as paths. | Phase 1 |
 | Job worker | Runs queued work from the `jobs` table inside the backend process and recovers after a restart. | Phase 2 |
@@ -54,7 +54,8 @@ address, there is no cross-origin traffic, and neither the backend nor Ollama is
 | Live updates | Tells open pages, over server-sent events, which documents changed. | Phase 2 |
 | Matching and validation | Deterministic gates, scoring, duplicate, suspicious-payment and exception rules. Batch-level jobs. | Phase 3 |
 | Match assistant | The LLM reads unclear bank descriptions (a hint for finding candidates) and explains a suggestion. Never sets a status. | Phase 3 |
-| Evaluation harness | Measures the pipeline against synthetic ground truth. | Planned, Phase 4 |
+| Export service | Excel and PDF reports of a batch, built on their own thread from one consistent read. | Phase 4 |
+| Evaluation harness | Runs the real pipeline on the labelled synthetic dataset in a temporary workspace and measures it. On its own thread, or from `evaluation/run_eval.py`. | Phase 4 |
 
 ## Backend layering
 
@@ -69,7 +70,7 @@ api/ (routers)  →  services/ (business logic)  →  repositories/ (queries)  �
 
 ```mermaid
 flowchart LR
-    U["1 Upload<br/>(Phase 1)"] --> X["2 AI extraction<br/>(Phase 2)"] --> M["3 Matching<br/>(Phase 3)"] --> V["4 Validation<br/>(Phase 3)"] --> D["5 Dashboard and export<br/>(summary in Phase 3,<br/>export in Phase 4)"]
+    U["1 Upload<br/>(Phase 1)"] --> X["2 AI extraction<br/>(Phase 2)"] --> M["3 Matching<br/>(Phase 3)"] --> V["4 Validation<br/>(Phase 3)"] --> D["5 Dashboard and export<br/>(summary in Phase 3,<br/>Excel and PDF in Phase 4)"]
     X -->|"missing, not found<br/>or does not add up"| H["Human review"]
     M -->|"ambiguous or a gate fails"| H
     V -->|"exceptions"| H
@@ -148,6 +149,30 @@ flowchart TB
 - **The suspicious-payment rules point things out for a person. They are not fraud detection.**
 - Matching a 200-invoice, 2,000-payment batch took 0.8 s through the API on the development machine.
 
+## Reporting, audit and evaluation, as built in Phase 4
+
+```mermaid
+flowchart LR
+    subgraph App["Backend process"]
+      W["Document workers"]
+      E["Export thread"] --> X["data/exports/&lt;batch&gt;/&lt;id&gt;.xlsx|pdf<br/>(written, then renamed)"]
+      V["Evaluation thread"] --> T["Temporary workspace:<br/>own database and files,<br/>same services, deleted after"]
+    end
+    D["evaluation/dataset/v1<br/>documents + ground_truth.json"] --> T
+    C["evaluation/run_eval.py"] --> T
+    T --> R["eval_runs, eval_items<br/>evaluation/results/*.json, *.md"]
+```
+
+- **Exports** read the batch in one transaction with the same functions as the dashboard, so the figures agree. They run
+  on their own thread, never block matching, and work on a closed batch. Text that a spreadsheet would run as a formula is
+  neutralised.
+- **The audit log** can be filtered by batch, entity, actor, action and time. An admin can recompute the whole chain; it
+  finds any changed, inserted or removed entry except the removal of the newest ones, which needs the newest hash noted
+  elsewhere.
+- **The evaluation** runs the real OCR, model and rules over the dataset in a temporary workspace that never touches the
+  user's batches, and compares the application's values before any human correction with the ground truth (spec 13.6).
+  Each run records the model, prompts, OCR engine, dataset fingerprint, settings, code version and hardware.
+
 ## Data model
 
 
@@ -177,13 +202,17 @@ erDiagram
     batches ||--o{ exceptions : raises
     users |o--o{ match_groups : decides
     users |o--o{ exceptions : resolves
+    batches ||--o{ exports : "is exported as"
+    users ||--o{ exports : requests
+    eval_runs ||--o{ eval_items : contains
 ```
 
 `field_values` holds the quoted text, position and corrections of each value of an invoice or receipt.
 
 `audit_log.batch_id`, `audit_log.entity_id` and `jobs.batch_id` are deliberately not foreign keys: history
 must outlive the rows it describes. Migration 0003 (Phase 3) added `matching_runs`, `match_groups`, `match_group_items` and `exceptions`, plus
-`batches.data_version` and `bank_transactions.ai_hints_json`. Later phases add export and evaluation tables, each through its own migration.
+`batches.data_version` and `bank_transactions.ai_hints_json`. Migration 0004 (Phase 4) added `exports`, `eval_runs` and
+`eval_items`.
 
 ## Security summary
 

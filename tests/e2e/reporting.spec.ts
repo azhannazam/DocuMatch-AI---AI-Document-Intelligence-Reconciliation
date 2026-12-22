@@ -83,6 +83,9 @@ test("the audit log shows what happened and the chain verifies", async ({ page }
   await openMain(page, "Audit");
 
   await page.getByLabel("Action").selectOption({ value: "BATCH_CREATED" });
+  // Wait for the filtered list, so that the click does not land on the list it replaces.
+  await expect(page).toHaveURL(/action=BATCH_CREATED/);
+  await page.waitForLoadState("networkidle");
   const entry = page.getByRole("listitem").filter({ hasText: `Audit ${info.project.name}` }).first();
   await expect(entry).toBeVisible();
   await entry.getByRole("button", { name: /Show details/ }).click();
