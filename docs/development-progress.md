@@ -229,7 +229,7 @@ findings were fixed with regression tests; the second check, which also attacked
 | Audit log page and chain check | Pass | Browser tests; tampering found in tests and by QA on database copies |
 | Spec 13.2, 13.3, 13.5 and 11.1 covered | Pass | Every item has a named test: [test-coverage.md](test-coverage.md) |
 | Upgrade of a Phase 3 database | Pass | Migration 0004, upgrade and downgrade tested |
-| GitHub Actions CI green | See below | |
+| GitHub Actions CI green | Pass | All jobs, on Linux with Python 3.11 and 3.13 (run 51063048156). The first run failed two tests that compared regenerated files with the committed ones byte for byte; Linux compresses them differently (D58), fixed |
 
 ## Phase 4 tasks
 
