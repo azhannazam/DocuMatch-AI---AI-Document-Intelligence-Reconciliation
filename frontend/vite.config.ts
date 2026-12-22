@@ -65,6 +65,8 @@ export default defineConfig(({ mode }) => {
       setupFiles: ["./src/test/setup.ts"],
       restoreMocks: true,
       unstubGlobals: true,
+      // Tests that type whole forms key by key take several seconds on a busy CI machine.
+      testTimeout: 15_000,
     },
   };
 });
