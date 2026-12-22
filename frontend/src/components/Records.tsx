@@ -22,7 +22,9 @@ export function RecordCard({ kind, title, corner, children }: CardProps) {
         </div>
         {corner}
       </div>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-0.5 text-sm">{children}</dl>
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-0.5 text-sm max-md:items-baseline">
+        {children}
+      </dl>
     </div>
   );
 }
@@ -107,9 +109,11 @@ export function PaymentCard({ payment, allocated, kind = "Payment" }: PaymentCar
           <span className="inline-flex items-center gap-1.5">
             <AiTag />
             <span className="sr-only">Read by AI:</span>
-            {[payment.ai_hint.counterparty, ...payment.ai_hint.references]
-              .filter(Boolean)
-              .join(" · ")}
+            <span className="min-w-0">
+              {[payment.ai_hint.counterparty, ...payment.ai_hint.references]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
           </span>
         </Fact>
       )}

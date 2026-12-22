@@ -92,11 +92,12 @@ export function FieldEditor(props: FieldEditorProps) {
         selected && !warning && "bg-accent-soft",
       )}
     >
-      <div className="flex min-h-6 items-center justify-between gap-2">
+      {/* On a phone the badges move under a long label instead of squeezing it onto two lines. */}
+      <div className="flex min-h-6 items-center justify-between gap-2 max-md:flex-wrap max-md:gap-y-0">
         <label htmlFor={id} className="font-medium">
           {text}
         </label>
-        <span className="flex shrink-0 items-center gap-1">
+        <span className="ml-auto flex shrink-0 items-center gap-1">
           <Origin field={field} dirty={dirty} byHand={byHand} />
           {onShowOnPage && (
             <button type="button" className={cx(smallButton, "-mr-1")} onClick={onShowOnPage}>

@@ -5,7 +5,8 @@ from types import ModuleType
 import pytest
 
 from app.config import REPO_ROOT
-from support import PASSWORD, make_settings
+from conftest import Env
+from support import PASSWORD, audit_entries, chain_status, image, listed, make_settings
 
 
 def load(name: str) -> ModuleType:
@@ -47,3 +48,66 @@ def test_check_env(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.Monke
     output = capsys.readouterr().out
     for name in ("Python", "Node.js", "Tesseract", "Ollama", "Free disk"):
         assert name in output
+
+
+def test_seed_demo_loads_the_sample_data_once(
+    env: Env, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    script = load("seed_demo")
+    samples = script.sample_files()
+    assert {path.suffix for path in samples} == {".pdf", ".jpg", ".xlsx"}
+    monkeypatch.setattr(script, "Settings", lambda: make_settings(env.data_dir))
+    db = env.services.db
+    earlier = len(audit_entries(db))
+
+    assert script.main([]) == 0
+    assert f"Files queued for processing: {len(samples)}." in capsys.readouterr().out
+    batches = listed(env.admin, "/batches")
+    assert [(batch["name"], batch["currency"]) for batch in batches] == [("Demo", "USD")]
+    documents = listed(env.admin, f"/batches/{batches[0]['id']}/documents")
+    assert sorted(document["original_filename"] for document in documents) == [
+        path.name for path in samples
+    ]
+    assert {document["status"] for document in documents} == {"QUEUED"}
+    assert not list((env.data_dir / "tmp").iterdir())
+    assert chain_status(db).valid
+    admin_id = env.admin.get("/auth/me").json()["id"]
+    assert {entry.actor_user_id for entry in audit_entries(db)[earlier:]} == {admin_id}
+
+    # The running application picks the work up.
+    assert env.run_jobs() == len(samples)
+
+    assert script.main([]) == 0
+    assert "already exists" in capsys.readouterr().out
+    assert len(listed(env.admin, "/batches")) == 1
+
+
+def test_seed_demo_needs_a_database_and_an_administrator(
+    tmp_path: Path, env: Env, capsys: pytest.CaptureFixture[str]
+) -> None:
+    script = load("seed_demo")
+    assert script.seed(make_settings(tmp_path / "empty")) == 1
+    assert "Start the application first" in capsys.readouterr().out
+    assert not (tmp_path / "empty").exists()
+
+    assert script.seed(make_settings(env.data_dir), username="reviewer") == 1
+    assert "no active administrator named 'reviewer'" in capsys.readouterr().out
+    assert listed(env.admin, "/batches") == []
+
+
+def test_seed_demo_reports_files_it_cannot_load(
+    tmp_path: Path, env: Env, capsys: pytest.CaptureFixture[str]
+) -> None:
+    script = load("seed_demo")
+    folder = tmp_path / "samples"
+    folder.mkdir()
+    (folder / "notes.txt").write_text("not a document")
+    assert script.seed(make_settings(env.data_dir), "admin", folder) == 1
+    assert "can be loaded. Nothing was changed" in capsys.readouterr().out
+    assert listed(env.admin, "/batches") == []
+
+    (folder / "scan.png").write_bytes(image())
+    assert script.seed(make_settings(env.data_dir), "admin", folder) == 0
+    output = capsys.readouterr().out
+    assert "Files queued for processing: 1." in output
+    assert "Not loaded: notes.txt" in output

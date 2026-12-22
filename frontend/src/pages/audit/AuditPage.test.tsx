@@ -242,3 +242,15 @@ it("works on phones", async () => {
   await user.click(within(first).getByRole("button", { name: /Show details/ }));
   expect(within(first).getByRole("table")).toBeVisible();
 });
+
+it("keeps the dot before the batch with the batch, so a wrapped line never ends with it", async () => {
+  open();
+  const list = await screen.findByRole("list", { name: "Audit entries, newest first" });
+  const batch = within(within(list).getAllByRole("listitem")[0]!).getByRole("link", {
+    name: "January invoices",
+  });
+  const group = batch.parentElement!;
+  expect(group.tagName).toBe("SPAN");
+  expect(group.firstElementChild).toHaveTextContent("·");
+  expect(group.children).toHaveLength(2);
+});

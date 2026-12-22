@@ -1,15 +1,23 @@
-# Written in Phase 1, not yet verified (Docker is not installed on the development machine).
-# Verification belongs to Phase 5.
+# DocuMatch AI in containers. Guide: docs/installation.md.
+#   docker compose up --build -d                     uses Ollama installed on this computer
+#   docker compose --profile ollama up --build -d    runs Ollama in a container as well
+#                                                    (set DOCKER_OLLAMA_BASE_URL=http://ollama:11434)
+# Values come from .env in this folder; every one has a default.
+name: documatch
+
 services:
   backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      args:
+        WITH_PADDLEOCR: ${WITH_PADDLEOCR:-1}
     restart: unless-stopped
     environment:
       DATA_DIR: /app/data
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
-      # "localhost" inside a container is the container itself, so this does not default to .env's native value.
+      # "localhost" inside a container is the container itself, so this does not use .env's
+      # OLLAMA_BASE_URL, which is meant for the native run.
       OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
       LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
@@ -23,10 +31,14 @@ services:
       SESSION_SECRET: ${SESSION_SECRET:-}
       SESSION_IDLE_HOURS: ${SESSION_IDLE_HOURS:-12}
     volumes:
-      - ./data:/app/data
+      # A named volume, not ./data: SQLite's WAL mode needs file locks and shared memory that
+      # the Docker Desktop file share on Windows and macOS does not provide reliably, and it
+      # keeps container data apart from the native run's data/ folder (technical-design.md).
+      - data:/app/data
     extra_hosts:
+      # Needed on Linux; Docker Desktop provides the name itself.
       - "host.docker.internal:host-gateway"
-    # No published port: only the frontend container can reach the API.
+    # No published port: only the frontend container reaches the API.
 
   frontend:
     build: ./frontend
@@ -35,4 +47,22 @@ services:
       backend:
         condition: service_healthy
     ports:
+      # 127.0.0.1 keeps the app on this computer. HOST=0.0.0.0 opens it to the local network,
+      # for phones (docs/phone-access.md).
       - "${HOST:-127.0.0.1}:${FRONTEND_PORT:-3000}:3000"
+
+  # Optional: Ollama in a container, for those who do not install it on the computer. CPU only
+  # on macOS. Pull the model once: docker compose exec ollama ollama pull qwen2.5:7b
+  ollama:
+    image: ollama/ollama:${OLLAMA_IMAGE_TAG:-0.40.25}
+    profiles: [ollama]
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    # No published port: the backend reaches it as http://ollama:11434.
+
+volumes:
+  data:
+    name: ${DATA_VOLUME:-documatch-data}
+  ollama:
+    name: ${OLLAMA_VOLUME:-documatch-ollama}

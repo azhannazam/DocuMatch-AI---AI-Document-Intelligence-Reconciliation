@@ -269,11 +269,53 @@ compression libraries of Linux write other bytes for the same content, so the co
 identified by the SHA-256 values in `manifest.json`, not by regenerating it. Tests check run-to-run identity everywhere
 and identity with the committed files on Windows.
 
+## Phase 5 decisions
+
+The shared plan is [phase-5-contract.md](phase-5-contract.md).
+
+**D59 – Docker data in a named volume.** Spec 15.3 mounts `./data` into the backend container. Compose instead keeps the
+data in the named volume `documatch-data` (changeable with `DATA_VOLUME`). SQLite in WAL mode over the Docker Desktop
+file share worked in a stress test (4 writer and 2 reader processes, 6,000 rows, integrity check clean) but took 15.8 s
+against 0.2 s on a named volume. A volume also keeps container data apart from a native installation's `data/`.
+[installation.md](installation.md) shows how to back the volume up and how to use a bind mount on Linux instead.
+
+**D60 – Backend image layout.** The dependencies are installed from `pyproject.toml`; the code itself is not
+installed but run from `/app/backend` through `PYTHONPATH`, so the repository root is `/app` as `app/config.py`
+expects (it finds `evaluation/dataset` and `sample-data` there). The working directory is `/app`, so the spec's
+`docker compose exec backend python scripts/seed_demo.py` works as written. The container runs as user 1000 and starts
+uvicorn directly; the application migrates the database on startup. `FORWARDED_ALLOW_IPS=*` is safe because the API
+port is not published and only the frontend container reaches it.
+
+**D61 – OCR models inside the image.** PaddleOCR and its models are installed at build time (models in `/opt/paddlex`,
+outside the data volume), so a container reads scans without the internet; this was checked with `--network none`.
+The build argument `WITH_PADDLEOCR=0` gives a Tesseract-only image of 773 MB instead of 2.59 GB. Most of the size is the
+`paddle` package (721 MB) and the full OpenCV with its graphics libraries, which PaddleX requires (the headless
+OpenCV fails its dependency check).
+
+**D62 – Compose settings.** The project is named `documatch`. The backend's Ollama address comes from
+`DOCKER_OLLAMA_BASE_URL` (default `http://host.docker.internal:11434`), not from `OLLAMA_BASE_URL`, because the same
+`.env` serves the native run, where `localhost` is right. The optional `ollama` profile runs `ollama/ollama:0.40.25`
+with the volume `documatch-ollama`; the user then sets `DOCKER_OLLAMA_BASE_URL=http://ollama:11434`.
+
+**D63 – Nginx.** `nginx:1.29-alpine` resolves `backend` through Docker's DNS on each request, so a recreated backend
+is still found; uploads stream through to the API, which enforces the size limit; the event stream is unbuffered;
+`index.html` is never cached and the hashed files in `/assets` are cached for a long time, so an update shows at once.
+
+**D64 – CI image build and secret scan.** A `docker` job builds both images with Buildx and the GitHub Actions cache,
+starts them with Compose and checks the health answer through the frontend (`db: ok`, both OCR engines present; Ollama
+is absent in CI, so it is not checked), the app page and a deep link. The secret scan runs the gitleaks container
+(`v8.30.1`, pinned by digest) over the full history instead of `gitleaks-action`, which runs on the deprecated
+Node 20.
+
+**D65 – `HF_HUB_OFFLINE` has no effect.** The spec lists it for offline use with Hugging Face embeddings, which are
+optional (A2) and not used: supplier similarity uses RapidFuzz alone. The setting stays in `.env.example` and the
+Docker image sets it, so nothing would download if such a model were added later.
+
 ## Deferred items
 
 | Item | Phase | Reason |
 |---|---|---|
-| Docker verification and CI image build | 5 | Docker files exist but are untested |
+| macOS and Linux installation, and the `ollama` Compose profile, not run | after v1.0 | Only Windows 11 was available; the instructions follow Docker's and Ollama's documentation |
 
 ## Assumptions and open questions
 

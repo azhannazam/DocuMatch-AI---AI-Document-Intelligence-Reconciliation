@@ -244,7 +244,7 @@ Real run on 2026-12-22 with `qwen2.5:7b`, PaddleOCR, RTX 3070 Ti, 122 synthetic 
 99 % (99/100), total 100 % (100/100), date 100 %, supplier 99 %; duplicates precision 100 % (9/9), recall 90 % (9/10);
 matching 86 % of invoices (86/100), automatic matches 18 of 18 correct; review 2 of 122 documents; neither of the two
 wrong values was sent to review. Synthetic documents: **these results may not transfer to real documents.** How to read
-them is in the README and in [evaluation/README.md](../evaluation/README.md).
+them is in [evaluation.md](evaluation.md).
 
 A trial run before the QA fixes, on an earlier version of the dataset, is not published.
 

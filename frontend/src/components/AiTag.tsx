@@ -7,7 +7,7 @@ export function AiTag() {
     <span
       aria-hidden
       title="Read by AI"
-      className="inline-block rounded-sm border border-info px-1 text-xs font-semibold text-info"
+      className="inline-block shrink-0 rounded-sm border border-info px-1 text-xs font-semibold text-info"
     >
       AI
     </span>

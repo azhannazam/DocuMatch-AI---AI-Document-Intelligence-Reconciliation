@@ -1,7 +1,7 @@
 # Shortcuts for macOS, Linux and Git Bash. Windows users: see scripts/*.ps1.
 PY := $(if $(wildcard backend/.venv/Scripts/python.exe),.venv/Scripts/python.exe,.venv/bin/python)
 
-.PHONY: setup dev-backend dev-frontend lint test e2e
+.PHONY: setup dev-backend dev-frontend lint test e2e seed eval
 
 setup:
 	cd backend && (test -d .venv || python3 -m venv .venv)
@@ -27,3 +27,11 @@ test:
 
 e2e:
 	cd tests/e2e && npm test
+
+# Loads sample-data/ into a "Demo" batch for an existing admin; the running app processes it.
+seed:
+	cd backend && $(PY) ../scripts/seed_demo.py
+
+# A real evaluation run with Ollama (about 20 minutes on a GPU), stored for the dashboard.
+eval:
+	cd backend && $(PY) ../evaluation/run_eval.py

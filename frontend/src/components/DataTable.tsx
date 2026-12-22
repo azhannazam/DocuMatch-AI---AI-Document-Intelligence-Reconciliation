@@ -51,7 +51,7 @@ function CardList<T>({ caption, columns, rows, rowKey, actions, stale }: DataTab
           </div>
           <dl className="mt-1.5 flex flex-col gap-0.5 text-sm">
             {placed(undefined).map((column) => (
-              <div key={column.header} className="flex justify-between gap-4">
+              <div key={column.header} className="flex items-baseline justify-between gap-4">
                 <dt className="shrink-0 text-muted">{column.header}</dt>
                 <dd className="min-w-0 text-right wrap-anywhere">{column.cell(row)}</dd>
               </div>

@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, type TestInfo } from "@playwright/test";
 
 export const ADMIN = { username: "admin", displayName: "Ada Admin", password: "correct horse battery" };
 
@@ -14,6 +14,21 @@ export async function expectNoHorizontalScroll(page: Page) {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow, `horizontal overflow on ${page.url()}`).toBeLessThanOrEqual(0);
+}
+
+/**
+ * Records every request the page makes to a host other than the app's own (spec 15.6: no fonts,
+ * scripts or images from the internet). Call it before the first `goto`; check the list at the end.
+ */
+export function watchForeignRequests(page: Page, info: TestInfo): string[] {
+  const own = new URL(String(info.project.use.baseURL)).origin;
+  const foreign: string[] = [];
+  page.on("request", (request) => {
+    const url = request.url();
+    if (url.startsWith("data:") || url.startsWith("blob:")) return;
+    if (new URL(url).origin !== own) foreign.push(url);
+  });
+  return foreign;
 }
 
 /** A valid one-page PDF. The text also makes its hash unique. */

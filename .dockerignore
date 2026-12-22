@@ -1,6 +1,12 @@
-.git
-data
-**/.venv
-**/node_modules
+# The backend image is built from the repository root. Only what it needs is sent to Docker:
+# never the data folder, backups, .env, virtual environments, node_modules or tests.
+*
+!backend/pyproject.toml
+!backend/alembic.ini
+!backend/alembic/
+!backend/app/
+!scripts/*.py
+!evaluation/dataset/
+!sample-data/
 **/__pycache__
-.env
+**/*.py[cod]

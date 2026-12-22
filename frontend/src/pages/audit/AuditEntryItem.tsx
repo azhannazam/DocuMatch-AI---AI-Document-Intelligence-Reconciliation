@@ -59,21 +59,23 @@ export function AuditEntryItem({ entry }: { entry: AuditEntry }) {
               <span>{entity}</span>
             )}
             {entry.batch_id !== null && !(batchDeleted && isTheBatch) && (
-              <>
-                <span aria-hidden className="text-muted">
+              // The dot goes with the batch, so a wrapped line never ends with it. On phones the
+              // batch has a line of its own, and needs no dot.
+              <span className="inline-flex min-w-0 items-center gap-x-2 max-md:basis-full">
+                <span aria-hidden className="text-muted max-md:hidden">
                   ·
                 </span>
                 {entry.batch_name ? (
                   <Link
                     to={`/batches/${entry.batch_id}`}
-                    className={cx(linkClass, "wrap-anywhere")}
+                    className={cx(linkClass, "min-w-0 wrap-anywhere")}
                   >
                     {entry.batch_name}
                   </Link>
                 ) : (
                   <span className="text-muted">{deletedBatch}</span>
                 )}
-              </>
+              </span>
             )}
           </p>
         </div>

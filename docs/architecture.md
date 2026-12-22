@@ -4,8 +4,8 @@ DocuMatch AI reads invoices, receipts and bank statements, extracts structured d
 local LLM, reconciles invoices against payments with deterministic rules, and sends anything uncertain
 to a person. It runs entirely on one computer and is used from browsers on the same network.
 
-**Status:** Phase 4 (engineering quality). Sections marked *planned* describe the target design, not existing code.
-Progress is tracked in [development-progress.md](development-progress.md).
+**Status:** Phase 5 (deployment and documentation) in progress; Phases 1 to 4 are complete. See
+[Phase 5 status](#phase-5-status) below. Progress is tracked in [development-progress.md](development-progress.md).
 
 ## System overview
 
@@ -37,6 +37,64 @@ flowchart TB
 
 The browser only ever talks to port 3000. The frontend server proxies `/api`, so a phone needs a single
 address, there is no cross-origin traffic, and neither the backend nor Ollama is exposed to the network.
+
+## Deployment
+
+The app runs in one of two ways. Both serve the same build of the same code on port 3000, and in both only port 3000
+can be opened from another device. Step-by-step instructions are in [installation.md](installation.md).
+
+### Native (development)
+
+```mermaid
+flowchart LR
+    browser["Browser"] -->|"HOST:3000<br/>127.0.0.1, or 0.0.0.0 with -Lan"| vite
+    subgraph host["Laptop"]
+        vite["Vite dev server<br/>(node)"] -->|"proxies /api"| api["Backend: uvicorn<br/>127.0.0.1:8000"]
+        api --> data[("data/<br/>app.db, files, exports")]
+        api --> ollama["Ollama<br/>localhost:11434"]
+    end
+```
+
+Started by `scripts\dev.ps1` on Windows, or `make dev-backend` and `make dev-frontend` on macOS and Linux. The backend
+always listens on `127.0.0.1`; `-Lan` (or `HOST=0.0.0.0` in `.env`) opens only the frontend to the network. Uploaded
+files and the database are in `data/` in the repository folder, which Git ignores.
+
+### Docker Compose
+
+
+```mermaid
+flowchart LR
+    browser["Laptop or phone browser"] -->|"HOST:FRONTEND_PORT<br/>default 127.0.0.1:3000"| fe
+
+    subgraph compose["Docker Compose project"]
+        fe["frontend<br/>Nginx: built app on :3000,<br/>proxies /api"] -->|"backend:8000<br/>(not published)"| be["backend<br/>FastAPI, job worker,<br/>PaddleOCR and Tesseract"]
+        be --> vol[("volume documatch-data<br/>mounted at /app/data")]
+        ol["ollama (optional profile)<br/>ollama/ollama"] --> olvol[("volume documatch-ollama<br/>models")]
+    end
+
+    be -->|"default: host.docker.internal:11434"| hostollama["Ollama on the host"]
+    be -.->|"with the ollama profile:<br/>ollama:11434"| ol
+```
+
+| Service | Image | Ports | Storage |
+|---|---|---|---|
+| `backend` | Built from `backend/Dockerfile` (Python 3.11, Tesseract, PaddleOCR and its models unless built with `WITH_PADDLEOCR=0`; the evaluation dataset and `sample-data/`) | 8000, reachable only by the `frontend` container | Named volume `documatch-data` at `/app/data`: database, uploaded files, exports |
+| `frontend` | Built from `frontend/Dockerfile` (Node build, then Nginx) | 3000, published on `${HOST:-127.0.0.1}:${FRONTEND_PORT:-3000}` | None |
+| `ollama` (profile `ollama`, optional) | `ollama/ollama` | 11434, reachable only inside the Compose network | Named volume `documatch-ollama` for the downloaded models |
+
+- **Ollama runs on the host by default.** There it can use the graphics card most easily. The backend reaches it at
+  `host.docker.internal`, which Compose maps to the host (`extra_hosts: host-gateway`, needed on Linux). The `ollama`
+  profile runs Ollama in a container instead (`docker compose --profile ollama up -d`, with
+  `DOCKER_OLLAMA_BASE_URL=http://ollama:11434` in `.env`); on macOS that container has no GPU. The backend reads
+  `DOCKER_OLLAMA_BASE_URL`, not `OLLAMA_BASE_URL`, because `localhost` inside a container is the container itself.
+- **Data lives in a named volume, not in `./data` (decision D59).** SQLite in WAL mode relies on shared memory and file
+  locks that are unreliable across the Docker Desktop file share on Windows and macOS. A named volume also keeps the
+  container's data apart from the native run's `data/`, so the two never share a database. Backing up the volume is
+  described in [installation.md](installation.md).
+- **The database is migrated when the backend starts** (decision D15). The backend has a health check; the frontend
+  starts only when the backend is healthy.
+- The Nginx configuration does not buffer `/api` responses, so live updates (server-sent events) arrive at once. It sets
+  no upload limit of its own; the API enforces `MAX_UPLOAD_MB` and explains a refusal.
 
 ## Components
 
@@ -221,3 +279,20 @@ must outlive the rows it describes. Migration 0003 (Phase 3) added `matching_run
 - Uploads are allow-listed, checked by content as well as extension, size and page limited, stored under
   generated names and served with `nosniff`.
 - LAN traffic is plain HTTP. Use the app only on a trusted network and never port-forward it.
+
+## Phase 5 status
+
+Phase 5 adds no new application features. It makes the app installable with Docker, checks every page on a phone, and
+documents the system.
+
+
+| Item | State |
+|---|---|
+| Docker images for the backend and frontend, `docker-compose.yml`, optional `ollama` profile | Done; tested on Windows 11 with Docker Desktop. The `ollama` profile is configured but not run |
+| Docker build and Compose smoke test in GitHub Actions | Done; the same commands passed locally |
+| `scripts/seed_demo.py`: loads `sample-data/` into a "Demo" batch | Done, tested natively and in the container |
+| Installation guide, [installation.md](installation.md) | Written |
+| Phone browser pass: every page at 360 to 430 px wide, Playwright checks | Done: every route at 360 and 430 px, the core flow at 360 px |
+| Architecture (this page), [evaluation.md](evaluation.md), [phone-access.md](phone-access.md), README | Written |
+| Screenshots and demo video | Done: 19 screenshots and a 2 min 50 s recording of the real app |
+| Offline test (spec 15.6) and a test on a clean machine | Needs the owner |

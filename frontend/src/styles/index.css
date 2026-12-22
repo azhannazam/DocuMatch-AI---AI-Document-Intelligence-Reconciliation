@@ -69,6 +69,20 @@
     --text-base--line-height: 1.5rem;
     --tabbar: 3.5rem;
   }
+  /* Whatever the browser scrolls into view (a focused field, a link reached with Tab) stops clear
+     of the sticky top bar and of the bars fixed at the bottom, instead of ending up behind them. */
+  html {
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 0.5rem);
+  }
+  html:has([data-page-action]) {
+    scroll-padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 5rem);
+  }
+  html:has([data-review-bar]) {
+    scroll-padding-bottom: calc(
+      var(--tabbar) + var(--safe-bottom) + var(--bottom-bar, 7.5rem) + 0.5rem
+    );
+  }
   main {
     padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 1.5rem);
   }
