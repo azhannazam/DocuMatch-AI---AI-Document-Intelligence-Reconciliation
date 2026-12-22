@@ -4,7 +4,7 @@ DocuMatch AI reads invoices, receipts and bank statements, extracts structured d
 local LLM, reconciles invoices against payments with deterministic rules, and sends anything uncertain
 to a person. It runs entirely on one computer and is used from browsers on the same network.
 
-**Status:** Phases 1 to 5 are built and tested; release 1.0 waits for the owner's checks. See
+**Status:** release 1.0.0; Phases 1 to 5 are complete. See
 [Phase 5 status](#phase-5-status) below. Progress is tracked in [development-progress.md](development-progress.md).
 
 ## System overview
@@ -294,4 +294,4 @@ documents the system.
 | Phone browser pass: every page at 360 to 430 px wide, Playwright checks | Done: every route at 360 and 430 px, the core flow at 360 px |
 | Architecture (this page), [evaluation.md](evaluation.md), [phone-access.md](phone-access.md), README | Written |
 | Screenshots and demo video | Done: 19 screenshots and a 2 min 50 s recording of the real app |
-| Offline test (spec 15.6) and a test on a clean machine | Needs the owner |
+| Offline test (spec 15.6) and a real phone | Done by the owner on 2026-12-23. A second, clean computer was not available |

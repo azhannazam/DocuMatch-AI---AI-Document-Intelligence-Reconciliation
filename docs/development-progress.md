@@ -8,7 +8,7 @@ Updated 2026-12-23. Phases follow section 16 of the specification.
 | 2 AI integration | M2 | **Complete** |
 | 3 Intelligent processing | M3 | **Complete** |
 | 4 Engineering quality | M4 | **Complete** |
-| 5 Deployment and documentation | M5 | Built and tested; waiting for the owner's checks |
+| 5 Deployment and documentation | M5 | **Complete** — release `v1.0.0` |
 
 # Phase 1
 
@@ -315,11 +315,11 @@ The shared plan is [phase-5-contract.md](phase-5-contract.md). Decisions D59–D
 | Criteria | Result | Evidence |
 |---|---|---|
 | AC-1 to AC-12 | Pass | Uploads accepted and refused, the sample scenario with one column confirmation, schema-valid extractions, confidence on every field, rule checks and AI rationale, the database constraint on automatic matches, every exception kind, roles and mandatory notes, the audit chain, export figures equal to the dashboard, the stored evaluation run |
-| AC-13 Phone | Waiting for the owner | Browser tests at 360, 390 and 430 px, including the core flow at 360 px; a real phone on Wi-Fi is still to be tried |
-| AC-14 Offline | Waiting for the owner | No request leaves the app's own address (browser test); the Docker backend started and read a scan with no network; a real disconnect of the whole flow is still to be done |
+| AC-13 Phone | Pass | The owner did the core flow on a real phone over home Wi-Fi on 2026-12-23 (`dev.ps1 -Lan`): new batch, upload of an invoice and a bank statement, review and verify, matching and an approval, Excel and PDF export opened on the phone. Browser tests also cover 360, 390 and 430 px |
+| AC-14 Offline | Pass | The owner disconnected the laptop from the internet on 2026-12-23, started the app and did the whole flow: upload of a PDF invoice, a scanned invoice, a receipt photo and a bank statement, extraction, review, matching, an approval, Excel and PDF export. No request leaves the app's own address (browser test) |
 | AC-15 No paid or cloud service | Pass | No such dependency or reference in the code or configuration |
 | AC-16 Ollama stopped | Pass | Tested with an unreachable Ollama address: the app loads, shows "Limited", uploads queue and finish once Ollama answers |
-| AC-20 Docker on a clean machine | Waiting for the owner | `docker compose up` worked twice on this machine from a fresh clone, following the guide literally |
+| AC-20 Docker on a clean machine | Pass, on this machine | `docker compose up` worked from fresh clones on the development machine, following the guide literally (deployment QA and the lead). No second computer was available, so a truly clean machine was not tried |
 | AC-21 GitHub Actions | Pass | All six jobs green on GitHub (run 51128225198): backend on Python 3.11 and 3.13, frontend, browser tests, `docker` (image build and Compose smoke test) and the secret scan |
 | AC-22 Coverage | Pass | 97 % of backend lines; engines 98 %, `normalise.py` 97 %, `confidence.py` 98 % |
 | AC-23 to AC-27 | Pass | Required files; README sections in order with real screenshots and figures; architecture and design documents; demo video and screenshots linked; gitleaks over the full history found nothing, and the repository holds synthetic data only |
@@ -383,13 +383,12 @@ on one line; system entries in the audit log without an empty name.
 ## Known limits
 
 - macOS and Linux, and the `ollama` Compose profile, were not run (D59, D62).
-- The Docker path has not been tried from a phone.
+- The Docker path has not been tried from a phone (the native path has).
 - The demo video is silent, with captions.
 
 # Open points
 
-- The owner's checks: AC-13 on a real phone, AC-14 with the internet disconnected, AC-20 on a clean machine if one
-  is available. Then tag `v1.0.0`.
+- Docker on a second, clean computer, and on macOS or Linux, has not been tried.
 - Spec 14.2: the description and topics (Python, FastAPI, React, Ollama, OCR) were set on GitHub on 2026-12-23. The
   owner keeps the repository name `DocuMatch-AI---AI-Document-Intelligence-Reconciliation` instead of `documatch-ai`.
 - Not tested: Safari, Firefox, a real phone camera, a screen reader.
