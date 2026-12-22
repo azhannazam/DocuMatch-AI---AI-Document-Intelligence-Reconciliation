@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import type { EvalRun, Role } from "../../api/types";
 import { renderApp } from "../../test/renderApp";
 import { setViewport } from "../../test/viewport";
+import { differingPart } from "./metrics";
 import {
   failure,
   fakeServer,
@@ -109,8 +110,13 @@ it("lists what the AI got wrong and filters it by metric", async () => {
     name: "Items the AI got wrong, expected and actual values",
   });
   expect(within(table).getByText("invoices/inv-017.pdf")).toBeVisible();
-  expect(within(table).getByText("NW-2026-0042")).toBeVisible();
-  expect(within(table).getByText("NW-2026-OO42")).toBeVisible();
+  // Zero and the letter O look alike: monospace with a slashed zero, and the differing part marked.
+  const cells = within(table).getAllByRole("cell");
+  const expected = cells.find((cell) => cell.textContent === "NW-2026-0042");
+  const actual = cells.find((cell) => cell.textContent === "NW-2026-OO42");
+  expect(expected!.querySelector("mark")).toHaveTextContent(/^00$/);
+  expect(actual!.querySelector("mark")).toHaveTextContent(/^OO$/);
+  expect(expected!.querySelector(".font-mono")).toHaveClass("slashed-zero");
   const first = server.find("GET", "/evaluation/runs/3/items")[0]!.query;
   expect(first.getAll("outcome")).toEqual(["INCORRECT", "FP", "FN"]);
   expect(within(table).getByText("Invoice number")).toBeVisible();
@@ -292,7 +298,9 @@ it("shows failed items as cards on phones", async () => {
   const list = await screen.findByRole("list", {
     name: "Items the AI got wrong, expected and actual values",
   });
-  expect(within(list).getByText("NW-2026-OO42")).toBeVisible();
+  const actual = within(list).getByText("AI result").nextElementSibling;
+  expect(actual).toHaveTextContent("NW-2026-OO42");
+  expect(actual).toBeVisible();
 });
 
 it("says how many matching errors come from duplicate copies", async () => {
@@ -302,4 +310,13 @@ it("says how many matching errors come from duplicate copies", async () => {
   expect(
     within(matching).getByText("Errors from a duplicate's copy").nextSibling,
   ).toHaveTextContent("3");
+});
+
+it.each([
+  ["GFM4O215", "GFM40215", [4, 5]],
+  ["INV-1", "INV-12", [5, 5]],
+  ["INV-12", "INV-1", [5, 6]],
+  ["abc", "xyz", null],
+])("finds where %s differs from %s", (value, other, part) => {
+  expect(differingPart(value, other)).toEqual(part);
 });

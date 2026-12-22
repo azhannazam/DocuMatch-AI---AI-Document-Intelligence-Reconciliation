@@ -176,7 +176,7 @@ test("upload, run matching, approve a suggestion and an exception, see the figur
   await tab(page, "Needs approval");
   const suggestion = matchItem(page, "C-2002");
   await expect(suggestion).toContainText("Suggested");
-  await expect(suggestion).toContainText("Needs a person, not met: score high enough");
+  await expect(suggestion).toContainText("Needs a person: score too low");
   await check(page, info, "4-needs-approval");
   await suggestion.getByRole("button", { name: "Approve" }).click();
   const approveDialog = page.getByRole("dialog");

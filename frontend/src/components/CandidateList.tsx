@@ -1,6 +1,6 @@
 import type { Candidate } from "../api/types";
-import { formatDate } from "../lib/format";
-import { ruleName } from "../lib/reviewLabels";
+import { formatDate, formatScore } from "../lib/format";
+import { ruleMiss, ruleName } from "../lib/reviewLabels";
 import { cx } from "./cx";
 import { Money } from "./Money";
 
@@ -17,7 +17,7 @@ export function candidateReasons(candidate: Candidate): { fits: string[]; misses
   const gates = candidate.checks.filter((check) => check.is_gate);
   return {
     fits: gates.filter((check) => check.passed).map((check) => ruleName(check.rule)),
-    misses: gates.filter((check) => !check.passed).map((check) => ruleName(check.rule)),
+    misses: gates.filter((check) => !check.passed).map((check) => ruleMiss(check.rule)),
   };
 }
 
@@ -51,7 +51,7 @@ export function CandidateList({ candidates, selected, onToggle, disabled }: Cand
             </span>
             <span className="flex shrink-0 flex-col items-end gap-0.5">
               <Money value={candidate.remaining} currency={payment.currency} />
-              <span className="text-sm text-muted">Score {Math.round(candidate.score.total)}</span>
+              <span className="text-sm text-muted">Score {formatScore(candidate.score.total)}</span>
             </span>
           </>
         );

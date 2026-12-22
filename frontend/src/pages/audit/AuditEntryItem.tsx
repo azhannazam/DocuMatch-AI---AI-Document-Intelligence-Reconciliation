@@ -44,10 +44,18 @@ export function AuditEntryItem({ entry }: { entry: AuditEntry }) {
             <span className="text-sm text-muted">#{entry.id}</span>
           </p>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-            <StatusChip tone={entry.actor_type === "AI" ? "info" : "neutral"}>
-              {actorTypes[entry.actor_type]}
-            </StatusChip>
-            {entry.actor && <span className="wrap-anywhere">{entry.actor.display_name}</span>}
+            {entry.actor ? (
+              <>
+                <StatusChip tone={entry.actor_type === "AI" ? "info" : "neutral"}>
+                  {actorTypes[entry.actor_type]}
+                </StatusChip>
+                <span className="wrap-anywhere">{entry.actor.display_name}</span>
+              </>
+            ) : (
+              // Without a name, the kind is the actor: "System · Matching run #2", not a badge
+              // followed by an empty slot.
+              <span>{actorTypes[entry.actor_type]}</span>
+            )}
             <span aria-hidden className="text-muted">
               ·
             </span>

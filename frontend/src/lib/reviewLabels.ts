@@ -135,6 +135,22 @@ const ruleNames: Record<string, string> = {
 export const ruleName = (rule: string): string =>
   ruleNames[rule] ?? rule.charAt(0) + rule.slice(1).toLowerCase().replaceAll("_", " ");
 
+/** What a failed rule check means, in a few lower-case words: "amounts do not agree". */
+const ruleMisses: Record<string, string> = {
+  CURRENCY_EQUAL: "currencies differ",
+  AMOUNT_EQUAL: "amounts do not agree",
+  DATE_WINDOW: "paid outside the allowed days",
+  IDENTIFIER_OR_SUPPLIER: "neither invoice number nor supplier named in the payment",
+  SCORE: "score too low",
+  UNAMBIGUOUS: "another candidate fits as well",
+  DOCUMENTS_CHECKED: "documents not read without doubt",
+  ONE_TO_ONE: "not one payment for one invoice",
+  ON_BANK_STATEMENT: "not found on the bank statement",
+};
+
+export const ruleMiss = (rule: string): string =>
+  ruleMisses[rule] ?? `not met: ${ruleName(rule).toLowerCase()}`;
+
 export const scoreParts: {
   key: Exclude<keyof ScoreBreakdown, "total">;
   text: string;

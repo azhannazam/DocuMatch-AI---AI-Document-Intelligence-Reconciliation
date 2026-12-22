@@ -129,3 +129,22 @@ export const runSources: Record<EvalRun["source"], string> = {
   APP: "Started in the app",
   CLI: "Command line (run_eval.py)",
 };
+
+/**
+ * Where two values differ: the part of `value` between what both share at the start and at the end.
+ * Null when they share nothing, as marking the whole value would tell nothing.
+ */
+export function differingPart(value: string, other: string): [number, number] | null {
+  const shortest = Math.min(value.length, other.length);
+  let start = 0;
+  while (start < shortest && value[start] === other[start]) start += 1;
+  let end = 0;
+  while (
+    end < shortest - start &&
+    value[value.length - 1 - end] === other[other.length - 1 - end]
+  ) {
+    end += 1;
+  }
+  if (start === 0 && end === 0) return null;
+  return [start, value.length - end];
+}

@@ -3,6 +3,7 @@ import type { Document } from "../api/types";
 import { formatDateTime, formatSize } from "../lib/format";
 import { docType } from "../lib/labels";
 import { isRunning, isWaitingToRetry } from "../lib/processing";
+import { cx, identifierClass } from "./cx";
 import type { Column } from "./DataTable";
 import { ConfidenceBadge } from "./ConfidenceBadge";
 import { ProgressBar } from "./ProgressBar";
@@ -20,7 +21,10 @@ export const nameColumn: Column<Document> = {
     <>
       <Link
         to={`/documents/${document.id}`}
-        className="font-medium wrap-anywhere text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5"
+        className={cx(
+          "font-medium text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5",
+          identifierClass(document.original_filename),
+        )}
       >
         {document.original_filename}
       </Link>
@@ -75,7 +79,9 @@ export const addedColumn: Column<Document> = {
   cell: (document) => (
     <>
       <span className="whitespace-nowrap">{formatDateTime(document.uploaded_at)}</span>{" "}
-      <span className="text-muted">by {document.uploaded_by.display_name}</span>
+      <span className={cx("text-muted", identifierClass(document.uploaded_by.display_name))}>
+        by {document.uploaded_by.display_name}
+      </span>
     </>
   ),
 };

@@ -593,31 +593,49 @@ def _amount_check(owed: int | None, paid: int, config: EngineConfig, *, several:
     return RuleCheck(AMOUNT_EQUAL, within, detail + ".")
 
 
+def _days(count: int) -> str:
+    return f"{count} day{'' if count == 1 else 's'}"
+
+
+def window_text(config: EngineConfig) -> str:
+    """The payment window in words, e.g. "on the invoice date or up to 90 days after it"."""
+    before, after = config.payment_window_days_before, config.payment_window_days_after
+    if before == 0 and after == 0:
+        return "on the invoice date"
+    if before == 0:
+        return f"on the invoice date or up to {_days(after)} after it"
+    if after == 0:
+        return f"on the invoice date or up to {_days(before)} before it"
+    return f"between {_days(before)} before and {_days(after)} after the invoice date"
+
+
+def score_text(value: float) -> str:
+    """A score with at most one decimal, as the review pages show it: 89.5, or 90 for 90.0."""
+    return f"{round(value, 1):g}"
+
+
 def _date_check(pairs: Sequence[_Pair], config: EngineConfig) -> RuleCheck:
-    window = (
-        f"{config.payment_window_days_before} days before to "
-        f"{config.payment_window_days_after} days after the invoice date"
-    )
+    window = window_text(config)
     for pair in pairs:
         number = pair.invoice.number or f"#{pair.invoice.id}"
         if pair.days is None:
             return RuleCheck(DATE_WINDOW, False, f"Invoice {number} has no invoice date.")
         if not in_window(pair.days, config):
-            when = f"{abs(pair.days)} days {'after' if pair.days >= 0 else 'before'}"
+            when = f"{_days(abs(pair.days))} {'after' if pair.days >= 0 else 'before'}"
             return RuleCheck(
                 DATE_WINDOW,
                 False,
-                f"Paid {when} the date of invoice {number}, outside the window of {window}.",
+                f"Paid {when} the date of invoice {number}; payments must be made {window}.",
             )
     if len(pairs) == 1 and pairs[0].days is not None:
         days = pairs[0].days
         when = (
             "on the invoice date"
             if days == 0
-            else (f"{abs(days)} days {'after' if days > 0 else 'before'} the invoice date")
+            else (f"{_days(abs(days))} {'after' if days > 0 else 'before'} the invoice date")
         )
         return RuleCheck(DATE_WINDOW, True, f"Paid {when}.")
-    return RuleCheck(DATE_WINDOW, True, f"All payments are within {window}.")
+    return RuleCheck(DATE_WINDOW, True, f"All payments were made {window}.")
 
 
 def _identity_check(pairs: Sequence[_Pair], config: EngineConfig) -> RuleCheck:
@@ -842,9 +860,9 @@ class _Planner:
             _condition(
                 SCORE,
                 plain >= config.auto_match_min_score,
-                f"Score {plain:.0f} of 100"
-                + (f" ({hinted:.0f} with the model's reading)" if hinted != plain else "")
-                + f"; {config.auto_match_min_score:.0f} is needed for an automatic match.",
+                f"Score {score_text(plain)} of 100"
+                + (f" ({score_text(hinted)} with the model's reading)" if hinted != plain else "")
+                + f"; {score_text(config.auto_match_min_score)} is needed for an automatic match.",
             ),
             _condition(
                 UNAMBIGUOUS,
@@ -1057,7 +1075,7 @@ class _Planner:
             _condition(
                 SCORE,
                 score.total >= self.config.auto_match_min_score,
-                f"Score {score.total:.0f} of 100.",
+                f"Score {score_text(score.total)} of 100.",
             ),
             _condition(
                 ONE_TO_ONE,

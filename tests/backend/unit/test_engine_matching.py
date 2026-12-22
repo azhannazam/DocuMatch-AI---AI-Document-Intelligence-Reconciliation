@@ -11,7 +11,9 @@ from app.engines.matching import (
     date_score,
     is_clear_lead,
     rank_candidates,
+    score_text,
     transactions_to_ask,
+    window_text,
 )
 from app.engines.types import (
     AiHint,
@@ -726,3 +728,42 @@ def test_doubts_read_the_same_whatever_the_order() -> None:
     ]
     lines = [payment(10, 1, "", "INV-1001")]
     assert plan(invoices, lines) == plan(invoices[::-1], lines)
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "text"),
+    [
+        (0, 90, "on the invoice date or up to 90 days after it"),
+        (1, 0, "on the invoice date or up to 1 day before it"),
+        (0, 0, "on the invoice date"),
+        (5, 90, "between 5 days before and 90 days after the invoice date"),
+    ],
+)
+def test_window_text(before: int, after: int, text: str) -> None:
+    config = EngineConfig(payment_window_days_before=before, payment_window_days_after=after)
+    assert window_text(config) == text
+
+
+def test_a_late_payment_names_the_window() -> None:
+    late = payment(10, reference="INV-1001", day="2026-04-10")
+    proposal = of_invoice(plan([invoice(1)], [late]), 1)
+    assert proposal is not None
+    detail = next(item.detail for item in proposal.checks if item.rule == "DATE_WINDOW")
+    assert detail == (
+        "Paid 95 days after the date of invoice INV-1001; "
+        "payments must be made on the invoice date or up to 90 days after it."
+    )
+
+
+@pytest.mark.parametrize(("value", "text"), [(89.5, "89.5"), (90.0, "90"), (89.96, "90"), (0, "0")])
+def test_score_text_matches_the_review_page(value: float, text: str) -> None:
+    # The page shows Math.round(value * 10) / 10, so the rule line must read the same.
+    assert score_text(value) == text
+
+
+def test_the_score_rule_keeps_one_decimal() -> None:
+    proposal = of_invoice(plan([invoice(1)], [payment(10, day="2026-03-01")]), 1)
+    assert proposal is not None
+    assert proposal.score.total == pytest.approx(60.83)
+    detail = next(item.detail for item in proposal.checks if item.rule == "SCORE")
+    assert detail == "Score 60.8 of 100; 85 is needed for an automatic match."

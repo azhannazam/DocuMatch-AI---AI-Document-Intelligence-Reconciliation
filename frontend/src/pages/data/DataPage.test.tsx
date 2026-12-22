@@ -47,6 +47,28 @@ it("lists invoices with a link to their review, also without a number", async ()
   expect(row.getByText("55%")).toHaveTextContent("Confidence: 55%, low");
 });
 
+it("does not break short invoice numbers and file names at a hyphen or slash", async () => {
+  fakeServer({
+    "GET /auth/me": { body: makeUser("viewer") },
+    "GET /batches/7": { body: makeBatchDetail() },
+    "GET /batches/7/invoices": {
+      body: pageOf([
+        makeInvoiceRow({ invoice_number: "INV-2026-0056", filename: "invoice-20.pdf" }),
+        makeInvoiceRow({ id: 12, filename: "northwind-supplies-invoice-march-2026.pdf" }),
+      ]),
+    },
+  });
+  renderApp("/batches/7/data");
+  expect(await screen.findByRole("link", { name: "INV-2026-0056" })).toHaveClass(
+    "md:whitespace-nowrap",
+  );
+  expect(screen.getByText("invoice-20.pdf")).toHaveClass("md:whitespace-nowrap");
+  // A long name may wrap, or it would push the table wider than the screen.
+  expect(screen.getByText("northwind-supplies-invoice-march-2026.pdf")).not.toHaveClass(
+    "md:whitespace-nowrap",
+  );
+});
+
 it("moves between tabs with the arrow keys and says when one is empty", async () => {
   const { user, address } = open();
   await user.click(await screen.findByRole("tab", { name: "Invoices" }));

@@ -69,6 +69,29 @@ it("shows the timeline newest first, with who did what to which entity", async (
   expect(screen.getByText("1–25 of 60")).toBeVisible();
 });
 
+it("names an entry without a person once, with no empty slot before the dot", async () => {
+  open("viewer", "/audit", {
+    "GET /audit": {
+      body: pageOf([
+        makeAuditEntry({
+          actor_type: "SYSTEM",
+          actor: null,
+          action: "MATCHING_RUN_COMPLETED",
+          entity_type: "matching_run",
+          entity_id: 2,
+        }),
+      ]),
+    },
+  });
+  const list = await screen.findByRole("list", { name: "Audit entries, newest first" });
+  const line = within(list).getByText("System").parentElement!;
+  expect(within(line).getAllByText("System")).toHaveLength(1);
+  // The kind stands in the name's place, as plain text and not as a badge.
+  expect(line.firstElementChild).toHaveTextContent(/^System$/);
+  expect(line.firstElementChild).not.toHaveClass("rounded-sm");
+  expect(line.firstElementChild!.nextElementSibling).toHaveTextContent("·");
+});
+
 it("sends the filters to the server and keeps them in the address", async () => {
   const { server, user, address } = open();
   await screen.findByRole("list", { name: "Audit entries, newest first" });

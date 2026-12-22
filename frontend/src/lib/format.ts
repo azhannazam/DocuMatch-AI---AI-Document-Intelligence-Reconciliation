@@ -45,6 +45,12 @@ export function formatWait(seconds: number): string {
   return `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, "0")} s`;
 }
 
+/**
+ * A match score or its points with at most one decimal: 89.5, or 90 for 90.0. The backend writes
+ * the score in its rule texts the same way (score_text in engines/matching.py).
+ */
+export const formatScore = (value: number): string => String(Math.round(value * 10) / 10);
+
 export function plural(count: number, noun: string, many = `${noun}s`): string {
   return `${count} ${count === 1 ? noun : many}`;
 }

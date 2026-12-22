@@ -1,4 +1,4 @@
-import { useCallback, type ReactNode } from "react";
+import { useCallback } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useBatchData } from "../../api/hooks";
 import type { BatchDetail, InvoiceRow, ReceiptRow, TransactionRow } from "../../api/types";
@@ -6,6 +6,7 @@ import { BatchGate } from "../../components/BatchGate";
 import { Button } from "../../components/Button";
 import { DataTable, type Column } from "../../components/DataTable";
 import { ConfidenceBadge } from "../../components/ConfidenceBadge";
+import { cx, identifierClass } from "../../components/cx";
 import { Select } from "../../components/Field";
 import { FilterBar, SearchField } from "../../components/FilterBar";
 import { DirectedMoney, Money } from "../../components/Money";
@@ -59,13 +60,16 @@ function Data({ batch }: { batch: BatchDetail }) {
 
 /* ---------- Shared parts ---------- */
 
-type DocumentLinkProps = { id: number; missing?: string; children: ReactNode };
+type DocumentLinkProps = { id: number; missing?: string; children: string | null };
 
 function DocumentLink({ id, missing, children }: DocumentLinkProps) {
   return (
     <Link
       to={`/documents/${id}`}
-      className="font-medium wrap-anywhere text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5"
+      className={cx(
+        "font-medium text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5",
+        identifierClass(children || missing),
+      )}
     >
       {children || missing}
     </Link>
@@ -80,7 +84,10 @@ const confidence = (row: { confidence: number | null }) => (
   <ConfidenceBadge value={row.confidence} empty="–" />
 );
 const fileName = (row: { filename: string }) => (
-  <span className="wrap-anywhere text-muted">{row.filename}</span>
+  <span className={cx("text-muted", identifierClass(row.filename))}>{row.filename}</span>
+);
+const identifierOrDash = (text: string | null) => (
+  <span className={identifierClass(text)}>{text ?? "–"}</span>
 );
 
 type ListProps<T> = {
@@ -238,7 +245,7 @@ const transactionColumns: Column<TransactionRow>[] = [
       </>
     ),
   },
-  { header: "Reference", hideBelow: "lg", cell: (row) => orDash(row.reference) },
+  { header: "Reference", hideBelow: "lg", cell: (row) => identifierOrDash(row.reference) },
   { header: "Type", cell: (row) => direction[row.direction] },
   {
     header: "Amount",

@@ -8,9 +8,9 @@ import { cx } from "../../components/cx";
 import { MatchDetails } from "../../components/MatchDetails";
 import { Money } from "../../components/Money";
 import { MatchStatusChip } from "../../components/StatusChip";
-import { formatAmount, formatDate, plural } from "../../lib/format";
+import { formatAmount, formatDate, formatScore, plural } from "../../lib/format";
 import { fromMinor } from "../../lib/money";
-import { ruleName } from "../../lib/reviewLabels";
+import { ruleMiss } from "../../lib/reviewLabels";
 import { CandidateList } from "../../components/CandidateList";
 import type { MatchAction } from "./MatchDialogs";
 
@@ -45,10 +45,9 @@ export function attentionReason(match: Match): string | null {
   if (match.status !== "SUGGESTED") return null;
   const failed = match.rule_checks.filter((check) => !check.passed);
   const gates = failed.filter((check) => check.is_gate);
-  const shown = (gates.length > 0 ? gates : failed).map((check) => ruleName(check.rule));
+  const shown = (gates.length > 0 ? gates : failed).map((check) => ruleMiss(check.rule));
   if (shown.length === 0) return null;
-  // The rule names say what should hold ("Score high enough"), so they are listed as not met.
-  return `${gates.length > 0 ? "Does not fit" : "Needs a person"}, not met: ${shown.join(", ").toLowerCase()}`;
+  return `${gates.length > 0 ? "Does not fit" : "Needs a person"}: ${shown.join(", ")}`;
 }
 
 export function MatchItem({ match, canDecide, onAction, initiallyOpen = false }: MatchItemProps) {
@@ -94,7 +93,7 @@ export function MatchItem({ match, canDecide, onAction, initiallyOpen = false }:
           </span>
           <MatchStatusChip status={match.status} />
           {match.score !== null && (
-            <span className="text-sm text-muted">Score {Math.round(match.score)}</span>
+            <span className="text-sm text-muted">Score {formatScore(match.score)}</span>
           )}
         </div>
       </div>

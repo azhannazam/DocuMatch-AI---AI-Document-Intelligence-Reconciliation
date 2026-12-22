@@ -49,6 +49,13 @@ it("opens PDFs in a new tab and only downloads spreadsheets", async () => {
   );
 });
 
+it("keeps the file name and the uploader's name each on one line in the table", async () => {
+  open();
+  const row = within(await screen.findByRole("row", { name: /inv-001/ }));
+  expect(row.getByRole("link", { name: "inv-001.pdf" })).toHaveClass("md:whitespace-nowrap");
+  expect(row.getByText("by Ada Okafor")).toHaveClass("md:whitespace-nowrap");
+});
+
 it("applies filters from the address and offers only what the batch contains", async () => {
   const { server } = open("reviewer", {}, "?doc_type=INVOICE&status=NONSENSE");
   const type = await screen.findByLabelText("Type");

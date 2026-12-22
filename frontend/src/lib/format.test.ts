@@ -4,6 +4,7 @@ import {
   formatDate,
   formatDateTime,
   formatPeriod,
+  formatScore,
   formatSize,
   formatWait,
 } from "./format";
@@ -58,4 +59,13 @@ it.each([
   ["about 10", "about 10"],
 ])("writes the amount %s as %s", (value, text) => {
   expect(formatAmount(value)).toBe(text);
+});
+
+it.each([
+  [89.5, "89.5"],
+  [90, "90"],
+  [89.96, "90"],
+  [60.83, "60.8"],
+])("writes the score %f as %s, like the rule texts of the backend", (value, text) => {
+  expect(formatScore(value)).toBe(text);
 });

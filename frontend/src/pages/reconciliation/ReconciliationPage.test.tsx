@@ -201,3 +201,33 @@ it("puts Reconciliation and Exceptions in the phone tab bar", async () => {
   // On a phone the decisions stay full width and single-key shortcuts are off.
   expect(await screen.findByRole("button", { name: "Approve" })).toBeVisible();
 });
+
+it("says in plain words why a match needs a person, with one rounding for the score", async () => {
+  const { user } = open("/batches/7/reconciliation?tab=approval", "viewer", {
+    "GET /batches/7/matches": {
+      body: pageOf([
+        { ...failingMatch, difference_minor: -1500, difference: "-15.00" },
+        makeMatch({
+          id: 901,
+          score: 89.5,
+          score_breakdown: {
+            amount: 40,
+            identifier: 35,
+            supplier: 4.5,
+            date: 10,
+            receipt: 0,
+            total: 89.5,
+          },
+        }),
+      ]),
+    },
+  });
+  expect(
+    await screen.findByText("Does not fit: amounts do not agree · Difference 15.00"),
+  ).toBeVisible();
+  expect(screen.getByText("Needs a person: score too low")).toBeVisible();
+  expect(screen.queryByText(/not met/)).not.toBeInTheDocument();
+  expect(screen.getByText("Score 89.5")).toBeVisible();
+  await user.click(screen.getAllByRole("button", { name: /Show details/ })[1]!);
+  expect(screen.getByText("Score 89.5 of 100")).toBeVisible();
+});
