@@ -59,3 +59,14 @@ export function Select(props: FieldProps & Omit<ComponentProps<"select">, "id">)
     </Frame>
   );
 }
+
+export function TextArea(props: FieldProps & Omit<ComponentProps<"textarea">, "id">) {
+  const { label, error, hint, className, ...rest } = props;
+  const id = useId();
+  const shared = fieldProps(id, { error, hint });
+  return (
+    <Frame {...{ id, label, error, hint, className }}>
+      <textarea rows={3} {...rest} {...shared} className={cx(shared.className, "py-2")} />
+    </Frame>
+  );
+}

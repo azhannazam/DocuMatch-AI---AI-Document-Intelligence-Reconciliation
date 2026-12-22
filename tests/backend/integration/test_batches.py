@@ -49,6 +49,7 @@ def test_create_and_read(env: Env) -> None:
         "closed_at": None,
         "date_order": None,
         "document_count": 0,
+        "open_exceptions": 0,
     }
     assert env.viewer.get("/batches/1").json() == batch | {
         "created_at": created_at,
@@ -130,13 +131,15 @@ def test_lifecycle(env: Env) -> None:
     ]
 
 
-def test_uploads_need_an_open_or_processing_batch(env: Env) -> None:
+def test_uploads_are_allowed_in_every_status_but_closed(env: Env) -> None:
+    """Phase 3 contract, section 6: also after matching, which makes the batch READY_FOR_REVIEW."""
     batch = new_batch(env.reviewer)
     set_status(env, batch, "READY_FOR_REVIEW")
-    response = upload(env.reviewer, batch, ("a.pdf", pdf()))
-    assert_error(response, 409, "INVALID_STATE_TRANSITION")
-    set_status(env, batch, "PROCESSING")
     assert upload(env.reviewer, batch, ("a.pdf", pdf())).status_code == 202
+    set_status(env, batch, "PROCESSING")
+    assert upload(env.reviewer, batch, ("b.pdf", pdf(width=300))).status_code == 202
+    set_status(env, batch, "CLOSED")
+    assert_error(upload(env.reviewer, batch, ("c.pdf", pdf(width=400))), 409, "BATCH_CLOSED")
 
 
 def test_date_order(env: Env) -> None:

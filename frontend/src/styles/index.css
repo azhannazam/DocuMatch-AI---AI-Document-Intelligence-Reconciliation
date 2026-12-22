@@ -51,9 +51,9 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --toast-gap: 1.5rem;
 }
-/* Messages must not cover the buttons of the review page. */
+/* Messages must not cover the buttons at the bottom of a page; --bottom-bar is their measured height. */
 :root:has([data-review-bar]) {
-  --toast-gap: 5rem;
+  --toast-gap: calc(var(--bottom-bar, 4rem) + 1rem);
 }
 
 /* Phones: larger type, and room for the tab bar and the sticky action bar. */
@@ -68,10 +68,6 @@
     --text-base: 1rem;
     --text-base--line-height: 1.5rem;
     --tabbar: 3.5rem;
-    --toast-gap: 4.75rem;
-  }
-  :root:has([data-review-bar]) {
-    --toast-gap: 7.5rem;
   }
   main {
     padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 1.5rem);
@@ -80,7 +76,7 @@
     padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 6rem);
   }
   main:has([data-review-bar]) {
-    padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + 9rem);
+    padding-bottom: calc(var(--tabbar) + var(--safe-bottom) + var(--bottom-bar, 7.5rem) + 1.5rem);
   }
 }
 

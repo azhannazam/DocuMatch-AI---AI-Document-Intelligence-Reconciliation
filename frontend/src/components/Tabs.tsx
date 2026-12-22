@@ -7,11 +7,14 @@ type TabsProps<K extends string> = {
   tabs: { key: K; label: string; badge?: ReactNode }[];
   active: K;
   onChange: (key: K) => void;
+  /** Many tabs: they keep their width and the row scrolls sideways on small screens. */
+  scrollable?: boolean;
   children: ReactNode;
 };
 
 /** Tabs above one panel. Arrow keys move between them. */
-export function Tabs<K extends string>({ label, tabs, active, onChange, children }: TabsProps<K>) {
+export function Tabs<K extends string>(props: TabsProps<K>) {
+  const { label, tabs, active, onChange, scrollable = false, children } = props;
   const id = useId();
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -26,12 +29,24 @@ export function Tabs<K extends string>({ label, tabs, active, onChange, children
     if (!next) return;
     event.preventDefault();
     onChange(next.key);
-    document.getElementById(`${id}-${next.key}`)?.focus();
+    const tab = document.getElementById(`${id}-${next.key}`);
+    tab?.focus();
+    tab?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <div role="tablist" aria-label={label} className="flex border-b border-line">
+      <div
+        role="tablist"
+        aria-label={label}
+        className={cx(
+          "flex",
+          // Inside a scrolling row the line is drawn as a shadow, which is not cut off.
+          scrollable
+            ? "overflow-x-auto overscroll-x-contain shadow-[inset_0_-1px_0_var(--color-line)]"
+            : "border-b border-line",
+        )}
+      >
         {tabs.map((tab) => (
           <button
             key={tab.key}
@@ -44,7 +59,10 @@ export function Tabs<K extends string>({ label, tabs, active, onChange, children
             onClick={() => onChange(tab.key)}
             onKeyDown={onKeyDown}
             className={cx(
-              "-mb-px flex min-h-11 items-center justify-center gap-2 border-b-2 px-4 focus-visible:-outline-offset-2 max-md:flex-1 max-md:px-2",
+              "flex min-h-11 items-center justify-center gap-2 border-b-2 px-4 focus-visible:-outline-offset-2",
+              scrollable
+                ? "shrink-0 whitespace-nowrap max-md:px-3"
+                : "-mb-px max-md:flex-1 max-md:px-2",
               tab.key === active
                 ? "border-accent font-semibold text-accent"
                 : "border-transparent hover:border-line-strong",

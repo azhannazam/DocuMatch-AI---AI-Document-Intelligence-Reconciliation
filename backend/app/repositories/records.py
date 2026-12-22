@@ -1,6 +1,7 @@
 """Pages, model runs and the business data of documents."""
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
+from dataclasses import dataclass
 from typing import Any, cast
 
 from sqlalchemy import Select, delete, func, insert, or_, select, update
@@ -188,6 +189,7 @@ def last_line_no(session: Session, document_id: int) -> int:
 
 
 def delete_transactions(session: Session, transaction_ids: Sequence[int]) -> None:
+    """Twin links to these rows must have been removed first."""
     session.execute(
         delete(FieldValue).where(
             FieldValue.entity_type == EntityKind.BANK_TRANSACTION,
@@ -228,9 +230,36 @@ def corrected_transactions_of(session: Session, document_id: int) -> list[BankTr
 # --- Lists. Every order ends with a unique column, so that pages never overlap. ---
 
 
+@dataclass(frozen=True, slots=True)
+class RecordFilter:
+    """Amounts in minor units, dates as ISO text, both inclusive."""
+
+    search: str = ""
+    statuses: Collection[str] = ()
+    amount_min: int | None = None
+    amount_max: int | None = None
+    date_from: str | None = None
+    date_to: str | None = None
+
+
+def _filtered(query: Select[Any], wanted: RecordFilter, status: Any, amount: Any, day: Any) -> Any:
+    if wanted.statuses:
+        query = query.where(status.in_(wanted.statuses))
+    if wanted.amount_min is not None:
+        query = query.where(amount >= wanted.amount_min)
+    if wanted.amount_max is not None:
+        query = query.where(amount <= wanted.amount_max)
+    if wanted.date_from is not None:
+        query = query.where(day >= wanted.date_from)
+    if wanted.date_to is not None:
+        query = query.where(day <= wanted.date_to)
+    return query
+
+
 def invoice_page(
-    session: Session, batch_id: int, paging: PageRequest, search: str
+    session: Session, batch_id: int, paging: PageRequest, wanted: RecordFilter
 ) -> tuple[list[Invoice], int]:
+    search = wanted.search
     query = (
         select(Invoice)
         .join(Invoice.document)
@@ -245,12 +274,16 @@ def invoice_page(
                 Invoice.supplier_name.icontains(search, autoescape=True),
             )
         )
+    query = _filtered(
+        query, wanted, Invoice.reconciliation_status, Invoice.total_minor, Invoice.invoice_date
+    )
     return fetch_page(session, query, paging)
 
 
 def receipt_page(
-    session: Session, batch_id: int, paging: PageRequest, search: str
+    session: Session, batch_id: int, paging: PageRequest, wanted: RecordFilter
 ) -> tuple[list[Receipt], int]:
+    search = wanted.search
     query = (
         select(Receipt)
         .join(Receipt.document)
@@ -265,6 +298,9 @@ def receipt_page(
                 Receipt.payee_name.icontains(search, autoescape=True),
             )
         )
+    query = _filtered(
+        query, wanted, Receipt.reconciliation_status, Receipt.amount_minor, Receipt.payment_date
+    )
     return fetch_page(session, query, paging)
 
 
@@ -279,10 +315,13 @@ def batch_transaction_page(
     session: Session,
     batch_id: int,
     paging: PageRequest,
-    search: str,
+    wanted: RecordFilter,
     direction: Direction | None,
     source_type: TransactionSource | None,
+    *,
+    include_twins: bool = False,
 ) -> tuple[list[BankTransaction], int]:
+    search = wanted.search
     query = (
         select(BankTransaction)
         .join(BankTransaction.document)
@@ -299,6 +338,16 @@ def batch_transaction_page(
             or_(
                 BankTransaction.description.icontains(search, autoescape=True),
                 BankTransaction.reference.icontains(search, autoescape=True),
+                BankTransaction.counterparty_name.icontains(search, autoescape=True),
             )
         )
+    if not include_twins:
+        query = query.where(BankTransaction.cross_source_twin_id.is_(None))
+    query = _filtered(
+        query,
+        wanted,
+        BankTransaction.reconciliation_status,
+        BankTransaction.amount_minor,
+        BankTransaction.txn_date,
+    )
     return fetch_page(session, query, paging)

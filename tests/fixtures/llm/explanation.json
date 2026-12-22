@@ -1,0 +1,4 @@
+{
+  "preferred": "A",
+  "explanation": "Candidate A fits better as it is a payment with a reference matching the invoice number, while B is an invoice followed by a payment, which is less likely."
+}

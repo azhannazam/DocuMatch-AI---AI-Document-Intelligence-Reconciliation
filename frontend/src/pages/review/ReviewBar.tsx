@@ -1,5 +1,6 @@
 import { Button } from "../../components/Button";
 import { ErrorBanner } from "../../components/ErrorBanner";
+import { useBottomBar } from "../../lib/useBottomBar";
 
 type ReviewBarProps = {
   problem: string | null;
@@ -16,10 +17,12 @@ type ReviewBarProps = {
 /** Stays in view at the bottom, above the tab bar on phones. */
 export function ReviewBar(props: ReviewBarProps) {
   const { problem, blocker, dirty, verified, hasFields, busy, onSave, onVerify } = props;
+  const ref = useBottomBar<HTMLDivElement>();
   if (verified && !hasFields) return null;
   const reason = verified ? (dirty ? "Saving returns this document to review." : null) : blocker;
   return (
     <div
+      ref={ref}
       data-review-bar
       className="z-20 flex flex-col gap-2 border-t border-line bg-surface px-4 py-2.5 max-md:fixed max-md:inset-x-0 max-md:bottom-[calc(var(--tabbar)+var(--safe-bottom))] md:sticky md:bottom-0 md:-mx-8 md:px-8"
     >

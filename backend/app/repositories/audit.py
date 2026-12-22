@@ -3,7 +3,7 @@ from collections.abc import Iterator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import AuditEntry, Batch, Document
+from app.models import AuditEntry, Batch, Document, ExceptionRecord, MatchGroup, MatchingRun
 
 
 def last_hash(session: Session) -> str | None:
@@ -16,11 +16,20 @@ def iterate(session: Session) -> Iterator[AuditEntry]:
     )
 
 
-def next_entity_id(session: Session, model: type[Batch] | type[Document], entity_type: str) -> int:
+def next_entity_id(
+    session: Session,
+    model: type[Batch]
+    | type[Document]
+    | type[MatchGroup]
+    | type[ExceptionRecord]
+    | type[MatchingRun],
+    entity_type: str,
+) -> int:
     """An id never used before, even by a deleted row.
 
     SQLite reuses the highest rowid after a delete. A new batch could then inherit the audit
-    history and file path of a deleted one. Call inside a write transaction.
+    history and file path of a deleted one, and a reviewer who approves a match that was just
+    replaced would approve another one. Call inside a write transaction.
     """
     highest_row = session.scalar(select(func.max(model.id))) or 0
     highest_audited = (

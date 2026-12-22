@@ -176,8 +176,10 @@ def test_clearing_and_verifying(env: Env, invoice: dict[str, Any]) -> None:
     assert verified["status"] == "VERIFIED"
     assert verified["verified_by"] == {"id": 2, "display_name": "Reviewer User"}
     assert verified["verified_at"].endswith("Z")
-    entry = audit_entries(env.services.db)[-1]
-    assert (entry.action, entry.actor_user_id) == ("DOCUMENT_VERIFIED", 2)
+    entry = next(
+        item for item in audit_entries(env.services.db) if item.action == "DOCUMENT_VERIFIED"
+    )
+    assert entry.actor_user_id == 2
     assert '"prompt_version":"invoice-v1"' in str(entry.metadata_json)
     again = verify(env.reviewer, verified["version"])
     assert "already" in assert_error(again, 409, "INVALID_STATE_TRANSITION")["message"]

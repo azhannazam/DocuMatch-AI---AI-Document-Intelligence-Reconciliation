@@ -5,6 +5,7 @@ from app.api.deps import (
     SESSION_COOKIE,
     AdminUser,
     Paging,
+    Records,
     ReviewerUser,
     RowId,
     Search,
@@ -13,7 +14,7 @@ from app.api.deps import (
 )
 from app.api.event_stream import HEARTBEAT_SECONDS, EventStream
 from app.models import BatchStatus, Direction, TransactionSource
-from app.schemas.batch import BatchCreate, BatchDetail, BatchOut, BatchUpdate
+from app.schemas.batch import BatchClose, BatchCreate, BatchDetail, BatchOut, BatchUpdate
 from app.schemas.common import Page
 from app.schemas.document import BatchTransactionOut, InvoiceOut, ReceiptOut
 
@@ -49,8 +50,13 @@ def update_batch(
 
 
 @router.post("/{batch_id}/close")
-def close_batch(services: Services, current: ReviewerUser, batch_id: RowId) -> BatchOut:
-    return services.batches.close_batch(current.actor, batch_id)
+def close_batch(
+    services: Services, current: ReviewerUser, batch_id: RowId, body: BatchClose | None = None
+) -> BatchOut:
+    acknowledged = body.acknowledge_open_exceptions if body else False
+    return services.batches.close_batch(
+        current.actor, batch_id, acknowledge_open_exceptions=acknowledged
+    )
 
 
 @router.post("/{batch_id}/reopen")
@@ -65,16 +71,16 @@ def delete_batch(services: Services, current: AdminUser, batch_id: RowId) -> Non
 
 @router.get("/{batch_id}/invoices")
 def list_invoices(
-    services: Services, _: ViewerUser, batch_id: RowId, paging: Paging, q: Search
+    services: Services, _: ViewerUser, batch_id: RowId, paging: Paging, wanted: Records
 ) -> Page[InvoiceOut]:
-    return services.records.invoices(batch_id, paging, q)
+    return services.records.invoices(batch_id, paging, wanted)
 
 
 @router.get("/{batch_id}/receipts")
 def list_receipts(
-    services: Services, _: ViewerUser, batch_id: RowId, paging: Paging, q: Search
+    services: Services, _: ViewerUser, batch_id: RowId, paging: Paging, wanted: Records
 ) -> Page[ReceiptOut]:
-    return services.records.receipts(batch_id, paging, q)
+    return services.records.receipts(batch_id, paging, wanted)
 
 
 @router.get("/{batch_id}/transactions")
@@ -83,11 +89,14 @@ def list_transactions(
     _: ViewerUser,
     batch_id: RowId,
     paging: Paging,
-    q: Search,
+    wanted: Records,
     direction: Direction | None = None,
     source_type: TransactionSource | None = None,
+    include_twins: bool = False,
 ) -> Page[BatchTransactionOut]:
-    return services.records.transactions(batch_id, paging, q, direction, source_type)
+    return services.records.transactions(
+        batch_id, paging, wanted, direction, source_type, include_twins=include_twins
+    )
 
 
 @router.get(

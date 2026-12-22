@@ -51,6 +51,7 @@ class BatchOut(BaseModel):
     closed_at: str | None
     date_order: DateOrder | None
     document_count: int
+    open_exceptions: int
 
 
 class DocumentCounts(BaseModel):
@@ -61,3 +62,7 @@ class DocumentCounts(BaseModel):
 
 class BatchDetail(BatchOut):
     documents: DocumentCounts
+
+
+class BatchClose(RequestModel):
+    acknowledge_open_exceptions: bool = False

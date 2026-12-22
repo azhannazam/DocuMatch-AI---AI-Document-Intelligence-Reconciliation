@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Match explanation, schema version 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "preferred",
+    "explanation"
+  ],
+  "properties": {
+    "preferred": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "A",
+        "B",
+        "C",
+        null
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "maxLength": 1200
+    }
+  }
+}

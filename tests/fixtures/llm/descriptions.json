@@ -1,0 +1,31 @@
+{
+  "lines": [
+    {
+      "line": 1,
+      "counterparty": "CITY PARKING",
+      "references": []
+    },
+    {
+      "line": 2,
+      "counterparty": "ORCHARD OFFICE FURNITURE",
+      "references": [
+        "INVOICE OF-2209"
+      ]
+    },
+    {
+      "line": 3,
+      "counterparty": null,
+      "references": []
+    },
+    {
+      "line": 4,
+      "counterparty": null,
+      "references": []
+    },
+    {
+      "line": 5,
+      "counterparty": "QUICKPRINT STUDIO",
+      "references": []
+    }
+  ]
+}

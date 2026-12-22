@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any
@@ -39,12 +39,34 @@ class Action(StrEnum):
     EXTRACTION_FAILED = "EXTRACTION_FAILED"
     FIELD_CORRECTED = "FIELD_CORRECTED"
     MAPPING_CONFIRMED = "MAPPING_CONFIRMED"
+    SETTINGS_CHANGED = "SETTINGS_CHANGED"
+    MATCHING_RUN_STARTED = "MATCHING_RUN_STARTED"
+    MATCHING_RUN_COMPLETED = "MATCHING_RUN_COMPLETED"
+    VALIDATION_RUN_STARTED = "VALIDATION_RUN_STARTED"
+    VALIDATION_RUN_COMPLETED = "VALIDATION_RUN_COMPLETED"
+    # What the model read in bank descriptions, and its explanation of a suggestion.
+    DESCRIPTIONS_READ = "DESCRIPTIONS_READ"
+    MATCH_EXPLAINED = "MATCH_EXPLAINED"
+    MATCH_CREATED = "MATCH_CREATED"
+    MATCH_APPROVED = "MATCH_APPROVED"
+    MATCH_REJECTED = "MATCH_REJECTED"
+    MATCH_REMOVED = "MATCH_REMOVED"
+    EXCEPTION_RAISED = "EXCEPTION_RAISED"
+    EXCEPTION_APPROVED = "EXCEPTION_APPROVED"
+    EXCEPTION_REJECTED = "EXCEPTION_REJECTED"
+    EXCEPTION_RESOLVED = "EXCEPTION_RESOLVED"
+    EXCEPTION_REOPENED = "EXCEPTION_REOPENED"
 
 
 class EntityType(StrEnum):
     USER = "user"
     BATCH = "batch"
     DOCUMENT = "document"
+    SETTINGS = "settings"
+    JOB = "job"
+    MATCHING_RUN = "matching_run"
+    MATCH = "match_group"
+    EXCEPTION = "exception"
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,12 +118,26 @@ def _hash(entry: AuditEntry) -> str:
     return hashlib.sha256(_canonical_json(payload).encode()).hexdigest()
 
 
+@dataclass(frozen=True, slots=True)
+class Entry:
+    """An entry for ``record_many``. The arguments are those of ``record``."""
+
+    actor: Actor
+    action: Action
+    entity_type: EntityType
+    entity_id: int | None
+    batch_id: int | None = None
+    before: JsonObject | None = None
+    after: JsonObject | None = None
+    metadata: JsonObject | None = None
+
+
 def record(
     session: Session,
     actor: Actor,
     action: Action,
     entity_type: EntityType,
-    entity_id: int,
+    entity_id: int | None,
     *,
     batch_id: int | None = None,
     before: JsonObject | None = None,
@@ -111,23 +147,37 @@ def record(
     """Append an entry. ``session`` must come from ``Database.write`` and carry the business
     change, so that both commit together and no other writer can extend the same entry.
     """
-    request_id = request_id_var.get()
-    context = {**({"request_id": request_id} if request_id else {}), **(metadata or {})}
-    entry = AuditEntry(
-        occurred_at=utc_now(),
-        actor_type=actor.type.value,
-        actor_user_id=actor.user_id,
-        action=action.value,
-        entity_type=entity_type.value,
-        entity_id=entity_id,
-        batch_id=batch_id,
-        before_json=_to_text(before),
-        after_json=_to_text(after),
-        metadata_json=_to_text(context or None),
-        prev_hash=repository.last_hash(session) or GENESIS_HASH,
+    record_many(
+        session, [Entry(actor, action, entity_type, entity_id, batch_id, before, after, metadata)]
     )
-    entry.entry_hash = _hash(entry)
-    session.add(entry)
+
+
+def record_many(session: Session, entries: Sequence[Entry]) -> None:
+    """Append entries in this order. A matching run can raise thousands of exceptions at once."""
+    if not entries:
+        return
+    request_id = request_id_var.get()
+    now = utc_now()
+    previous = repository.last_hash(session) or GENESIS_HASH
+    rows = []
+    for item in entries:
+        context = {**({"request_id": request_id} if request_id else {}), **(item.metadata or {})}
+        entry = AuditEntry(
+            occurred_at=now,
+            actor_type=item.actor.type.value,
+            actor_user_id=item.actor.user_id,
+            action=item.action.value,
+            entity_type=item.entity_type.value,
+            entity_id=item.entity_id,
+            batch_id=item.batch_id,
+            before_json=_to_text(item.before),
+            after_json=_to_text(item.after),
+            metadata_json=_to_text(context or None),
+            prev_hash=previous,
+        )
+        entry.entry_hash = previous = _hash(entry)
+        rows.append(entry)
+    session.add_all(rows)
     session.flush()
 
 

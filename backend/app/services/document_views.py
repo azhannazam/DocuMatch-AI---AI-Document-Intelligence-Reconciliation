@@ -3,6 +3,7 @@
 import json
 from collections.abc import Collection
 
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -14,6 +15,8 @@ from app.models import (
     DocType,
     DocTypeSource,
     Document,
+    ExceptionRecord,
+    ExceptionStatus,
     FieldValue,
     Invoice,
     Job,
@@ -37,10 +40,15 @@ from app.schemas.document import (
     SkippedRowOut,
     TransactionOut,
 )
-from app.services import review_notes
+from app.schemas.exceptions import ExceptionRow
+from app.services import findings, match_records, review_notes
+from app.services.exception_views import exception_rows
 from app.services.job_queue import to_ref
 from app.services.record_fields import RECORD_TYPES
 from app.services.review_notes import ReviewNotes
+
+# Shown with a document; the exceptions page has all of them.
+_MAX_EXCEPTIONS = 100
 
 
 def optional_amount(minor: int | None) -> str | None:
@@ -64,6 +72,7 @@ def document_out(document: Document, job: Job | None) -> DocumentOut:
         uploaded_at=document.uploaded_at,
         version=document.version,
         job=to_ref(job) if job else None,
+        overall_confidence=document.overall_confidence,
     )
 
 
@@ -114,7 +123,35 @@ def document_detail(session: Session, document: Document) -> DocumentDetail:
         timings=json.loads(document.timings_json or "{}"),
         verified_by=UserRef.model_validate(verifier) if verifier else None,
         verified_at=document.verified_at,
+        open_exceptions=_open_exceptions(session, document),
+        is_in_approved_match=match_records.has_approved_records(
+            session, document.batch_id, [document.id]
+        ),
     )
+
+
+def _open_exceptions(session: Session, document: Document) -> list[ExceptionRow]:
+    """About the document or one of its records, as subject or as related record."""
+    subjects = findings.document_subjects([document.id], with_documents=True)
+    conditions = [
+        or_(
+            (ExceptionRecord.entity_type == kind) & ExceptionRecord.entity_id.in_(ids),
+            (ExceptionRecord.related_entity_type == kind)
+            & ExceptionRecord.related_entity_id.in_(ids),
+        )
+        for kind, ids in subjects.items()
+    ]
+    query = (
+        select(ExceptionRecord)
+        .where(
+            ExceptionRecord.batch_id == document.batch_id,
+            ExceptionRecord.status == ExceptionStatus.OPEN,
+            or_(*conditions),
+        )
+        .order_by(ExceptionRecord.id.desc())
+        .limit(_MAX_EXCEPTIONS)
+    )
+    return exception_rows(session, list(session.scalars(query)))
 
 
 def _record(

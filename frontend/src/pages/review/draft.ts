@@ -222,8 +222,15 @@ export function attention(
   if (field.is_critical && field.is_grounded === false) {
     return "This value does not appear in the document’s text. Compare it with the page.";
   }
+  if (isUncertain(field)) {
+    return "The reading of this value is uncertain. Compare it with the page.";
+  }
   return null;
 }
+
+/** Below 0.6 for any field, below 0.8 for the ones matching depends on. */
+export const isUncertain = ({ confidence, is_critical }: Field): boolean =>
+  confidence !== null && (confidence < 0.6 || (is_critical && confidence < 0.8));
 
 /** Why the document cannot be marked as verified yet, or null when it can. */
 export function verifyBlocker(document: DocumentDetail, draft: Draft | null): string | null {

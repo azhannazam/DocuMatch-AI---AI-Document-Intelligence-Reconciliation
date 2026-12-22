@@ -24,9 +24,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext value={show}>
       {children}
+      {/* On phones at the top, under the header: buttons at the bottom of a page stay free. */}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--tabbar)+var(--safe-bottom)+var(--toast-gap))] z-50 flex flex-col items-center gap-2 md:right-6 md:left-auto md:items-end"
+        className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--tabbar)+var(--safe-bottom)+var(--toast-gap))] z-50 flex flex-col items-center gap-2 max-md:top-[calc(env(safe-area-inset-top,0px)+3.75rem)] max-md:bottom-auto md:right-6 md:left-auto md:items-end"
       >
         {toasts.map(({ id, kind, message }) => {
           const Icon = kind === "error" ? CircleAlert : CircleCheck;

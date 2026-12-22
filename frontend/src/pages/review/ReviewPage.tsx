@@ -5,6 +5,7 @@ import { useChangeDocument, type DocumentChange } from "../../api/hooks";
 import type { DocType, DocumentDetail, Field } from "../../api/types";
 import { Button } from "../../components/Button";
 import { buttonClass } from "../../components/buttonStyles";
+import { ConfidenceBadge } from "../../components/ConfidenceBadge";
 import { cx } from "../../components/cx";
 import { DocumentGate } from "../../components/DocumentGate";
 import { opensInBrowser } from "../../components/documentColumns";
@@ -37,13 +38,20 @@ import {
   verifyBlocker,
   type Draft,
 } from "./draft";
-import { AiTag, FieldEditor, fieldInputId } from "./FieldEditor";
+import { FieldEditor, fieldInputId } from "./FieldEditor";
+import { AiTag } from "../../components/AiTag";
 import { LineItems } from "./LineItems";
 import { OriginalImage, OriginalNote } from "./OriginalFile";
 import { PageViewer } from "./PageViewer";
 import { ReviewBar } from "./ReviewBar";
 import { ChangeTypeDialog, ManualDialog, ReprocessDialog } from "./ReviewDialogs";
-import { Issues, SelectedField, VerifiedNote } from "./ReviewNotes";
+import {
+  ApprovedMatchNote,
+  Issues,
+  OpenExceptions,
+  SelectedField,
+  VerifiedNote,
+} from "./ReviewNotes";
 import { FailurePanel, MappingPanel, ProcessingPanel, UnknownTypePanel } from "./StatePanels";
 import { StatementSection } from "./StatementSection";
 import { TechnicalPanel } from "./TechnicalPanel";
@@ -53,6 +61,22 @@ export function ReviewPage() {
 }
 
 type Busy = "save" | "verify" | "other" | null;
+
+/** Values the server refuses to change while the document is in an approved match. */
+const matchingFields = new Set([
+  "invoice_number",
+  "supplier_name",
+  "invoice_date",
+  "due_date",
+  "currency",
+  "subtotal",
+  "tax",
+  "total",
+  "receipt_number",
+  "payee_name",
+  "payment_date",
+  "amount",
+]);
 
 /** After the next paint, because a field on a phone exists only while its tab is shown. */
 const focusField = (name: string) =>
@@ -110,6 +134,8 @@ function Review({ latest }: { latest: DocumentDetail }) {
   const showsOriginal = byHand && !hasImage && document.mime_type.startsWith("image/");
   const hasViewer = hasImage || showsOriginal;
   const readOnly = !can.change || busy !== null;
+  // Values that matter for matching are refused while the document is in an approved match.
+  const locked = latest.is_in_approved_match;
   const showsBar = can.change && finished && !askType;
 
   const edit = (part: Partial<Pick<Draft, "fields" | "lines">>) => {
@@ -258,6 +284,7 @@ function Review({ latest }: { latest: DocumentDetail }) {
   const data = (
     <div className="flex min-w-0 flex-col gap-5">
       {document.issues.length > 0 && !running && <Issues issues={document.issues} />}
+      <OpenExceptions document={latest} />
       {running && <ProcessingPanel {...panelProps} />}
       {status === "FAILED" && <FailurePanel {...panelProps} />}
       {status === "MAPPING_REQUIRED" && <MappingPanel {...panelProps} />}
@@ -301,7 +328,7 @@ function Review({ latest }: { latest: DocumentDetail }) {
                 byHand={byHand}
                 warning={warningOf(field)}
                 error={errors[field.name]}
-                readOnly={readOnly}
+                readOnly={readOnly || (locked && matchingFields.has(field.name))}
                 selected={field.name === selected}
                 onSelect={() => select(field.name)}
                 onChange={(value) => editField(field.name, value)}
@@ -354,8 +381,10 @@ function Review({ latest }: { latest: DocumentDetail }) {
         <ExternalLink aria-hidden className="size-4" />
         Original file
       </a>
-      {can.change && !running && <Button onClick={() => setDialog("type")}>Change type</Button>}
-      {can.change && !running && status !== "FAILED" && (
+      {can.change && !running && !locked && (
+        <Button onClick={() => setDialog("type")}>Change type</Button>
+      )}
+      {can.change && !running && !locked && status !== "FAILED" && (
         <Button onClick={() => setDialog("reprocess")}>Process again</Button>
       )}
     </>
@@ -370,11 +399,13 @@ function Review({ latest }: { latest: DocumentDetail }) {
           <>
             <DocStatusChip status={status} />
             <span className="text-muted">{docType[type]}</span>
+            <ConfidenceBadge value={document.overall_confidence} subject="Reading confidence" />
           </>
         }
         actions={isDesktop && actions}
       />
       {latest.batch.status === "CLOSED" && <Notice>This batch is closed and read-only.</Notice>}
+      {locked && can.change && <ApprovedMatchNote document={latest} />}
       {verified && <VerifiedNote document={document} canChange={can.change} />}
       {outdated && draft && (
         <ConflictBanner

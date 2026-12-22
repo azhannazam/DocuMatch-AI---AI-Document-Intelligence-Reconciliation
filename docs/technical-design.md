@@ -151,12 +151,78 @@ keyboard focus returns to the start of the page.
 **Known limit of the audit chain:** it detects changed or removed entries, except removal of the newest ones. That
 needs a copy of the latest hash kept elsewhere; to be decided in Phase 4.
 
+## Phase 3 decisions
+
+The agreement between the parts is [phase-3-contract.md](phase-3-contract.md).
+
+**D34 – Doubt makes a suggestion.** A wrong automatic match is the worst error the app can make; a missed one costs a click.
+Beyond the spec's gates, score and margin, a match is automatic only if no other invoice fits the same payment about as well
+(the spec looks only at the invoice's other payments), both documents are checked, it is one payment for one invoice, and the
+description names neither another supplier nor another invoice. Ambiguity is judged before any payment is assigned. A
+reviewer sees each of these conditions next to the four gates.
+
+**D35 – Identifiers must stand on their own.** An invoice number counts only when it is not part of a longer number or word.
+Numbers of only digits must keep their digit groups, never count as dates, account, card or order numbers, and if shorter
+than six digits only after "invoice", "inv", "bill" or "#". Independent testing showed that the spec's substring rule let a
+date or an account number decide an automatic match.
+
+**D36 – Names.** RapidFuzz's `token_set_ratio` gives 100 when one name is part of the other, so "Acme" would equal "ACME
+LOGISTICS". Such a name scores at most 75, and payment services in front of a name (PayPal, Wise) are skipped.
+The letters of a reference joined to its number ("BRAVO TOOLS BT-77702") are not more of a name, unless the supplier's
+own name has digits ("3M"); so a short company code joined to a number ("ACME HK-123"), or another supplier of the batch
+whose name has digits ("Acme 2GO"), is not seen as a longer name either. An automatic match still needs the invoice
+number in the payment text and an equal amount.
+Known limit: only words *after* the name are capped. "GLOBAL ACME TRADING" still scores 100 against "Acme Trading"; when
+the other company is not in the batch and the invoice number and amount also agree, the match can be automatic. If the
+longer name is a supplier in the batch, the match is only suggested.
+
+**D37 – The model's reading of a bank description helps to find candidates, never to automate.** Whether a match is
+automatic is judged on the score without it (principle 1). Its explanation of a suggestion is shown, labelled as AI.
+
+**D38 – At most 100 payments are compared with one invoice**, and payments far off in amount that name nothing are left out.
+When more fit, none of them becomes automatic. This keeps matching of 200 invoices against 5,000 payments near one second.
+
+**D39 – Decisions are kept; system results are worked out again.** A matching run compares its result with what is stored:
+an unchanged match keeps its row and id, the rest is removed or created, and the audit log records only differences.
+Approved and rejected matches are inputs. A stored plan is used only if nothing changed while it was computed.
+
+**D40 – Matched documents are protected.** A record in an approved match cannot be corrected, processed again or deleted;
+the reviewer unmatches first. Automatic and suggested matches of a changed record are removed and the batch is marked out of
+date. Processing a document again therefore also forgets rejections of its records; the audit log keeps them.
+
+**D41 – Exceptions keep their decision until the facts change.** An exception is identified across runs by a key built from
+document ids, which are never reused. A decided exception opens again only when its evidence changes, such as a corrected
+amount; one that no longer applies is resolved by the system.
+
+**D42 – Several payments or invoices are only suggested.** Payments that name the same invoice form one group; a payment
+covering several invoices of one supplier is found by a bounded search (spec 9.6.5).
+
+**D43 – A short payment stays partly paid.** A reviewer can approve 729.00 against an invoice of 744.00 with a reason, but the
+invoice shows 15.00 still open, as spec 9.6.7 defines. There is no "write off the difference" in v1.
+
+**D44 – Manual matches stay in one currency** and are one-to-one, one-to-many or many-to-one. Amounts are never converted
+(Q3), so a cross-currency match could not show what is paid.
+
+**D45 – A listing line missing from the bank statement can only be suggested** when a statement covers its date: the
+listing may record a payment that never left the bank (Q2, Q4).
+
+**D46 – Uploads are allowed until a batch is closed**, also when it is ready for review. Results are then marked out of
+date until matching runs again. Closing a batch with open exceptions needs a confirmation, which is audited.
+
+**D47 – Confidence** follows spec 9.4.5 and adds to the Phase 2 review rule: a document needs review when either says so.
+Documents read before Phase 3 have no confidence until they are processed again. On the synthetic demo set (run of
+2026-12-22, `scripts/try_sample_data.py`) all 197 values were correct, and their confidence ranged from 0.90 to 1.00, so
+none fell below the 0.80 review threshold. That set says nothing about how confidence behaves on wrong values.
+
+**D48 – No embedding model for near-duplicates.** DUP-4 uses character 5-gram Jaccard similarity, which the spec allows;
+sentence-transformers would add a large download for little gain. Two recurring invoices with different numbers and
+different dates or totals are not reported as near-duplicates.
+
 ## Deferred items
 
 | Item | Phase | Reason |
 |---|---|---|
-| `GET/PUT /settings` | 3 | Defaults are seeded now; nothing reads them until matching exists |
-| Batch summary, open-exception counts | 3 | The tables do not exist yet. The UI does not show placeholder numbers |
+| Excel and PDF export | 4 | Per the roadmap |
 | Audit page, chain verification endpoint | 4 | Per the roadmap |
 | Docker verification and CI image build | 5 | Docker files exist but are untested |
 
@@ -166,14 +232,14 @@ Spec section 18 defaults are in force until the project owner says otherwise.
 
 | ID | Default in use | Affects |
 |---|---|---|
-| Q1 | Accounts payable only: bank debits against supplier invoices | Phase 3 |
+| Q1 | Accounts payable only: bank debits against supplier invoices | **Now** |
 | Q2 | The Excel listing is a second view of the same payments | Phases 2–3 |
 | Q3 | One currency per batch, fixed at creation, never converted | **Now**: currency cannot be edited |
-| Q4 | A receipt alone does not prove payment | Phase 3 |
+| Q4 | A receipt alone does not prove payment | **Now** |
 | Q5, Q6 | Credit notes and multi-invoice PDFs go to review | **Now** |
 | Q7 | English, decimal point | **Now** |
 | Q8 | 16 GB RAM, no GPU. *This machine has a GPU, so extraction may be faster; to be measured* | Phase 2 |
 | Q9 | Several users, three roles | **Now** |
-| Q10, Q12 | Zero tolerance; auto-matches need no click | Phase 3 |
-| Q11 | The seven rules in spec 9.8 | Phase 3 |
+| Q10, Q12 | Zero tolerance; auto-matches need no click (both are settings) | **Now** |
+| Q11 | The seven rules in spec 9.8, each can be switched off | **Now** |
 | Q13 | MIT licence | **Now**. Confirm the copyright name in `LICENSE` |

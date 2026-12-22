@@ -4,7 +4,7 @@ DocuMatch AI reads invoices, receipts and bank statements, extracts structured d
 local LLM, reconciles invoices against payments with deterministic rules, and sends anything uncertain
 to a person. It runs entirely on one computer and is used from browsers on the same network.
 
-**Status:** Phase 2 (AI integration). Sections marked *planned* describe the target design, not existing code.
+**Status:** Phase 3 (intelligent processing). Sections marked *planned* describe the target design, not existing code.
 Progress is tracked in [development-progress.md](development-progress.md).
 
 ## System overview
@@ -21,7 +21,7 @@ flowchart TB
             api["API routers"] --> svc["Services"]
             svc --> audit["Audit writer"]
             worker["Job worker"] --> pipe["OCR and extraction"]
-            worker --> eng["Matching and validation<br/>(planned, Phase 3)"]
+            worker --> eng["Matching and validation<br/>(rules, no LLM decisions)"]
         end
 
         svc --> db[("SQLite, WAL<br/>data/app.db")]
@@ -52,7 +52,8 @@ address, there is no cross-origin traffic, and neither the backend nor Ollama is
 | Job worker | Runs queued work from the `jobs` table inside the backend process and recovers after a restart. | Phase 2 |
 | OCR and extraction | Text layer or OCR, then an LLM call constrained by a JSON Schema. Bank statements and spreadsheets are read by rules. | Phase 2 |
 | Live updates | Tells open pages, over server-sent events, which documents changed. | Phase 2 |
-| Matching and validation | Deterministic gates, scoring, duplicate and exception rules. | Planned, Phase 3 |
+| Matching and validation | Deterministic gates, scoring, duplicate, suspicious-payment and exception rules. Batch-level jobs. | Phase 3 |
+| Match assistant | The LLM reads unclear bank descriptions (a hint for finding candidates) and explains a suggestion. Never sets a status. | Phase 3 |
 | Evaluation harness | Measures the pipeline against synthetic ground truth. | Planned, Phase 4 |
 
 ## Backend layering
@@ -60,7 +61,7 @@ address, there is no cross-origin traffic, and neither the backend nor Ollama is
 ```
 api/ (routers)  →  services/ (business logic)  →  repositories/ (queries)  →  SQLite
                        ├─ pipelines/  (ocr, extraction, statement, tabular; no database access)
-                       ├─ engines/    (planned: matching, validation)
+                       ├─ engines/    (matching, twins, duplicates, suspicious, validation; pure, no database access)
                        └─ clients/    (ollama)
 ```
 
@@ -68,7 +69,7 @@ api/ (routers)  →  services/ (business logic)  →  repositories/ (queries)  �
 
 ```mermaid
 flowchart LR
-    U["1 Upload<br/>(Phase 1)"] --> X["2 AI extraction<br/>(Phase 2)"] --> M["3 Matching<br/>(planned)"] --> V["4 Validation<br/>(planned)"] --> D["5 Dashboard and export<br/>(planned)"]
+    U["1 Upload<br/>(Phase 1)"] --> X["2 AI extraction<br/>(Phase 2)"] --> M["3 Matching<br/>(Phase 3)"] --> V["4 Validation<br/>(Phase 3)"] --> D["5 Dashboard and export<br/>(summary in Phase 3,<br/>export in Phase 4)"]
     X -->|"missing, not found<br/>or does not add up"| H["Human review"]
     M -->|"ambiguous or a gate fails"| H
     V -->|"exceptions"| H
@@ -122,6 +123,31 @@ flowchart TB
 Money is stored as whole minor units (sen, cents) and never as a decimal fraction. If Ollama is unavailable, the job
 waits and tries again; the rest of the app keeps working.
 
+## Matching and validation, as built in Phase 3
+
+```mermaid
+flowchart TB
+    R["A person starts a matching run<br/>(or the batch's data changed)"] --> F["Facts: verified invoices, receipts,<br/>payments; earlier decisions"]
+    F --> H["Match assistant (LLM, optional):<br/>reads unclear bank descriptions"]
+    H --> G["Engines: twins, candidates per invoice,<br/>gates, score, allocation"]
+    F --> G
+    G --> P{"Every gate passed,<br/>score high, nothing doubtful?"}
+    P -->|"yes"| A["AUTO_MATCHED"]
+    P -->|"no"| S["SUGGESTED, with the failed checks<br/>and an AI explanation"]
+    S --> P2["A person approves or rejects<br/>(APPROVED / REJECTED)"]
+    G --> V["Validation: duplicates, amounts,<br/>missing items, suspicious payments"] --> X["Exceptions: a person resolves each with a note"]
+    A & P2 & X --> T["recompute_statuses: invoice and<br/>payment reconciliation status"]
+```
+
+- **Only the engines create `AUTO_MATCHED`, and only a person creates `APPROVED`.** A database check refuses an automatic
+  match whose gates did not all pass. AI hints help to find candidates but never make a match automatic.
+- **Earlier decisions are kept.** A new run is stored as differences to the last one, so unchanged groups keep their ids;
+  approved and rejected groups are never redone. `batches.data_version` marks results as out of date when data changes.
+- **Exceptions** carry a `dedupe_key`, so a re-run does not duplicate them; a resolved exception reopens when its evidence
+  changes.
+- **The suspicious-payment rules point things out for a person. They are not fraud detection.**
+- Matching a 200-invoice, 2,000-payment batch took 0.8 s through the API on the development machine.
+
 ## Data model
 
 
@@ -141,12 +167,23 @@ erDiagram
     documents ||--o| receipts : yields
     documents ||--o{ bank_transactions : yields
     column_mapping_profiles
+    batches ||--o{ matching_runs : "is matched by"
+    matching_runs |o--o{ match_groups : proposed
+    batches ||--o{ match_groups : contains
+    match_groups ||--o{ match_group_items : allocates
+    invoices |o--o{ match_group_items : "paid by"
+    receipts |o--o{ match_group_items : "paid by"
+    bank_transactions |o--o{ match_group_items : pays
+    batches ||--o{ exceptions : raises
+    users |o--o{ match_groups : decides
+    users |o--o{ exceptions : resolves
 ```
 
 `field_values` holds the quoted text, position and corrections of each value of an invoice or receipt.
 
 `audit_log.batch_id`, `audit_log.entity_id` and `jobs.batch_id` are deliberately not foreign keys: history
-must outlive the rows it describes. Later phases add matching, exception, export and evaluation tables, each through its own migration.
+must outlive the rows it describes. Migration 0003 (Phase 3) added `matching_runs`, `match_groups`, `match_group_items` and `exceptions`, plus
+`batches.data_version` and `bank_transactions.ai_hints_json`. Later phases add export and evaluation tables, each through its own migration.
 
 ## Security summary
 

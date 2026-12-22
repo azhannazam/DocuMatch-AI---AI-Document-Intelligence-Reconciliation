@@ -10,14 +10,18 @@ from app.models.enums import (
     DocType,
     DocTypeSource,
     EntityKind,
+    ExceptionStatus,
     JobStatus,
     JobType,
+    MatchingRunStatus,
+    MatchOrigin,
     ReconciliationStatus,
     Role,
     TransactionSource,
 )
 from app.models.job import Job
 from app.models.mapping import ColumnMappingProfile
+from app.models.matching import ExceptionRecord, MatchGroup, MatchGroupItem, MatchingRun
 from app.models.processing import DocumentPage, ExtractionRun
 from app.models.records import BankTransaction, FieldValue, Invoice, InvoiceLineItem, Receipt
 from app.models.setting import Setting
@@ -38,6 +42,8 @@ __all__ = [
     "Document",
     "DocumentPage",
     "EntityKind",
+    "ExceptionRecord",
+    "ExceptionStatus",
     "ExtractionRun",
     "FieldValue",
     "Invoice",
@@ -45,6 +51,11 @@ __all__ = [
     "Job",
     "JobStatus",
     "JobType",
+    "MatchGroup",
+    "MatchGroupItem",
+    "MatchOrigin",
+    "MatchingRun",
+    "MatchingRunStatus",
     "Receipt",
     "ReconciliationStatus",
     "Role",

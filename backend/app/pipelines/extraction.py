@@ -10,6 +10,7 @@ from typing import Any
 from app.models.enums import DocType
 from app.pipelines import labels
 from app.pipelines.classify import is_credit_note
+from app.pipelines.confidence import CRITICAL_FIELDS, REVIEW_THRESHOLD, score_fields
 from app.pipelines.currencies import labelled_currencies, said_of_all_amounts
 from app.pipelines.grounding import AmountSpot, DateSpot, SearchableText, Spot, best_spot
 from app.pipelines.model_calls import Answer, ChatModel, ask
@@ -65,10 +66,6 @@ RECEIPT_FIELDS = (
     "reference_text",
     "referenced_invoice_number",
 )
-CRITICAL_FIELDS: dict[DocType, frozenset[str]] = {
-    DocType.INVOICE: frozenset({"invoice_number", "supplier_name", "invoice_date", "total"}),
-    DocType.RECEIPT: frozenset({"payment_date", "amount"}),
-}
 _FIELDS = {DocType.INVOICE: INVOICE_FIELDS, DocType.RECEIPT: RECEIPT_FIELDS}
 _FILES = {
     DocType.INVOICE: ("invoice_v3", "invoice_1_2"),
@@ -108,14 +105,27 @@ class Extractor:
         result = checker.result()
         return replace(result, issues=answer.issues + result.issues), answer.attempts
 
-    def needs_review(self, doc_type: DocType, result: ExtractionResult) -> bool:
+    def needs_review(
+        self, doc_type: DocType, result: ExtractionResult, threshold: float = REVIEW_THRESHOLD
+    ) -> bool:
+        """``threshold`` is the setting ``review_confidence_threshold``."""
         critical = CRITICAL_FIELDS.get(doc_type, frozenset())
+        unsure = {
+            field.name
+            for field in result.fields
+            if field.confidence is not None and field.confidence < threshold
+        }
         sure = {field.name for field in result.fields if field.value and field.is_grounded}
         # The model read something else than what was put in its place (scenario E10).
         replaced = {
             field.name for field in result.fields if field.model_value is not None and field.issue
         }
-        return bool(result.issues) or not critical <= sure or bool(critical & replaced)
+        return (
+            bool(result.issues)
+            or not critical <= sure
+            or bool(critical & replaced)
+            or bool(critical & unsure)
+        )
 
     def ask_label(self, text: str, options: list[str]) -> str | None:
         """For ``classify``. None when the model has no valid answer."""
@@ -177,6 +187,8 @@ class _Checker:
         self._date_order = date_order
         self._critical = CRITICAL_FIELDS[doc_type]
         self._issues: list[str] = []
+        # Whether amounts agree with each other: 1 or 0, by field. Missing means not checkable.
+        self._consistency: dict[str, float] = {}
 
     def result(self) -> ExtractionResult:
         readings = {name: self._read(name) for name in _FIELDS[self._doc_type]}
@@ -189,9 +201,13 @@ class _Checker:
         if self._doc_type is DocType.INVOICE:
             self._check_arithmetic(readings, items, printed)
         self._check_printed_totals(readings, printed)
-        return ExtractionResult(
-            tuple(reading.field for reading in readings.values()), items, tuple(self._issues)
-        )
+        fields = tuple(reading.field for reading in readings.values())
+        scored = score_fields(fields, self._pages, self._consistency)
+        return ExtractionResult(scored, items, tuple(self._issues))
+
+    def _agree(self, names: Sequence[str], agrees: bool) -> None:
+        for name in names:
+            self._consistency[name] = min(self._consistency.get(name, 1.0), float(agrees))
 
     def _read(self, name: str) -> _Reading:
         if name in _DATE_FIELDS:
@@ -672,7 +688,9 @@ class _Checker:
             difference = total - subtotal - (tax or 0)
             # Prices may already include the tax, but only if the document says so.
             included = tax is not None and total == subtotal and printed.includes_tax(total, tax)
-            if not included and not is_explained(difference, adjustments):
+            adds_up = included or is_explained(difference, adjustments)
+            self._agree(["subtotal", "total"] + (["tax"] if tax is not None else []), adds_up)
+            if not adds_up:
                 self._issues.append(
                     f"The amounts do not add up: subtotal {minor_to_text(subtotal)} and tax "
                     f"{minor_to_text(tax or 0)} do not give the total {minor_to_text(total)}."
@@ -682,7 +700,9 @@ class _Checker:
             return
         targets = [subtotal] if subtotal is not None else [total, total - (tax or 0)]
         targets.append(total)
-        if not any(is_explained(target - sum(amounts), adjustments) for target in targets):
+        items_add_up = any(is_explained(target - sum(amounts), adjustments) for target in targets)
+        self._agree(["subtotal" if subtotal is not None else "total"], items_add_up)
+        if not items_add_up:
             self._issues.append(
                 f"The line items add up to {minor_to_text(sum(amounts))}, which does not match "
                 f"the {'subtotal' if subtotal is not None else 'total'} "
@@ -711,18 +731,22 @@ class _Checker:
             subtotal = None if is_receipt else readings["subtotal"].minor
             last_line = max((spot.spot.line for spot in reading.spots), default=-1)
             others = printed.contradicting(read, last_line, subtotal, is_receipt=is_receipt)
+        name = "amount" if is_receipt else "total"
         if others:
+            self._agree([name], agrees=False)
             listed = ", ".join(map(minor_to_text, others[:3]))
             self._issues.append(
                 f"{minor_to_text(read)} was read as the total, but the document shows "
                 f"{listed} next to the word total or amount due."
             )
         elif reading.spots and not printed.confirms(read, is_receipt=is_receipt):
+            self._agree([name], agrees=False)
             self._issues.append(
                 f"{minor_to_text(read)} was read as the total, but the document does not call "
                 "it that."
             )
         elif not is_receipt and (earlier := printed.earlier_balance_in(read)):
+            self._agree([name], agrees=False)
             self._issues.append(
                 f"{minor_to_text(read)} may contain an unpaid balance of an earlier invoice "
                 f"({minor_to_text(earlier)}). Enter only what this invoice adds."

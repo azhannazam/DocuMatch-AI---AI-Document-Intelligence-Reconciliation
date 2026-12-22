@@ -48,6 +48,12 @@ def test_invoices(env: Env, batch: int) -> None:
         "currency": "MYR",
         "total_minor": 108000,
         "total": "1080.00",
+        "reconciliation_status": "UNMATCHED",
+        "allocated_minor": 0,
+        "allocated": "0.00",
+        "outstanding_minor": 108000,
+        "outstanding": "1080.00",
+        "confidence": None,
     }
 
     def numbers(**params: Any) -> list[str]:
@@ -79,6 +85,8 @@ def test_receipts(env: Env, batch: int) -> None:
             "currency": "MYR",
             "amount_minor": 5000,
             "amount": "50.00",
+            "reconciliation_status": "UNMATCHED",
+            "confidence": None,
         }
     ]
     assert len(items(env, url, q="northwind")) == len(items(env, url, q="r-7")) == 1

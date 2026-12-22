@@ -1,28 +1,30 @@
 import { FileUp } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { errorMessage } from "../../api/client";
-import { useBatchTransition, useDeleteBatch, useDocuments } from "../../api/hooks";
+import { useDocuments } from "../../api/hooks";
+import { useBatchSummary } from "../../api/review";
 import type { BatchDetail } from "../../api/types";
 import { BatchGate } from "../../components/BatchGate";
 import { Button } from "../../components/Button";
 import { buttonClass } from "../../components/buttonStyles";
-import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { DataTable } from "../../components/DataTable";
 import { nameColumn, statusColumn, typeColumn } from "../../components/documentColumns";
 import { EmptyState } from "../../components/EmptyState";
 import { ErrorBanner } from "../../components/ErrorBanner";
 import { Loading } from "../../components/Loading";
+import { MatchingPanel } from "../../components/MatchingPanel";
 import { Notice } from "../../components/Notice";
 import { PageHeader, PrimaryAction } from "../../components/Page";
 import { ProgressBar } from "../../components/ProgressBar";
 import { BatchStatusChip } from "../../components/StatusChip";
-import { useToast } from "../../components/toastContext";
 import { usePermissions } from "../../components/userContext";
-import { formatDateTime, formatPeriod, plural } from "../../lib/format";
+import { formatDateTime, formatPeriod } from "../../lib/format";
 import { docStatus, docType, entries } from "../../lib/labels";
 import { countRunning } from "../../lib/processing";
+import { CloseDialog, DeleteBatchDialog, ReopenDialog } from "./BatchDialogs";
 import { EditBatchDialog } from "./EditBatchDialog";
+import { SummaryTiles } from "./SummaryTiles";
 
 export function BatchOverviewPage() {
   return <BatchGate>{(batch) => <BatchOverview batch={batch} />}</BatchGate>;
@@ -47,13 +49,19 @@ function BatchOverview({ batch }: { batch: BatchDetail }) {
             {can.change && <Button onClick={() => setDialog("close")}>Close batch</Button>}
             {can.reopen && <Button onClick={() => setDialog("reopen")}>Reopen batch</Button>}
             {can.delete && <Button onClick={() => setDialog("delete")}>Delete</Button>}
-            {can.change && (
+            {can.change && total === 0 && (
               <PrimaryAction>
                 <Link to={`${base}/upload`} className={buttonClass("primary")}>
                   <FileUp aria-hidden className="size-4" />
                   Upload documents
                 </Link>
               </PrimaryAction>
+            )}
+            {can.change && total > 0 && (
+              <Link to={`${base}/upload`} className={buttonClass("secondary")}>
+                <FileUp aria-hidden className="size-4" />
+                Upload documents
+              </Link>
             )}
           </>
         }
@@ -68,7 +76,6 @@ function BatchOverview({ batch }: { batch: BatchDetail }) {
 
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
         <Fact label="Currency">{batch.currency}</Fact>
-        <Fact label="Documents">{total}</Fact>
         <Fact label="Period">{formatPeriod(batch.period_start, batch.period_end)}</Fact>
         <Fact label="Created">
           {formatDateTime(batch.created_at)}
@@ -79,6 +86,7 @@ function BatchOverview({ batch }: { batch: BatchDetail }) {
         {batch.closed_at && <Fact label="Closed">{formatDateTime(batch.closed_at)}</Fact>}
       </dl>
 
+      {total > 0 && <Review batch={batch} />}
       {total > 0 && <Processing batch={batch} />}
 
       {total === 0 ? (
@@ -112,11 +120,23 @@ function BatchOverview({ batch }: { batch: BatchDetail }) {
       )}
 
       {dialog === "edit" && <EditBatchDialog batch={batch} onClose={() => setDialog(null)} />}
-      {(dialog === "close" || dialog === "reopen") && (
-        <TransitionDialog batchId={batch.id} action={dialog} onClose={() => setDialog(null)} />
-      )}
+      {dialog === "close" && <CloseDialog batch={batch} onClose={() => setDialog(null)} />}
+      {dialog === "reopen" && <ReopenDialog batchId={batch.id} onClose={() => setDialog(null)} />}
       {dialog === "delete" && <DeleteBatchDialog batch={batch} onClose={() => setDialog(null)} />}
     </div>
+  );
+}
+
+/** Figures and the state of matching. */
+function Review({ batch }: { batch: BatchDetail }) {
+  const { data, error, refetch } = useBatchSummary(batch.id);
+  if (error) return <ErrorBanner message={errorMessage(error)} onRetry={() => void refetch()} />;
+  if (!data) return <Loading label="Loading figures…" />;
+  return (
+    <>
+      <SummaryTiles batch={batch} summary={data} />
+      <MatchingPanel batch={batch} summary={data} />
+    </>
   );
 }
 
@@ -249,72 +269,5 @@ function Counts({ title, rows, total }: CountsProps) {
         Total <span>{total}</span>
       </p>
     </section>
-  );
-}
-
-type TransitionDialogProps = {
-  batchId: number;
-  action: "close" | "reopen";
-  onClose: () => void;
-};
-
-function TransitionDialog({ batchId, action, onClose }: TransitionDialogProps) {
-  const transition = useBatchTransition(batchId);
-  const toast = useToast();
-  const closing = action === "close";
-  return (
-    <ConfirmDialog
-      title={closing ? "Close this batch?" : "Reopen this batch?"}
-      confirmLabel={closing ? "Close batch" : "Reopen batch"}
-      busy={transition.isPending}
-      error={transition.error}
-      onClose={onClose}
-      onConfirm={() =>
-        transition.mutate(action, {
-          onSuccess: () => {
-            toast(closing ? "Batch closed" : "Batch reopened");
-            onClose();
-          },
-        })
-      }
-    >
-      <p>
-        {closing
-          ? "Its details and documents become read-only. Only an admin can reopen it."
-          : "People can change its details and documents again."}
-      </p>
-    </ConfirmDialog>
-  );
-}
-
-function DeleteBatchDialog({ batch, onClose }: { batch: BatchDetail; onClose: () => void }) {
-  const remove = useDeleteBatch(batch.id);
-  const navigate = useNavigate();
-  const toast = useToast();
-  const { total } = batch.documents;
-  return (
-    <ConfirmDialog
-      title={`Delete “${batch.name}”?`}
-      confirmLabel="Delete batch"
-      danger
-      busy={remove.isPending}
-      error={remove.error}
-      onClose={onClose}
-      onConfirm={() =>
-        remove.mutate(undefined, {
-          onSuccess: () => {
-            toast("Batch deleted");
-            void navigate("/batches", { replace: true });
-          },
-        })
-      }
-    >
-      <p>
-        {total > 0
-          ? `This also deletes ${plural(total, "document")} and the stored files.`
-          : "The batch is empty."}{" "}
-        It cannot be undone.
-      </p>
-    </ConfirmDialog>
   );
 }

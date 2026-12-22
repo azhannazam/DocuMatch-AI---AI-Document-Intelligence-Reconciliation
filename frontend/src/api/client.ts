@@ -98,7 +98,8 @@ function reportIfUnauthorized(error: ApiError): void {
 type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
-  query?: Record<string, string | number | undefined>;
+  /** A list becomes a repeated parameter. */
+  query?: Record<string, string | number | boolean | readonly string[] | undefined>;
   signal?: AbortSignal;
 };
 
@@ -106,7 +107,8 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
   const { method = "GET", body, query, signal } = options;
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query ?? {})) {
-    if (value !== undefined && value !== "") params.set(key, String(value));
+    if (Array.isArray(value)) for (const item of value as string[]) params.append(key, item);
+    else if (value !== undefined && value !== "") params.set(key, String(value));
   }
   const search = params.size > 0 ? `?${params}` : "";
 

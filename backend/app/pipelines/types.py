@@ -60,6 +60,9 @@ class ExtractedField:
     issue: str | None = None
     # What the model answered, when ``value`` was taken from the document instead.
     model_value: str | None = None
+    # From 0 to 1, computed from what can be observed (specification 9.4.5). None for values
+    # read before confidence existed.
+    confidence: float | None = None
 
 
 @dataclass(frozen=True, slots=True)

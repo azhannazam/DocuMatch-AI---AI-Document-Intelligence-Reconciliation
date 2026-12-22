@@ -27,7 +27,7 @@ const columns: Column<Batch>[] = [
     cell: (batch) => (
       <Link
         to={`/batches/${batch.id}`}
-        className="font-medium wrap-anywhere text-accent underline-offset-2 hover:underline max-md:inline-block max-md:py-2.5"
+        className="font-medium wrap-anywhere text-accent underline-offset-2 hover:underline max-md:inline-flex max-md:min-h-11 max-md:items-center"
       >
         {batch.name}
       </Link>
@@ -35,7 +35,23 @@ const columns: Column<Batch>[] = [
   },
   { header: "Status", card: "corner", cell: (batch) => <BatchStatusChip status={batch.status} /> },
   { header: "Documents", align: "right", cell: (batch) => batch.document_count },
-  { header: "Currency", cell: (batch) => batch.currency },
+  {
+    header: "Open exceptions",
+    align: "right",
+    cell: (batch) =>
+      batch.open_exceptions > 0 ? (
+        <Link
+          to={`/batches/${batch.id}/exceptions`}
+          className="font-medium text-accent underline-offset-2 hover:underline max-md:inline-flex max-md:min-h-11 max-md:items-center"
+        >
+          {batch.open_exceptions}
+          <span className="sr-only"> open exceptions in {batch.name}</span>
+        </Link>
+      ) : (
+        <span className="text-muted">0</span>
+      ),
+  },
+  { header: "Currency", hideBelow: "lg", cell: (batch) => batch.currency },
   {
     header: "Period",
     cell: (batch) => (
@@ -51,8 +67,7 @@ const columns: Column<Batch>[] = [
   },
 ];
 
-// "Ready for review" needs matching, so no batch can have it yet.
-const filterStatuses: BatchStatus[] = ["OPEN", "PROCESSING", "CLOSED"];
+const filterStatuses: BatchStatus[] = ["OPEN", "PROCESSING", "READY_FOR_REVIEW", "CLOSED"];
 
 export function BatchesPage() {
   const can = usePermissions();

@@ -20,3 +20,8 @@ export function useBatchInAddress(): { id: number; section: string } | undefined
   const id = parseId(match?.params.id);
   return id === undefined ? undefined : { id, section: match?.params["*"] ?? "" };
 }
+
+/** The exception in the address, for the parts of the layout outside its page. */
+export function useExceptionInAddress(): number | undefined {
+  return parseId(useMatch("/exceptions/:id")?.params.id);
+}

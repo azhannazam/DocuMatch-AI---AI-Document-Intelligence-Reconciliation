@@ -1,20 +1,17 @@
 import { useCallback, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
-import { errorMessage } from "../../api/client";
-import { PAGE_SIZE, useBatchData } from "../../api/hooks";
+import { useBatchData } from "../../api/hooks";
 import type { BatchDetail, InvoiceRow, ReceiptRow, TransactionRow } from "../../api/types";
 import { BatchGate } from "../../components/BatchGate";
 import { Button } from "../../components/Button";
 import { DataTable, type Column } from "../../components/DataTable";
-import { EmptyState } from "../../components/EmptyState";
-import { ErrorBanner } from "../../components/ErrorBanner";
+import { ConfidenceBadge } from "../../components/ConfidenceBadge";
 import { Select } from "../../components/Field";
 import { FilterBar, SearchField } from "../../components/FilterBar";
-import { Loading } from "../../components/Loading";
 import { DirectedMoney, Money } from "../../components/Money";
 import { PageHeader } from "../../components/Page";
-import { Pagination } from "../../components/Pagination";
-import { DocStatusChip } from "../../components/StatusChip";
+import { QueryList, type ListQuery } from "../../components/QueryList";
+import { DocStatusChip, ReconciliationChip } from "../../components/StatusChip";
 import { Tabs } from "../../components/Tabs";
 import { useListParams } from "../../hooks/useListParams";
 import { formatDate, plural } from "../../lib/format";
@@ -79,6 +76,9 @@ const orDash = (text: string | null) => <span className="wrap-anywhere">{text ??
 const dateOrDash = (date: string | null) => (
   <span className="whitespace-nowrap">{date ? formatDate(date) : "–"}</span>
 );
+const confidence = (row: { confidence: number | null }) => (
+  <ConfidenceBadge value={row.confidence} empty="–" />
+);
 const fileName = (row: { filename: string }) => (
   <span className="wrap-anywhere text-muted">{row.filename}</span>
 );
@@ -87,42 +87,27 @@ type ListProps<T> = {
   caption: string;
   columns: Column<T>[];
   rowKey: (row: T) => number;
-  query: {
-    data: { items: T[]; total: number } | undefined;
-    error: Error | null;
-    refetch: () => unknown;
-    isPlaceholderData: boolean;
-  };
+  query: ListQuery<T>;
   page: number;
   onPage: (page: number) => void;
   filtered: boolean;
   empty: string;
 };
 
-function List<T>(props: ListProps<T>) {
-  const { caption, columns, rowKey, query, page, onPage, filtered, empty } = props;
-  const { data, error, refetch, isPlaceholderData } = query;
+function List<T>({ caption, columns, rowKey, query, page, onPage, filtered, empty }: ListProps<T>) {
   return (
-    <>
-      {error && <ErrorBanner message={errorMessage(error)} onRetry={() => void refetch()} />}
-      {!data && !error && <Loading label={`Loading ${caption.toLowerCase()}…`} />}
-      {data && data.items.length > 0 && (
-        <DataTable
-          caption={caption}
-          columns={columns}
-          rows={data.items}
-          rowKey={rowKey}
-          stale={isPlaceholderData}
-        />
+    <QueryList
+      what={caption.toLowerCase()}
+      query={query}
+      page={page}
+      onPage={onPage}
+      filtered={filtered}
+      empty={empty}
+    >
+      {(rows, stale) => (
+        <DataTable caption={caption} columns={columns} rows={rows} rowKey={rowKey} stale={stale} />
       )}
-      {data?.items.length === 0 &&
-        (filtered || page > 1 ? (
-          <EmptyState title="Nothing matches">Change the search or the filters.</EmptyState>
-        ) : (
-          <EmptyState title={`No ${caption.toLowerCase()} yet`}>{empty}</EmptyState>
-        ))}
-      {data && <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} onPage={onPage} />}
-    </>
+    </QueryList>
   );
 }
 
@@ -154,10 +139,12 @@ const invoiceColumns: Column<InvoiceRow>[] = [
     cell: (row) => <Money value={row.total} currency={row.currency} />,
   },
   {
-    header: "Status",
+    header: "Payment",
     card: "corner",
-    cell: (row) => <DocStatusChip status={row.document_status} />,
+    cell: (row) => <ReconciliationChip status={row.reconciliation_status} />,
   },
+  { header: "Document", cell: (row) => <DocStatusChip status={row.document_status} /> },
+  { header: "Confidence", hideBelow: "lg", cell: confidence },
   { header: "File", hideBelow: "xl", cell: fileName },
 ];
 
@@ -207,6 +194,7 @@ const receiptColumns: Column<ReceiptRow>[] = [
     card: "corner",
     cell: (row) => <DocStatusChip status={row.document_status} />,
   },
+  { header: "Confidence", hideBelow: "lg", cell: confidence },
   { header: "File", hideBelow: "xl", cell: fileName },
 ];
 
@@ -239,7 +227,16 @@ const transactionColumns: Column<TransactionRow>[] = [
   {
     header: "Description",
     card: "title",
-    cell: (row) => <DocumentLink id={row.document_id}>{row.description}</DocumentLink>,
+    cell: (row) => (
+      <>
+        <DocumentLink id={row.document_id}>{row.description}</DocumentLink>
+        {row.twin_of !== null && (
+          <span className="block text-sm font-normal text-muted">
+            Same payment as on the other list; counted once
+          </span>
+        )}
+      </>
+    ),
   },
   { header: "Reference", hideBelow: "lg", cell: (row) => orDash(row.reference) },
   { header: "Type", cell: (row) => direction[row.direction] },
@@ -249,6 +246,16 @@ const transactionColumns: Column<TransactionRow>[] = [
     cell: (row) => (
       <DirectedMoney value={row.amount} direction={row.direction} currency={row.currency} />
     ),
+  },
+  {
+    header: "Matching",
+    hideBelow: "lg",
+    cell: (row) =>
+      row.direction === "DEBIT" && row.twin_of === null ? (
+        <ReconciliationChip status={row.reconciliation_status} />
+      ) : (
+        <span className="text-muted">–</span>
+      ),
   },
   { header: "File", hideBelow: "xl", cell: fileName },
 ];
@@ -265,6 +272,7 @@ function Transactions({ batchId }: { batchId: number }) {
     q,
     direction: chosen,
     source_type: source,
+    include_twins: true,
   });
   return (
     <>

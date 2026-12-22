@@ -1,6 +1,15 @@
 import { vi } from "vitest";
 import type {
   Batch,
+  BatchSummary,
+  BatchTransaction,
+  Candidate,
+  ExceptionDetail,
+  ExceptionRow,
+  InvoiceRow,
+  Match,
+  ReceiptRow,
+  RuleCheck,
   BatchDetail,
   Document,
   DocumentDetail,
@@ -96,6 +105,7 @@ export const makeBatch = (change: Partial<Batch> = {}): Batch => ({
   closed_at: null,
   document_count: 0,
   date_order: null,
+  open_exceptions: 0,
   ...change,
 });
 
@@ -121,6 +131,7 @@ export const makeDocument = (change: Partial<Document> = {}): Document => ({
   uploaded_at: "2026-01-15T08:30:00.000Z",
   version: 3,
   job: null,
+  overall_confidence: null,
   ...change,
 });
 
@@ -173,6 +184,8 @@ export const makeDetail = (change: Partial<DocumentDetail> = {}): DocumentDetail
   timings: { ocr: 420, llm: 6100 },
   verified_by: null,
   verified_at: null,
+  open_exceptions: [],
+  is_in_approved_match: false,
   ...change,
 });
 
@@ -200,4 +213,203 @@ export const pageOf = <T>(items: T[], total = items.length, page = 1): Page<T> =
   page,
   page_size: 25,
   total,
+});
+
+export const makeInvoiceRow = (change: Partial<InvoiceRow> = {}): InvoiceRow => ({
+  id: 11,
+  document_id: 101,
+  filename: "inv-001.pdf",
+  document_status: "VERIFIED",
+  invoice_number: "INV-1",
+  supplier_name: "Northwind Ltd",
+  invoice_date: "2026-01-08",
+  due_date: "2026-02-07",
+  currency: "EUR",
+  total_minor: 108000,
+  total: "1080.00",
+  reconciliation_status: "UNMATCHED",
+  allocated_minor: 0,
+  allocated: "0.00",
+  outstanding_minor: 108000,
+  outstanding: "1080.00",
+  confidence: 0.92,
+  ...change,
+});
+
+export const makeReceiptRow = (change: Partial<ReceiptRow> = {}): ReceiptRow => ({
+  id: 31,
+  document_id: 103,
+  filename: "receipt.jpg",
+  document_status: "VERIFIED",
+  receipt_number: "R-9",
+  payee_name: "Northwind Ltd",
+  payment_date: "2026-01-20",
+  currency: "EUR",
+  amount_minor: 108000,
+  amount: "1080.00",
+  reconciliation_status: "UNMATCHED",
+  confidence: 0.9,
+  ...change,
+});
+
+export const makeTransactionRow = (change: Partial<BatchTransaction> = {}): BatchTransaction => ({
+  ...makeTransaction({ id: 505, document_id: 120, description: "TRF NORTHWIND INV-1" }),
+  filename: "bank.pdf",
+  reconciliation_status: "UNMATCHED",
+  allocated_minor: 0,
+  allocated: "0.00",
+  counterparty_name: "Northwind",
+  ai_hint: null,
+  twin_of: null,
+  ...change,
+});
+
+export const gate = (rule: string, passed = true, detail = ""): RuleCheck => ({
+  rule,
+  passed,
+  detail,
+  is_gate: true,
+});
+
+export const passingChecks: RuleCheck[] = [
+  gate("CURRENCY_EQUAL", true, "EUR"),
+  gate("AMOUNT_EQUAL", true, "1080.00 = 1080.00"),
+  gate("DATE_WINDOW", true, "12 days after the invoice date"),
+  gate("IDENTIFIER_OR_SUPPLIER", true, "invoice number found in the reference"),
+];
+
+export const makeMatch = (change: Partial<Match> = {}): Match => ({
+  id: 900,
+  batch_id: 7,
+  match_type: "ONE_TO_ONE",
+  origin: "ENGINE",
+  status: "SUGGESTED",
+  score: 72,
+  score_breakdown: { amount: 40, identifier: 0, supplier: 22, date: 10, receipt: 0, total: 72 },
+  rule_checks: [
+    ...passingChecks,
+    { rule: "SCORE", passed: false, detail: "72 is below 85", is_gate: false },
+  ],
+  all_gates_passed: true,
+  ai_rationale: null,
+  invoices: [{ ...makeInvoiceRow(), allocated_here_minor: 108000, allocated_here: "1080.00" }],
+  transactions: [
+    { ...makeTransactionRow(), allocated_here_minor: 108000, allocated_here: "1080.00" },
+  ],
+  receipts: [],
+  difference_minor: 0,
+  difference: "0.00",
+  decided_by: null,
+  decided_at: null,
+  decision_note: null,
+  created_at: "2026-02-02T09:05:11.000Z",
+  ...change,
+});
+
+export const makeCandidate = (change: Partial<Candidate> = {}): Candidate => ({
+  transaction: makeTransactionRow(),
+  remaining_minor: 108000,
+  remaining: "1080.00",
+  checks: passingChecks,
+  score: { amount: 40, identifier: 35, supplier: 15, date: 10, receipt: 0, total: 100 },
+  all_gates_passed: true,
+  was_rejected: false,
+  ...change,
+});
+
+export const makeSummary = (change: Partial<BatchSummary> = {}): BatchSummary => ({
+  documents: { total: 3, by_type: { INVOICE: 2 }, needs_review: 1, failed: 0, in_progress: 0 },
+  invoices: {
+    total: 2,
+    reconciled: 1,
+    suggested: 1,
+    partially_matched: 0,
+    unmatched: 0,
+    total_minor: 208000,
+    reconciled_minor: 108000,
+  },
+  transactions: {
+    total: 4,
+    debits: 3,
+    reconciled: 1,
+    suggested: 1,
+    partially_matched: 0,
+    unmatched_debits: 1,
+    twins: 0,
+    only_in_statement: 0,
+    only_in_listing: 0,
+  },
+  receipts: { total: 0, linked: 0 },
+  matches: { auto_matched: 1, approved: 0, suggested: 1, rejected: 0 },
+  exceptions: { open: 2, by_type: { MISSING_INVOICE: 2 }, by_severity: { MEDIUM: 2 } },
+  matching: {
+    last_run: {
+      id: 1,
+      status: "SUCCEEDED",
+      started_by: { id: 1, display_name: "Ada Okafor" },
+      started_at: "2026-02-02T09:05:00.000Z",
+      finished_at: "2026-02-02T09:05:11.000Z",
+      stats: {
+        auto_matched: 1,
+        suggested: 1,
+        kept: 0,
+        exceptions_open: 2,
+        ai_available: true,
+        duration_ms: 11000,
+      },
+    },
+    is_stale: false,
+    job: null,
+  },
+  ...change,
+});
+
+/** A summary of a batch in which matching has never run. */
+export const neverMatched = (): BatchSummary =>
+  makeSummary({
+    invoices: {
+      ...makeSummary().invoices,
+      reconciled: 0,
+      suggested: 0,
+      unmatched: 2,
+      reconciled_minor: 0,
+    },
+    matches: { auto_matched: 0, approved: 0, suggested: 0, rejected: 0 },
+    exceptions: { open: 0, by_type: {}, by_severity: {} },
+    matching: { last_run: null, is_stale: false, job: null },
+  });
+
+export const makeExceptionRow = (change: Partial<ExceptionRow> = {}): ExceptionRow => ({
+  id: 33,
+  batch_id: 7,
+  exception_type: "DUPLICATE_INVOICE",
+  rule_code: "DUP-1",
+  severity: "HIGH",
+  message: "INV-1 of Northwind Ltd appears twice.",
+  entity_type: "INVOICE",
+  entity_id: 12,
+  related_entity_type: "INVOICE",
+  related_entity_id: 11,
+  document_id: 102,
+  status: "OPEN",
+  resolution_note: null,
+  resolved_by: null,
+  resolved_at: null,
+  created_at: "2026-02-02T09:05:11.000Z",
+  ...change,
+});
+
+export const makeExceptionDetail = (change: Partial<ExceptionDetail> = {}): ExceptionDetail => ({
+  ...makeExceptionRow(),
+  evidence: { invoice_number: "INV-1", total_minor: 108000, total: "1080.00" },
+  rule_description: "Two invoices have the same supplier and the same invoice number.",
+  documents: [makeDocument(), makeDocument({ id: 102, original_filename: "inv-001-copy.pdf" })],
+  invoices: [
+    makeInvoiceRow(),
+    makeInvoiceRow({ id: 12, document_id: 102, filename: "inv-001-copy.pdf" }),
+  ],
+  receipts: [],
+  transactions: [],
+  match: null,
+  ...change,
 });

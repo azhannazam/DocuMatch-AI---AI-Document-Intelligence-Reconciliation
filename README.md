@@ -2,8 +2,9 @@
 
 An end-to-end AI-powered document extraction and financial reconciliation platform with human-in-the-loop validation.
 
-> **Status: Phase 2 of 5 (AI integration).** Upload invoices, receipts and bank statements; the app reads them and
-> you check the result. Matching payments to invoices, exceptions and reports are **not built yet**.
+> **Status: Phase 3 of 5 (intelligent processing).** Upload invoices, receipts and bank statements; the app reads them,
+> matches payments to invoices and lists what needs attention, and you decide. Excel and PDF reports and the audit page
+> are **not built yet** (Phase 4).
 > See [docs/development-progress.md](docs/development-progress.md).
 
 ## What problem does it solve?
@@ -15,7 +16,9 @@ leave uncertain cases to a person.
 ## What makes it an AI application?
 
 A language model running on your own computer reads invoices and receipts and extracts their details. Every value is
-checked against the document, and doubtful ones are shown to a person. The model never decides whether something is paid: fixed rules or a person do that.
+checked against the document, and doubtful ones are shown to a person. It also reads unclear bank descriptions to help
+find the right invoice, and explains close calls in plain words; both are labelled as AI. The model never decides whether
+something is paid: fixed rules or a person do that.
 
 ## Architecture
 
@@ -37,6 +40,13 @@ Laptop or phone browser → Frontend :3000 → Backend 127.0.0.1:8000 → SQLite
 - Review page: the document beside its values, with doubtful ones marked, to correct and verify
 - Column matching for spreadsheets the app does not recognise
 - Live progress, and automatic retries when the AI model is not available
+- Matching of payments and receipts to invoices by fixed rules, with a score and the reason for every check; clear cases
+  are matched automatically, doubtful ones are suggested for a person to approve or reject; matching by hand
+- Exceptions: duplicates, wrong or partial amounts, invoices without payment, payments without invoice, and payments
+  worth a second look (round amounts, unknown payees, repeats). **These rules point things out; they are not fraud
+  detection.**
+- Batch summary: what is reconciled, what is open, and the next step
+- Matching rules and thresholds in Settings
 - Tamper-evident log of every change
 - Layouts for desktop and phone
 
@@ -85,7 +95,9 @@ None yet. Results will be published only after the real evaluation run in Phase 
 
 ## Known limitations
 
-- Documents are read but not matched to payments yet.
+- No reports to download yet; no page to browse the change log (Phase 4).
+- A payment that is a little short leaves the invoice partly paid; there is no write-off.
+- Matches by hand between different currencies are not supported.
 - English documents with a decimal point only; one invoice per file.
 - Traffic on the local network is unencrypted HTTP.
 - The Docker files have not been tested yet.

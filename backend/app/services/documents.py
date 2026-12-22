@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.db import Database
 from app.errors import ApiError, ErrorCode, ErrorDetail, invalid_field, not_found
-from app.models import Batch, BatchStatus, DocStatus, DocType, DocTypeSource, Document
+from app.models import Batch, DocStatus, DocType, DocTypeSource, Document
 from app.repositories import audit as audit_repository
 from app.repositories import documents as repository
 from app.repositories import jobs as job_repository
@@ -27,13 +27,13 @@ from app.schemas.document import (
     TechnicalDetail,
     UploadResult,
 )
-from app.services import audit
+from app.services import audit, batch_data
 from app.services.audit import Action, Actor, EntityType
 from app.services.batches import get_or_404 as get_batch
 from app.services.batches import require_not_closed
 from app.services.document_access import get_or_404
 from app.services.document_views import document_detail, document_out
-from app.services.events import Change, EventHub
+from app.services.events import EventHub
 from app.services.file_store import FileStore
 from app.services.file_validation import SPREADSHEET_MIME_TYPES
 from app.services.job_queue import JobQueue
@@ -79,12 +79,8 @@ def _parse_doc_type(value: str) -> tuple[DocType, DocTypeSource]:
 
 
 def _require_open(batch: Batch) -> None:
+    # Allowed in every status but CLOSED: files arrive one request at a time (contract, section 6).
     require_not_closed(batch)
-    # Also while it is PROCESSING: files arrive one request at a time (contract, section 3).
-    if batch.status not in {BatchStatus.OPEN, BatchStatus.PROCESSING}:
-        raise ApiError(
-            ErrorCode.INVALID_STATE_TRANSITION, "Files can only be added while the batch is open."
-        )
 
 
 class DocumentService:
@@ -287,13 +283,16 @@ class DocumentService:
             batch_id = document.batch_id
             require_not_closed(get_batch(session, batch_id))
             self._queue.require_not_running(session, document)
+            batch_data.require_not_approved(session, document)
             before = _snapshot(document)
             self._queue.cancel_queued(session, document)
-            records.delete_records(session, [document_id])
+            batch_data.forget_document(
+                session, batch_id, document_id, actor, "The document was deleted."
+            )
             session.delete(document)
             session.flush()
             self._queue.refresh_batch(session, batch_id)
-            self._events.announce(session, Change(batch_id))
+            batch_data.settle(session, self._events, batch_id)
             audit.record(
                 session,
                 actor,

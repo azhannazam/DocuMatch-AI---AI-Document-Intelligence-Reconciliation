@@ -19,13 +19,13 @@ export default defineConfig({
     { name: "first-run", testMatch: "first-run.spec.ts", use: { viewport: { width: 1440, height: 900 } } },
     {
       name: "desktop",
-      testMatch: ["foundation.spec.ts", "processing.spec.ts"],
+      testMatch: ["foundation.spec.ts", "processing.spec.ts", "reconciliation.spec.ts"],
       dependencies: ["first-run"],
       use: { viewport: { width: 1440, height: 900 } },
     },
     {
       name: "phone",
-      testMatch: ["foundation.spec.ts", "processing.spec.ts"],
+      testMatch: ["foundation.spec.ts", "processing.spec.ts", "reconciliation.spec.ts"],
       dependencies: ["first-run"],
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
     },

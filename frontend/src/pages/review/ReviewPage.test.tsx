@@ -8,6 +8,7 @@ import {
   fakeServer,
   makeBatchDetail,
   makeDetail,
+  makeExceptionRow,
   makeDocument,
   makeField,
   makeTransaction,
@@ -446,4 +447,37 @@ it("listens to the batch of the document and stops when the page is left", async
   expect(FakeEventSource.active[0]?.url).toBe("/api/v1/batches/7/events");
   unmount();
   expect(FakeEventSource.active).toHaveLength(0);
+});
+
+describe("phase 3", () => {
+  it("shows the confidence of AI values as a number and marks uncertain ones", async () => {
+    await open({
+      overall_confidence: 0.55,
+      fields: [
+        makeField("invoice_number", "INV-1", { confidence: 0.97 }),
+        makeField("total", "1080.00", { confidence: 0.45 }),
+        makeField("due_date", null),
+      ],
+    });
+    expect(screen.getByTitle("Reading confidence: 55% (low)")).toHaveTextContent("55%");
+    expect(screen.getByTitle("Confidence: 97% (high)")).toHaveTextContent("Confidence: 97%, high");
+    expect(screen.getByTitle("Confidence: 45% (low)")).toBeInTheDocument();
+    expect(screen.getAllByText(/The reading of this value is uncertain/)).toHaveLength(1);
+  });
+
+  it("lists open exceptions with links", async () => {
+    await open({ open_exceptions: [makeExceptionRow()] });
+    const section = screen.getByRole("region", { name: "1 open exception" });
+    expect(
+      within(section).getByRole("link", { name: "Possible duplicate invoice" }),
+    ).toHaveAttribute("href", "/exceptions/33");
+  });
+
+  it("explains why a document in an approved match cannot change", async () => {
+    await open({ is_in_approved_match: true });
+    expect(screen.getByText(/part of an approved match/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Total")).toHaveAttribute("readonly");
+    expect(screen.queryByRole("button", { name: "Process again" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Change type" })).not.toBeInTheDocument();
+  });
 });

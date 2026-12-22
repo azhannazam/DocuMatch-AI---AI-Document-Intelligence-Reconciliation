@@ -3,8 +3,8 @@
 Usage, from the repository root:  backend\\.venv\\Scripts\\python scripts\\try_sample_data.py
 
 Needs Ollama with the configured model. Uses a temporary database, never your own data. This is a
-check that the pipeline works on the demo set, not an evaluation: twenty tidy invoices made for the
-purpose say little about accuracy on other documents.
+check that the pipeline and the matching work on the demo set, not an evaluation: twenty tidy
+invoices made for the purpose say little about accuracy on other documents.
 """
 
 import json
@@ -12,6 +12,7 @@ import sys
 import tempfile
 import time
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -67,7 +68,10 @@ def _rows(client: TestClient, document_id: int) -> list[list[str]]:
 
 
 def _compare(
-    client: TestClient, documents: list[dict[str, Any]], expected: dict[str, Any]
+    client: TestClient,
+    documents: list[dict[str, Any]],
+    expected: dict[str, Any],
+    confidences: dict[str, list[float]],
 ) -> tuple[Counter[str], Counter[str], list[str]]:
     right: Counter[str] = Counter()
     total: Counter[str] = Counter()
@@ -94,7 +98,73 @@ def _compare(
         fields = {field["name"]: field["final_value"] for field in detail["fields"]}
         for name, wanted in answer["fields"].items():
             record(name, filename, wanted, fields.get(name), flagged)
+        for field in detail["fields"]:
+            wanted = answer["fields"].get(field["name"])
+            if field["confidence"] is not None and wanted is not None:
+                is_right = wanted == field["final_value"]
+                confidences["right" if is_right else "wrong"].append(field["confidence"])
     return right, total, problems
+
+
+# How scripts/generate_sample_data.py pays the invoices: by their index in the set.
+_UNPAID = {11, 16, 19}
+_PAID_TOGETHER = {7, 12}
+_FEE_KEPT = {9: 1500}
+# The default confidence below which a field needs review (Settings, spec 9.4.5).
+_REVIEW_BELOW = 0.80
+
+
+def _true_payment(index: int, answer: dict[str, Any]) -> tuple[str, int] | None:
+    """Date and amount of the payment of one invoice, or None when it is not paid alone."""
+    if index in _UNPAID or index in _PAID_TOGETHER:
+        return None
+    issued = date.fromisoformat(answer["fields"]["invoice_date"])
+    total = round(float(answer["fields"]["total"]) * 100)
+    paid = issued + timedelta(days=5 + index % 4)
+    return paid.isoformat(), total - _FEE_KEPT.get(index, 0)
+
+
+def _run_matching(client: TestClient, batch_id: int) -> None:
+    _check(client.post(f"/batches/{batch_id}/matching-runs"))
+    deadline = time.monotonic() + TIME_LIMIT_SECONDS
+    while time.monotonic() < deadline:
+        matching = _check(client.get(f"/batches/{batch_id}/summary"))["matching"]
+        if matching["job"] is None and matching["last_run"] is not None:
+            return
+        time.sleep(1)
+    raise SystemExit("Matching did not finish in time.")
+
+
+def _matches(client: TestClient, batch_id: int) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = _check(client.get(f"/batches/{batch_id}/matches?page_size=200"))[
+        "items"
+    ]
+    return items
+
+
+def _check_matches(
+    client: TestClient, batch_id: int, expected: dict[str, Any]
+) -> tuple[list[str], list[str]]:
+    """Every match as a line, and the automatic ones that pair the wrong payment."""
+    invoices = [name for name in expected if name.startswith("invoice-")]
+    truth = {name: _true_payment(index, expected[name]) for index, name in enumerate(invoices)}
+    lines, wrong = [], []
+    for match in _matches(client, batch_id):
+        names = sorted(item["filename"] for item in match["invoices"])
+        payments = [(item["txn_date"], item["amount_minor"]) for item in match["transactions"]]
+        line = (
+            f"{match['status']:<13} {match['score'] or 0:>5.1f}  {', '.join(names)}  <-  "
+            + ", ".join(f"{day} {amount / 100:.2f}" for day, amount in payments)
+        )
+        lines.append(line)
+        if match["status"] == "AUTO_MATCHED" and [truth.get(names[0])] != payments:
+            wrong.append(line)
+    return lines, wrong
+
+
+def _open_exceptions(client: TestClient, batch_id: int) -> list[str]:
+    page = _check(client.get(f"/batches/{batch_id}/exceptions?status=OPEN&page_size=200"))
+    return [f"{item['rule_code']:<6} {item['message']}" for item in page["items"]]
 
 
 def main() -> int:
@@ -139,17 +209,43 @@ def main() -> int:
             seconds = time.monotonic() - started
 
             documents = _documents(client, batch_id)
-            right, total, problems = _compare(client, documents, expected)
+            confidences: dict[str, list[float]] = {"right": [], "wrong": []}
+            right, total, problems = _compare(client, documents, expected, confidences)
+
+            started = time.monotonic()
+            _run_matching(client, batch_id)
+            matching_seconds = time.monotonic() - started
+            matches, wrong = _check_matches(client, batch_id, expected)
+            exceptions = _open_exceptions(client, batch_id)
+            run = _check(client.get(f"/batches/{batch_id}/summary"))["matching"]["last_run"]
 
     print(f"\n{len(documents)} documents in {seconds:.0f} s")
     print("Status:", dict(Counter(document["status"] for document in documents)))
     for name in total:
         print(f"  {name:<26} {right[name]} of {total[name]} correct")
+    for kind, values in confidences.items():
+        if values:
+            below = sum(value < _REVIEW_BELOW for value in values)
+            print(
+                f"  Confidence of {len(values)} {kind} values: lowest {min(values):.2f}, "
+                f"highest {max(values):.2f}, below {_REVIEW_BELOW}: {below}"
+            )
     if problems:
         print("\nDifferences:")
         print("\n".join(f"  {problem}" for problem in problems))
-    # A wrong value that nobody is asked to check is the failure that matters.
-    return 1 if any("NOT FLAGGED" in problem for problem in problems) else 0
+    print(
+        f"\nMatching took {matching_seconds:.0f} s; {run['status']}, AI available: "
+        f"{run['stats']['ai_available']}"
+    )
+    print("\n".join(f"  {line}" for line in matches))
+    print(f"\n{len(exceptions)} open exceptions:")
+    print("\n".join(f"  {line}" for line in exceptions))
+    if wrong:
+        print("\nWRONG AUTOMATIC MATCHES:")
+        print("\n".join(f"  {line}" for line in wrong))
+    # A wrong value that nobody is asked to check, or a wrong automatic match, is the failure
+    # that matters.
+    return 1 if wrong or any("NOT FLAGGED" in problem for problem in problems) else 0
 
 
 if __name__ == "__main__":

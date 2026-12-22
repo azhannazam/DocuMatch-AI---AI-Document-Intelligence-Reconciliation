@@ -15,7 +15,7 @@ import { Pagination } from "../../components/Pagination";
 import { RowAction } from "../../components/RowAction";
 import { formatDate, plural } from "../../lib/format";
 import { direction } from "../../lib/labels";
-import { AiTag } from "./FieldEditor";
+import { AiTag } from "../../components/AiTag";
 import { DeleteTransactionDialog, TransactionDialog } from "./TransactionDialog";
 
 /** Amounts are never converted, so one in another currency than the batch's has to stand out. */

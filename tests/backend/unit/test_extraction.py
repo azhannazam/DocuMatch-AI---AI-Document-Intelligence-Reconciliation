@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -693,3 +694,46 @@ def test_three_decimals(given: object) -> None:
     assert field.issue is not None
     assert "three decimals" in field.issue
     assert review(result)
+
+
+# --- Confidence (specification 9.4.5) ---
+
+
+def test_every_field_has_a_confidence() -> None:
+    result = extract()
+    found = fields(result)
+    assert all(field.confidence is not None for field in result.fields)
+    # Subtotal and tax give the total, so the amounts are certain.
+    assert found["total"].confidence == 1.0
+    assert found["invoice_number"].confidence == 1.0
+
+
+def test_amounts_that_do_not_add_up_are_less_certain() -> None:
+    result = extract(INVOICE_TEXT.replace("VAT 8%       80.00", "VAT 8%       90.00"), tax=90)
+    assert fields(result)["total"].confidence == 0.8
+
+
+def test_an_invented_value_has_low_confidence() -> None:
+    text = INVOICE_TEXT.replace("Total USD    1,080.00", "")
+    result = extract(text, total=999.5, evidence={})
+    assert (fields(result)["total"].confidence or 1) < 0.8
+
+
+def test_a_critical_field_below_the_threshold_needs_review() -> None:
+    result = extract()
+    assert not review(result)
+    unsure = tuple(
+        replace(field, confidence=0.5) if field.name == "supplier_name" else field
+        for field in result.fields
+    )
+    assert Extractor(FakeLlm()).needs_review(DocType.INVOICE, replace(result, fields=unsure), 0.8)
+    assert not Extractor(FakeLlm()).needs_review(
+        DocType.INVOICE, replace(result, fields=unsure), 0.4
+    )
+    optional = tuple(
+        replace(field, confidence=0.1) if field.name == "po_number" else field
+        for field in result.fields
+    )
+    assert not Extractor(FakeLlm()).needs_review(
+        DocType.INVOICE, replace(result, fields=optional), 0.8
+    )

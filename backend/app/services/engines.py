@@ -5,6 +5,7 @@ from typing import Any
 
 from app.clients.ollama import OllamaClient
 from app.config import Settings
+from app.pipelines.assist import MatchAssistant
 from app.pipelines.extraction import Extractor
 from app.pipelines.model_calls import ChatModel
 from app.pipelines.ocr import PageReader
@@ -27,9 +28,12 @@ class LimitedModel:
 
 
 def build_engines(settings: Settings, ollama: OllamaClient) -> Engines:
-    extractor = Extractor(LimitedModel(ollama, settings.llm_max_concurrency))
+    # One limit for every question, whichever part of the application asks it.
+    model = LimitedModel(ollama, settings.llm_max_concurrency)
+    extractor = Extractor(model)
     return Engines(
         reader=PageReader(settings.ocr_primary, settings.ocr_lang),
         extractor=extractor,
         ask_llm=extractor.ask_label,
+        assistant=MatchAssistant(model),
     )

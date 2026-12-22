@@ -8,10 +8,12 @@ from app.models.enums import (
     DocStatus,
     DocType,
     DocTypeSource,
+    ReconciliationStatus,
     TransactionSource,
 )
 from app.pipelines.types import OcrEngine, RunStatus, TextSource
 from app.schemas.common import RequestModel, UserRef
+from app.schemas.exceptions import ExceptionRow
 from app.schemas.job import JobRef
 
 
@@ -31,6 +33,7 @@ class DocumentOut(BaseModel):
     uploaded_at: str
     version: int
     job: JobRef | None
+    overall_confidence: float | None
 
 
 class BatchRef(BaseModel):
@@ -103,6 +106,8 @@ class DocumentDetail(DocumentOut):
     timings: dict[str, int]
     verified_by: UserRef | None
     verified_at: str | None
+    open_exceptions: list[ExceptionRow]
+    is_in_approved_match: bool
 
 
 class PageTextOut(BaseModel):
@@ -215,6 +220,13 @@ class InvoiceOut(RecordOut):
     currency: str | None
     total_minor: int | None
     total: str | None
+    reconciliation_status: ReconciliationStatus
+    # By automatic and approved matches.
+    allocated_minor: int
+    allocated: str
+    outstanding_minor: int | None
+    outstanding: str | None
+    confidence: float | None
 
 
 class ReceiptOut(RecordOut):
@@ -224,6 +236,8 @@ class ReceiptOut(RecordOut):
     currency: str | None
     amount_minor: int | None
     amount: str | None
+    reconciliation_status: ReconciliationStatus
+    confidence: float | None
 
 
 class TransactionOut(BaseModel):
@@ -244,8 +258,21 @@ class TransactionOut(BaseModel):
     was_corrected: bool
 
 
+class AiHintOut(BaseModel):
+    counterparty: str | None
+    references: list[str]
+
+
 class BatchTransactionOut(TransactionOut):
     filename: str
+    reconciliation_status: ReconciliationStatus
+    allocated_minor: int
+    allocated: str
+    counterparty_name: str | None
+    # What the model read in the description. Only helps to find candidates (contract, section 4).
+    ai_hint: AiHintOut | None = None
+    # The line of the other source that stands for this payment, when this one is its twin.
+    twin_of: int | None
 
 
 class AcceptedFile(BaseModel):

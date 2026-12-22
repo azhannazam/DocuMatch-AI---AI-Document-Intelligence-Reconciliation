@@ -3,7 +3,9 @@ import { Link } from "react-router";
 import { useBatchDocuments } from "../../api/hooks";
 import type { DocumentDetail } from "../../api/types";
 import { Button } from "../../components/Button";
+import { Notice } from "../../components/Notice";
 import { formatDateTime } from "../../lib/format";
+import { exceptionText } from "../../lib/reviewLabels";
 
 /** Problems with the document as a whole. */
 export function Issues({ issues }: { issues: string[] }) {
@@ -70,5 +72,52 @@ export function SelectedField({ label, value, canChange, onOpen }: SelectedField
       </p>
       <Button onClick={onOpen}>{canChange ? "Edit field" : "View field"}</Button>
     </div>
+  );
+}
+
+/** Exceptions about this document that wait for a decision. */
+export function OpenExceptions({ document }: { document: DocumentDetail }) {
+  const rows = document.open_exceptions;
+  if (rows.length === 0) return null;
+  return (
+    <section
+      aria-labelledby="open-exceptions"
+      className="rounded-md border border-line bg-surface px-3.5 py-3"
+    >
+      <h2 id="open-exceptions" className="font-semibold">
+        {rows.length === 1 ? "1 open exception" : `${rows.length} open exceptions`}
+      </h2>
+      <ul className="mt-1 flex flex-col gap-1">
+        {rows.map((row) => (
+          <li key={row.id} className="flex flex-wrap items-baseline gap-x-2">
+            <Link
+              to={`/exceptions/${row.id}`}
+              className="font-medium text-accent underline-offset-2 hover:underline max-md:inline-flex max-md:min-h-11 max-md:items-center"
+            >
+              {exceptionText(row.exception_type).title}
+            </Link>
+            <span className="min-w-0 wrap-anywhere text-muted">{row.message}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Why values that matter for matching cannot be changed, and what to do instead. */
+export function ApprovedMatchNote({ document }: { document: DocumentDetail }) {
+  return (
+    <Notice>
+      This document is part of an approved match. While it is, its number, supplier, dates, amounts
+      and currency cannot be changed, and it cannot be read again or deleted, so that the approved
+      match stays true.{" "}
+      <Link
+        to={`/batches/${document.batch_id}/reconciliation?tab=matched`}
+        className="text-accent underline underline-offset-2"
+      >
+        Unmatch it first
+      </Link>{" "}
+      if something is wrong.
+    </Notice>
   );
 }

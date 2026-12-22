@@ -14,7 +14,7 @@ from app.repositories import records
 from app.repositories.paging import PageRequest
 from app.schemas.batch import BatchCreate, BatchDetail, BatchOut, BatchUpdate, DocumentCounts
 from app.schemas.common import Page, UserRef
-from app.services import audit
+from app.services import audit, findings
 from app.services.audit import Action, Actor, EntityType
 from app.services.events import Change, EventHub
 from app.services.file_store import FileStore
@@ -40,7 +40,7 @@ def _require_idle(session: Session, batch: Batch) -> None:
     if repository.has_running_jobs(session, batch.id):
         raise ApiError(
             ErrorCode.INVALID_STATE_TRANSITION,
-            "A document of this batch is being processed. Try again when that has finished.",
+            "This batch is being processed or matched right now. Try again when that has finished.",
         )
 
 
@@ -57,7 +57,7 @@ def _check_period(start: str | None, end: str | None) -> None:
         raise invalid_field("period_end", "must not be before the start of the period")
 
 
-def _to_schema(batch: Batch, document_count: int) -> BatchOut:
+def _to_schema(batch: Batch, document_count: int, open_exceptions: int) -> BatchOut:
     return BatchOut(
         id=batch.id,
         name=batch.name,
@@ -70,6 +70,7 @@ def _to_schema(batch: Batch, document_count: int) -> BatchOut:
         closed_at=batch.closed_at,
         date_order=DateOrder(batch.date_order) if batch.date_order else None,
         document_count=document_count,
+        open_exceptions=open_exceptions,
     )
 
 
@@ -85,9 +86,14 @@ class BatchService:
     ) -> Page[BatchOut]:
         with self._db.read() as session:
             batches, total = repository.list_page(session, paging, status, name_contains)
-            counts = repository.document_counts(session, [batch.id for batch in batches])
+            ids = [batch.id for batch in batches]
+            counts = repository.document_counts(session, ids)
+            exceptions = repository.open_exception_counts(session, ids)
             return Page[BatchOut](
-                items=[_to_schema(batch, counts.get(batch.id, 0)) for batch in batches],
+                items=[
+                    _to_schema(batch, counts.get(batch.id, 0), exceptions.get(batch.id, 0))
+                    for batch in batches
+                ],
                 page=paging.page,
                 page_size=paging.page_size,
                 total=total,
@@ -103,7 +109,10 @@ class BatchService:
                 documents.total += count
                 documents.by_type[doc_type] = documents.by_type.get(doc_type, 0) + count
                 documents.by_status[status] = documents.by_status.get(status, 0) + count
-            return BatchDetail(**dict(_to_schema(batch, documents.total)), documents=documents)
+            exceptions = repository.open_exception_counts(session, [batch_id]).get(batch_id, 0)
+            return BatchDetail(
+                **dict(_to_schema(batch, documents.total, exceptions)), documents=documents
+            )
 
     def require_exists(self, batch_id: int) -> None:
         with self._db.read() as session:
@@ -127,7 +136,7 @@ class BatchService:
             session.add(batch)
             session.flush()
             _record_change(session, actor, Action.BATCH_CREATED, batch, before=None)
-            return _to_schema(batch, 0)
+            return _to_schema(batch, 0, 0)
 
     def update_batch(self, actor: Actor, batch_id: int, request: BatchUpdate) -> BatchOut:
         with self._db.write() as session:
@@ -144,23 +153,44 @@ class BatchService:
             if "date_order" in request.model_fields_set:
                 batch.date_order = request.date_order
             _check_period(batch.period_start, batch.period_end)
-            if _snapshot(batch) != before:
+            after = _snapshot(batch)
+            if after != before:
                 _record_change(session, actor, Action.BATCH_UPDATED, batch, before)
+            if (after["period_start"], after["period_end"]) != (
+                before["period_start"],
+                before["period_end"],
+            ):
+                # Whether an invoice counts as unpaid depends on the period (MIS-1).
+                findings.validate_batch(session, batch)
+                self._events.announce(session, Change(batch_id))
             return _with_count(session, batch)
 
-    def close_batch(self, actor: Actor, batch_id: int) -> BatchOut:
+    def close_batch(
+        self, actor: Actor, batch_id: int, *, acknowledge_open_exceptions: bool = False
+    ) -> BatchOut:
         with self._db.write() as session:
             batch = get_or_404(session, batch_id)
             if batch.status == BatchStatus.CLOSED:
                 raise ApiError(ErrorCode.INVALID_STATE_TRANSITION, "This batch is already closed.")
             _require_idle(session, batch)
+            open_exceptions = repository.open_exception_counts(session, [batch_id]).get(batch_id, 0)
+            if open_exceptions and not acknowledge_open_exceptions:
+                raise ApiError(
+                    ErrorCode.OPEN_EXCEPTIONS,
+                    f"This batch has {open_exceptions} open exceptions. Decide them first, or "
+                    "confirm that you want to close the batch with them.",
+                )
             before = _snapshot(batch)
             cancelled = self._queue.cancel_all_queued(session, batch)
             batch.closed_at = utc_now()
             session.flush()
             self._queue.refresh_batch(session, batch_id)
-            metadata = {"cancelled_jobs": cancelled} if cancelled else None
-            _record_change(session, actor, Action.BATCH_CLOSED, batch, before, metadata)
+            metadata: dict[str, Any] = {"cancelled_jobs": cancelled} if cancelled else {}
+            open_now = repository.open_exception_counts(session, [batch_id]).get(batch_id, 0)
+            if open_now:
+                metadata["open_exceptions"] = open_now
+            _record_change(session, actor, Action.BATCH_CLOSED, batch, before, metadata or None)
+            self._events.announce(session, Change(batch_id))
             return _with_count(session, batch)
 
     def reopen_batch(self, actor: Actor, batch_id: int) -> BatchOut:
@@ -186,7 +216,9 @@ class BatchService:
             before = _snapshot(batch) | {
                 "document_count": document_repository.count_in_batch(session, batch_id)
             }
-            self._queue.cancel_all_queued(session, batch)
+            self._queue.cancel_all_queued(session, batch, settle=False)
+            # Everything else of the batch goes with it by ON DELETE CASCADE. Rows of all its
+            # statements are deleted in one statement, so the links between twins hold until then.
             records.delete_records(session, document_repository.ids_in_batch(session, batch_id))
             session.delete(batch)
             self._events.announce(session, Change(batch_id, batch_deleted=True))
@@ -203,7 +235,11 @@ class BatchService:
 
 
 def _with_count(session: Session, batch: Batch) -> BatchOut:
-    return _to_schema(batch, document_repository.count_in_batch(session, batch.id))
+    return _to_schema(
+        batch,
+        document_repository.count_in_batch(session, batch.id),
+        repository.open_exception_counts(session, [batch.id]).get(batch.id, 0),
+    )
 
 
 def _record_change(

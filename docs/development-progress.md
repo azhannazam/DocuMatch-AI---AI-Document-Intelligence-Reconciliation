@@ -6,7 +6,7 @@ Updated 2026-12-22. Phases follow section 16 of the specification.
 |---|---|---|
 | 1 Foundation | M1 | **Complete** |
 | 2 AI integration | M2 | **Complete** |
-| 3 Intelligent processing | M3 | Not started |
+| 3 Intelligent processing | M3 | **Complete** |
 | 4 Engineering quality | M4 | Not started |
 | 5 Deployment and documentation | M5 | Not started |
 
@@ -128,6 +128,90 @@ the third because of a single finding. The last verdict was go.
 - A receipt whose tip is labelled only "Service" can keep the amount before the tip, if the model picks that amount.
 - A customer name without a "Bill to" label can be taken for the supplier if the model makes that mistake.
 - The layouts of real banks were rebuilt from memory. Try your own statements and check the result.
+
+# Phase 3
+
+## M3 checklist
+
+"The reference scenario produces auto-matches, suggestions and exceptions; a reviewer can approve and reject; no
+reconciled status exists without gates passing or human approval."
+
+| Check | Result | Evidence |
+|---|---|---|
+| Sample set produces auto-matches, suggestions and exceptions | Pass | `scripts/try_sample_data.py` with the real model: 8 automatic matches, 8 suggestions (one covering two invoices paid together), 10 exceptions; no wrong automatic match |
+| A reviewer approves and rejects matches and exceptions | Pass | Browser tests on both layouts; integration tests for every decision |
+| No reconciled status without passing gates or a person | Pass | A database check refuses an automatic match whose gates failed; only a person's decision creates `APPROVED`; tested, and attacked by the engines QA |
+| Confidence scoring and review routing | Pass | Spec 9.4.5; on the sample set all 197 values were correct, with confidence from 0.90 to 1.00 |
+| Receipts, statement and listing twins, duplicates, suspicious rules | Pass | Engine unit tests, property tests with Hypothesis, integration tests |
+| One-to-many | Pass, suggestions only | D42 |
+| Upgrade of a Phase 2 database | Pass | Migration 0003, upgrade and downgrade tested |
+
+The sample set is synthetic and was used during development, so these are working checks and **not accuracy figures**.
+Reading the 27 documents took 144 s and matching 3 s, on an RTX 3070 Ti that another program was also using. Matching a
+batch of 200 invoices and 2,000 payments took 0.8 s through the API.
+
+## Phase 3 tasks
+
+Done: confidence scoring; matching engine (candidates, gates, score, decision, allocation, status derivation); receipts;
+statement and listing twins; duplicate and suspicious-payment rules; validation and the exception lifecycle; the AI match
+assistant (reading unclear descriptions, explaining close calls); reconciliation, match, exception and settings pages;
+batch summary; matching by hand; approve, reject, unmatch and undo.
+
+Moved to Phase 4: Excel and PDF export and the audit page (see Deferred items in [technical-design.md](technical-design.md)).
+
+## Test results
+
+Run on Windows 11, 2026-12-22.
+
+| Suite | Result |
+|---|---|
+| Backend (Pytest, Python 3.11) | 1,349 passed, 96% line and branch coverage; engines 97% |
+| Tests with the real models (`pytest -m llm`) | 4 passed |
+| Frontend (Vitest) | 272 passed |
+| Browser (Playwright, Chromium, desktop and phone size) | 25 passed |
+| Ruff, mypy, ESLint, Prettier, TypeScript, production build | No errors |
+
+## Independent QA of Phase 3
+
+**Engines.** A tester who did not write the engines attacked them three times with hand-made cases and a fuzzer
+(6,000 random batches). The first two verdicts were no-go; the third was go.
+
+| Finding | Severity | State |
+|---|---|---|
+| Account, PO, card and date-like numbers could count as the invoice number and make a match automatic | High | Fixed (D35) |
+| A short supplier name matched a longer company ("Acme" and "ACME LOGISTICS") | High | Fixed (D36) |
+| Supplier payments with "fee" or "charge" in the text were treated as bank charges | Medium | Fixed |
+| The name limit was skipped after words such as MOBILE or ONLINE | Medium | Fixed |
+| An AI hint could make a match automatic | Medium | Fixed (D37) |
+| Several payments naming the same invoice let one be matched automatically | Medium | Fixed |
+| Suspicious rules counted suggestions as matched | Medium | Fixed |
+| Large batches took 8 to 18 s | Medium | Fixed: under 1 s |
+| Words in front of a supplier's name are not limited | Low | Accepted, D36 |
+| At most 100 payments are compared with one invoice | Low | Accepted, D38 |
+
+**Whole system.** A second tester used the running application through the browser (desktop and phone size) and the
+API, in every role, with the fake and the real model. The first verdict was no-go because of two High findings. All
+findings were fixed with regression tests; the second check, which also attacked the fixes, was go.
+
+| Finding | Severity | State |
+|---|---|---|
+| Lowering the amount of a matched statement line failed with an internal error | High | Fixed, tested |
+| Unmatch by two reviewers at once could take back a rejection, so matching paired the records again | High | Fixed: the page sends the status it showed, and a changed match is refused (409), tested |
+| A payment text with the invoice number after the name ("BRAVO TOOLS BT-77702") was never matched automatically | Medium | Fixed (D36), tested |
+| On a phone, a message covered buttons after deciding an exception | Low | Fixed: messages appear at the top on phones |
+| Keyboard focus was lost after deciding an exception | Low | Fixed, tested |
+| The same invoice and payment pair could be given twice in one match, or matched again by hand | Low | Fixed: refused, tested |
+| The amount message was misleading when a person used only part of a payment | Low | Fixed, tested |
+| "Invoices not fully paid" left out the suggested ones | Low | Fixed: the link now says "unmatched or partly paid"; suggested ones are under "to approve" |
+| A longer supplier name with digits ("Acme 2GO") in the batch does not stop an automatic match to "Acme" | Low | Accepted: the payment must also quote Acme's invoice number and amount; D36 |
+
+## Known limits
+
+- A supplier name with extra words in front ("GLOBAL ACME TRADING" for "Acme Trading") can still match fully (D36).
+- Words with digits after a name ("ACME 2GO", "ACME HK-123") are not seen as a longer name (D36).
+- On a phone, a message covers the row of batch links at the top for a few seconds; it can be dismissed.
+- A payment that is a little short leaves the invoice partly paid; there is no write-off (D43).
+- Matches by hand use one currency (D44); exports and the audit page come in Phase 4.
 
 # Open points
 

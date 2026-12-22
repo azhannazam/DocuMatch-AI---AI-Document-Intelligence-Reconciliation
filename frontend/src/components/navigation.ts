@@ -2,13 +2,16 @@ import {
   FileUp,
   Files,
   FolderOpen,
+  GitCompareArrows,
   LayoutList,
   Settings,
+  Flag,
   Table2,
   type LucideIcon,
 } from "lucide-react";
 import { useBatch, useDocument } from "../api/hooks";
-import { useBatchInAddress, useDocumentInAddress } from "../lib/route";
+import { useException } from "../api/review";
+import { useBatchInAddress, useDocumentInAddress, useExceptionInAddress } from "../lib/route";
 import { usePermissions } from "./userContext";
 
 export type NavItem = {
@@ -18,6 +21,8 @@ export type NavItem = {
   end?: boolean;
   /** Marks the item although the open page has another address. */
   contains?: boolean;
+  /** On phones the item is in the tab bar at the bottom instead of the bar under the top. */
+  bottom?: boolean;
 };
 
 export const batchesItem: NavItem = { to: "/batches", label: "Batches", icon: LayoutList };
@@ -27,8 +32,11 @@ export const settingsItem: NavItem = { to: "/settings", label: "Settings", icon:
 export function useCurrentBatch(): { id: number; section: string } | undefined {
   const batch = useBatchInAddress();
   const documentId = useDocumentInAddress();
+  const exceptionId = useExceptionInAddress();
   const { data: document } = useDocument(documentId);
+  const { data: exception } = useException(exceptionId);
   if (batch) return batch;
+  if (exception) return { id: exception.batch_id, section: "exceptions" };
   return document && { id: document.batch_id, section: "documents" };
 }
 
@@ -36,6 +44,7 @@ export function useCurrentBatch(): { id: number; section: string } | undefined {
 export function useBatchNavigation(): { name: string; items: NavItem[] } | null {
   const current = useCurrentBatch();
   const inDocument = useDocumentInAddress() !== undefined;
+  const inException = useExceptionInAddress() !== undefined;
   const can = usePermissions();
   const { data: batch } = useBatch(current?.id);
   if (!batch) return null;
@@ -45,6 +54,20 @@ export function useBatchNavigation(): { name: string; items: NavItem[] } | null 
     { to: base, label: "Overview", icon: FolderOpen, end: true },
     { to: `${base}/documents`, label: "Documents", icon: Files, contains: inDocument },
     { to: `${base}/data`, label: "Data", icon: Table2 },
+    {
+      to: `${base}/reconciliation`,
+      label: "Reconciliation",
+      icon: GitCompareArrows,
+      contains: current?.section.startsWith("match/") === true,
+      bottom: true,
+    },
+    {
+      to: `${base}/exceptions`,
+      label: "Exceptions",
+      icon: Flag,
+      contains: inException,
+      bottom: true,
+    },
   ];
   if (can.batch(batch).change) {
     items.push({ to: `${base}/upload`, label: "Upload", icon: FileUp });

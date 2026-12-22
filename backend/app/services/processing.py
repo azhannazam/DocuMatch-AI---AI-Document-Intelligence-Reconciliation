@@ -13,7 +13,9 @@ from typing import Protocol, cast
 from app.db import Database
 from app.errors import ErrorCode
 from app.models import Batch, DocStatus, DocType, DocTypeSource, Document
+from app.pipelines.assist import MatchAssistant
 from app.pipelines.classify import classify
+from app.pipelines.confidence import statement_confidence
 from app.pipelines.extraction import Extractor
 from app.pipelines.statement_pdf import read_statement
 from app.pipelines.types import (
@@ -25,9 +27,10 @@ from app.pipelines.types import (
     PipelineError,
 )
 from app.services import review_notes
+from app.services import settings as settings_service
 from app.services.file_store import FileStore
 from app.services.file_validation import SPREADSHEET_MIME_TYPES
-from app.services.job_queue import ClaimedJob, JobQueue
+from app.services.job_queue import ClaimedJob, DocumentJob, JobQueue
 from app.services.mappings import MappingService
 from app.services.record_fields import RECORD_TYPES, STATEMENT_TYPES
 from app.services.results import Findings, ResultStore, load_pages
@@ -55,7 +58,9 @@ class FieldExtraction(Protocol):
         date_order: DateOrder | None,
     ) -> tuple[ExtractionResult, tuple[ExtractionAttempt, ...]]: ...
 
-    def needs_review(self, doc_type: DocType, result: ExtractionResult) -> bool: ...
+    def needs_review(
+        self, doc_type: DocType, result: ExtractionResult, threshold: float
+    ) -> bool: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,6 +71,8 @@ class Engines:
     extractor: FieldExtraction
     # Settles unclear document types. None leaves them to a reviewer.
     ask_llm: Callable[[str, list[str]], str | None] | None = None
+    # Reads unclear bank descriptions and explains suggestions. None works without the model.
+    assistant: MatchAssistant | None = None
 
 
 class JobInterruptedError(Exception):
@@ -82,6 +89,8 @@ class _Task:
     currency: str
     date_order: DateOrder | None
     mapping: UsedMapping | None
+    # The setting review_confidence_threshold.
+    threshold: float
 
 
 class DocumentProcessor:
@@ -101,7 +110,7 @@ class DocumentProcessor:
         self._mappings = mappings
         self._engines = engines
 
-    def process(self, claimed: ClaimedJob) -> None:
+    def process(self, claimed: DocumentJob) -> None:
         """Run a claimed job to its end. Every failure is stored, none is raised."""
         findings = Findings(DocType.UNKNOWN)
         with self._files.page_workspace() as workspace:
@@ -125,7 +134,7 @@ class DocumentProcessor:
                 findings.pages = None  # Storing them may be what failed.
                 self._store.fail(claimed, findings, code, message, retryable=False)
 
-    def _load(self, claimed: ClaimedJob) -> _Task:
+    def _load(self, claimed: DocumentJob) -> _Task:
         with self._db.read() as session:
             document = session.get(Document, claimed.document_id)
             batch = session.get(Batch, claimed.batch_id)
@@ -141,9 +150,10 @@ class DocumentProcessor:
                 currency=batch.currency,
                 date_order=DateOrder(batch.date_order) if batch.date_order else None,
                 mapping=review_notes.read(document).mapping,
+                threshold=settings_service.load(session).review_confidence_threshold,
             )
 
-    def _run(self, claimed: ClaimedJob, task: _Task, findings: Findings, workspace: Path) -> None:
+    def _run(self, claimed: DocumentJob, task: _Task, findings: Findings, workspace: Path) -> None:
         if task.path is None:
             raise PipelineError(
                 "CORRUPT_FILE", "The stored file is missing. Delete the document and upload it."
@@ -177,11 +187,12 @@ class DocumentProcessor:
             findings.status = DocStatus.MAPPING_REQUIRED
             return
         findings.statement, findings.notes = imported
+        findings.confidence = statement_confidence(findings.statement, ())
         findings.status = import_status(findings.notes)
 
     def _read_pages(
         self,
-        claimed: ClaimedJob,
+        claimed: DocumentJob,
         task: _Task,
         path: Path,
         findings: Findings,
@@ -205,7 +216,7 @@ class DocumentProcessor:
 
     def _extract(
         self,
-        claimed: ClaimedJob,
+        claimed: DocumentJob,
         task: _Task,
         path: Path,
         pages: tuple[PageText, ...],
@@ -227,7 +238,8 @@ class DocumentProcessor:
             currency = next((item.value for item in result.fields if item.name == "currency"), None)
             foreign = review_notes.record_currency_issue(currency, task.currency)
             findings.notes = ReviewNotes(issues=(*result.issues, *foreign))
-            if not foreign and not self._engines.extractor.needs_review(doc_type, result):
+            needs_review = self._engines.extractor.needs_review(doc_type, result, task.threshold)
+            if not foreign and not needs_review:
                 findings.status = DocStatus.EXTRACTED
         elif doc_type in STATEMENT_TYPES:
             with _timed(findings, "extracting"):
@@ -236,6 +248,7 @@ class DocumentProcessor:
                 )
             extra = () if statement.rows or statement.issues else (_NO_ROWS,)
             findings.statement = statement
+            findings.confidence = statement_confidence(statement, pages)
             findings.notes = ReviewNotes.of_import(statement, None, task.currency, extra)
             if not statement.used_llm:
                 findings.status = import_status(findings.notes)
@@ -247,7 +260,7 @@ def import_status(notes: ReviewNotes) -> DocStatus:
     return DocStatus.NEEDS_REVIEW if notes.issues else DocStatus.EXTRACTED
 
 
-def _stop_if_abandoned(claimed: ClaimedJob) -> None:
+def _stop_if_abandoned(claimed: DocumentJob) -> None:
     if claimed.abandoned.is_set():
         raise JobInterruptedError
 

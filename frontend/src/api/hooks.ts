@@ -23,6 +23,7 @@ import type {
   MappingInput,
   Page,
   ReceiptRow,
+  ReconciliationStatus,
   Role,
   TechnicalDetails,
   Transaction,
@@ -44,6 +45,11 @@ export const keys = {
   data: (batchId: number) => ["data", batchId] as const,
   /** One document, and everything that belongs to it. */
   document: (id: number) => ["document", id] as const,
+  /** Matching results of a batch: summary, matches, candidates and exceptions. */
+  review: (batchId: number) => ["review", batchId] as const,
+  match: (id: number) => ["match", id] as const,
+  exception: (id: number) => ["exception", id] as const,
+  settings: ["settings"] as const,
 };
 
 /* ---------- Session ---------- */
@@ -268,6 +274,9 @@ export function invalidateBatchContents(client: QueryClient, batchId: number): P
     client.invalidateQueries({ queryKey: keys.documents(batchId) }),
     client.invalidateQueries({ queryKey: keys.data(batchId) }),
     client.invalidateQueries({ queryKey: keys.batches }),
+    client.invalidateQueries({ queryKey: keys.review(batchId) }),
+    client.invalidateQueries({ queryKey: ["match"] }),
+    client.invalidateQueries({ queryKey: ["exception"] }),
   ]);
 }
 
@@ -382,9 +391,16 @@ export function useChangeDocument(id: number, batchId: number) {
 
 export type DataFilters = {
   page: number;
+  page_size?: number;
   q?: string;
   direction?: Direction;
   source_type?: TransactionSource;
+  reconciliation_status?: readonly ReconciliationStatus[];
+  amount_min?: string;
+  amount_max?: string;
+  date_from?: string;
+  date_to?: string;
+  include_twins?: boolean;
 };
 type DataRows = { invoices: InvoiceRow; receipts: ReceiptRow; transactions: TransactionRow };
 
@@ -397,7 +413,7 @@ export function useBatchData<K extends keyof DataRows>(
     queryKey: [...keys.data(batchId), kind, filters],
     queryFn: ({ signal }) =>
       api<Page<DataRows[K]>>(`/batches/${batchId}/${kind}`, {
-        query: { ...filters, page_size: PAGE_SIZE },
+        query: { page_size: PAGE_SIZE, ...filters },
         signal,
       }),
     placeholderData: keepPreviousData,

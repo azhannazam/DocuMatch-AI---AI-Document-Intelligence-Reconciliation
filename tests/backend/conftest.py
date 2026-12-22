@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import timedelta
 from functools import partial
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from argon2 import PasswordHasher
@@ -14,8 +14,9 @@ from fastapi.testclient import TestClient
 from app import security
 from app.container import Container
 from app.main import create_app
+from app.pipelines.assist import MatchAssistant
 from app.services.processing import Engines
-from fakes import FakeExtractor, FakeReader
+from fakes import FakeAssistant, FakeExtractor, FakeReader
 from support import PASSWORD, make_settings, new_client
 
 
@@ -97,9 +98,11 @@ MakeEnv = Callable[..., Env]
 
 @pytest.fixture
 def make_env(run_app: RunApp, tmp_path: Path) -> MakeEnv:
-    def make(**settings: Any) -> Env:
+    def make(*, assistant: FakeAssistant | None = None, **settings: Any) -> Env:
+        """``assistant`` stands in for the model in matching; without one there is no AI."""
         reader, extractor = FakeReader(), FakeExtractor()
-        app = run_app(engines=Engines(reader, extractor), **settings)
+        engines = Engines(reader, extractor, assistant=cast(MatchAssistant | None, assistant))
+        app = run_app(engines=engines, **settings)
         admin = new_client(app)
         response = admin.post(
             "/setup/admin",

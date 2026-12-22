@@ -83,3 +83,21 @@ class EntityKind(StrEnum):
     INVOICE = "INVOICE"
     RECEIPT = "RECEIPT"
     BANK_TRANSACTION = "BANK_TRANSACTION"
+
+
+class MatchOrigin(StrEnum):
+    ENGINE = "ENGINE"
+    MANUAL = "MANUAL"
+
+
+class MatchingRunStatus(StrEnum):
+    RUNNING = "RUNNING"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+
+
+class ExceptionStatus(StrEnum):
+    OPEN = "OPEN"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    RESOLVED = "RESOLVED"

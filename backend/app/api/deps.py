@@ -1,16 +1,19 @@
 """Request dependencies: services, the current user, role checks and shared parameters."""
 
+import re
 from collections.abc import Callable
+from datetime import date
 from typing import Annotated, cast
 
 from fastapi import Depends, Path, Query, Request
 from fastapi.responses import Response
 
 from app.container import Container
-from app.errors import ApiError, ErrorCode
+from app.errors import ApiError, ErrorCode, ErrorDetail
 from app.middleware import SESSION_COOKIE_STATE
-from app.models import Role
+from app.models import ReconciliationStatus, Role
 from app.repositories.paging import PageRequest
+from app.repositories.records import RecordFilter
 from app.services.users import CurrentUser
 
 SESSION_COOKIE = "dm_session"
@@ -83,3 +86,43 @@ def _search(q: Annotated[str, Query(max_length=200)] = "") -> str:
 Paging = Annotated[PageRequest, Depends(_paging)]
 Search = Annotated[str, Depends(_search)]
 RowId = Annotated[int, Path(ge=1, le=_MAX_SQLITE_INTEGER)]
+
+
+_AMOUNT = re.compile(r"-?\d{1,12}(\.\d{1,2})?")
+
+
+def amount_query(name: str, text: str | None) -> int | None:
+    """``"12.50"`` in minor units."""
+    if text is None or not text.strip():
+        return None
+    value = text.strip()
+    if not _AMOUNT.fullmatch(value):
+        raise ApiError(
+            ErrorCode.VALIDATION_ERROR,
+            "Some fields are not valid.",
+            [ErrorDetail(name, 'write an amount like "12.50"')],
+        )
+    whole, _, cents = value.lstrip("-").partition(".")
+    minor = int(whole) * 100 + int(cents.ljust(2, "0") or 0)
+    return -minor if value.startswith("-") else minor
+
+
+def _record_filter(
+    q: Search,
+    reconciliation_status: Annotated[list[ReconciliationStatus] | None, Query()] = None,
+    amount_min: Annotated[str | None, Query(max_length=20)] = None,
+    amount_max: Annotated[str | None, Query(max_length=20)] = None,
+    date_from: date | None = None,
+    date_to: date | None = None,
+) -> RecordFilter:
+    return RecordFilter(
+        search=q,
+        statuses=[status.value for status in reconciliation_status or ()],
+        amount_min=amount_query("amount_min", amount_min),
+        amount_max=amount_query("amount_max", amount_max),
+        date_from=date_from.isoformat() if date_from else None,
+        date_to=date_to.isoformat() if date_to else None,
+    )
+
+
+Records = Annotated[RecordFilter, Depends(_record_filter)]

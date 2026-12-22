@@ -1,5 +1,7 @@
 import { MapPin, TriangleAlert, Undo2 } from "lucide-react";
 import type { ChangeEvent } from "react";
+import { AiTag } from "../../components/AiTag";
+import { ConfidenceBadge } from "../../components/ConfidenceBadge";
 import { cx } from "../../components/cx";
 import { control } from "../../components/Field";
 import type { Field } from "../../api/types";
@@ -183,22 +185,10 @@ function Origin({ field, dirty, byHand }: OriginProps) {
     );
   }
   return (
-    <span id={id} className="shrink-0">
+    <span id={id} className="flex shrink-0 items-center gap-1">
+      <ConfidenceBadge value={field.confidence} subject="Confidence" />
       <AiTag />
       <span className="sr-only">Read by AI</span>
-    </span>
-  );
-}
-
-/** Marks a value that comes from the model and not from a person. */
-export function AiTag() {
-  return (
-    <span
-      aria-hidden
-      title="Read by AI"
-      className="inline-block rounded-sm border border-info px-1 text-xs font-semibold text-info"
-    >
-      AI
     </span>
   );
 }

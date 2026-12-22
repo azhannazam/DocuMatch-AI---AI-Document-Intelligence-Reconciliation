@@ -2,22 +2,31 @@
 
 from dataclasses import dataclass
 
+from sqlalchemy.orm import Session
+
 from app.clients.ollama import OllamaClient
 from app.config import Settings
 from app.db import Database
+from app.schemas.settings import MatchingSettings
 from app.security import LoginLimiter, Passwords, Sessions, load_or_create_secret
+from app.services import batch_data
 from app.services.batches import BatchService
 from app.services.documents import DocumentService
 from app.services.engines import build_engines
 from app.services.events import EventHub
+from app.services.exception_service import ExceptionService
 from app.services.file_store import FileStore
 from app.services.health import HealthService
-from app.services.job_queue import JobQueue
+from app.services.job_queue import BatchJob, ClaimedJob, DocumentJob, JobQueue
 from app.services.mappings import MappingService
+from app.services.matches import MatchService
+from app.services.matching import MatchingService
 from app.services.processing import DocumentProcessor, Engines
 from app.services.record_lists import RecordLists
 from app.services.results import ResultStore
 from app.services.reviews import ReviewService
+from app.services.settings import SettingsService
+from app.services.summary import SummaryService
 from app.services.users import UserService
 from app.services.worker import Worker
 
@@ -42,6 +51,11 @@ class Container:
     reviews: ReviewService
     mappings: MappingService
     records: RecordLists
+    settings_service: SettingsService
+    matching: MatchingService
+    matches: MatchService
+    exceptions: ExceptionService
+    summary: SummaryService
 
     def start(self) -> None:
         """Begin background work. Call on the event loop that serves the requests."""
@@ -78,9 +92,19 @@ def build_container(settings: Settings, engines: Engines | None = None) -> Conta
     queue = JobQueue(db, events)
     mappings = MappingService(db, files, events)
     store = ResultStore(db, files, queue)
-    processor = DocumentProcessor(
-        db, files, queue, store, mappings, engines or build_engines(settings, ollama)
-    )
+    parts = engines or build_engines(settings, ollama)
+    processor = DocumentProcessor(db, files, queue, store, mappings, parts)
+    matching = MatchingService(db, queue, events, parts.assistant)
+
+    def process(claimed: ClaimedJob) -> None:
+        if isinstance(claimed, DocumentJob):
+            processor.process(claimed)
+        elif isinstance(claimed, BatchJob):
+            matching.process(claimed)
+
+    def settings_changed(session: Session, changed: MatchingSettings) -> None:
+        batch_data.settings_changed(session, events, changed)
+
     documents = DocumentService(
         db,
         files,
@@ -104,8 +128,13 @@ def build_container(settings: Settings, engines: Engines | None = None) -> Conta
         health=HealthService(db, ollama, settings.ollama_model, settings.max_upload_mb),
         events=events,
         queue=queue,
-        worker=Worker(queue, processor.process, settings.job_workers),
+        worker=Worker(queue, process, settings.job_workers),
         reviews=ReviewService(db, queue, events),
         mappings=mappings,
         records=RecordLists(db),
+        settings_service=SettingsService(db, settings_changed),
+        matching=matching,
+        matches=MatchService(db, events),
+        exceptions=ExceptionService(db, events),
+        summary=SummaryService(db, queue),
     )

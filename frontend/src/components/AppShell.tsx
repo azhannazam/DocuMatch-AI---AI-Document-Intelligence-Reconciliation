@@ -138,49 +138,59 @@ function BatchTabs() {
   if (!batch) return null;
   return (
     <nav aria-label="Batch pages" className="flex border-b border-line bg-surface px-2">
-      {batch.items.map(({ to, label, end, contains }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={end}
-          className={({ isActive }) =>
-            cx(
-              "flex min-h-11 flex-1 items-center justify-center border-b-2 px-2 focus-visible:-outline-offset-2",
-              isActive || contains
-                ? "border-accent font-semibold text-accent"
-                : "border-transparent",
-            )
-          }
-        >
-          {label}
-        </NavLink>
-      ))}
+      {batch.items
+        .filter((item) => !item.bottom)
+        .map(({ to, label, end, contains }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              cx(
+                "flex min-h-11 flex-1 items-center justify-center border-b-2 px-2 focus-visible:-outline-offset-2",
+                isActive || contains
+                  ? "border-accent font-semibold text-accent"
+                  : "border-transparent",
+              )
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
     </nav>
   );
 }
 
+/** Phone: the main places, and the review pages of the open batch (spec 8.1). */
 function TabBar() {
+  const batch = useBatchNavigation();
   const inBatch = useCurrentBatch() !== undefined;
+  const { pathname } = useLocation();
+  const review = batch?.items.filter((item) => item.bottom) ?? [];
+  // "Batches" stays marked in a batch, unless one of the batch's review pages is open.
+  const inReview = review.some((item) => item.contains || pathname.startsWith(item.to));
   return (
     <nav
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-surface pb-(--safe-bottom)"
     >
-      {[batchesItem, settingsItem].map(({ to, label, icon: Icon }) => (
+      {[batchesItem, ...review, settingsItem].map(({ to, label, icon: Icon, contains }) => (
         <NavLink
           key={to}
           to={to}
-          className={({ isActive }) =>
-            cx(
-              "flex h-[calc(var(--tabbar)-1px)] flex-1 flex-col items-center justify-center gap-0.5 text-sm focus-visible:-outline-offset-2",
-              isActive || (inBatch && to === batchesItem.to)
-                ? "font-semibold text-accent"
-                : "text-muted",
-            )
-          }
+          // In a review page, Batches is not the open page.
+          end={to === batchesItem.to && inReview}
+          className={({ isActive }) => {
+            const marked =
+              to === batchesItem.to ? (isActive || inBatch) && !inReview : isActive || contains;
+            return cx(
+              "flex h-[calc(var(--tabbar)-1px)] min-w-0 flex-auto flex-col items-center justify-center gap-0.5 px-1 text-sm focus-visible:-outline-offset-2",
+              marked ? "font-semibold text-accent" : "text-muted",
+            );
+          }}
         >
           <Icon aria-hidden className="size-5" />
-          {label}
+          <span className="max-w-full truncate">{label}</span>
         </NavLink>
       ))}
     </nav>

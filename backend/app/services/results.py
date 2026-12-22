@@ -24,6 +24,7 @@ from app.models import (
     InvoiceLineItem,
 )
 from app.pipelines import normalise
+from app.pipelines.confidence import document_confidence
 from app.pipelines.types import (
     ExtractedField,
     ExtractionAttempt,
@@ -38,10 +39,10 @@ from app.pipelines.types import (
 )
 from app.repositories import records as repository
 from app.schemas.common import has_unprintable_characters
-from app.services import audit, review_notes
-from app.services.audit import AI, SYSTEM, Action, EntityType
+from app.services import audit, batch_data, review_notes
+from app.services.audit import AI, SYSTEM, Action, Actor, EntityType
 from app.services.file_store import FileStore
-from app.services.job_queue import ClaimedJob, JobQueue
+from app.services.job_queue import DocumentJob, JobQueue
 from app.services.record_fields import MAX_TEXT, RECORD_TYPES, FieldSpec, Kind
 from app.services.review_notes import ReviewNotes
 from app.timeutil import utc_now
@@ -65,6 +66,8 @@ class Findings:
     notes: ReviewNotes = field(default_factory=ReviewNotes)
     status: DocStatus = DocStatus.NEEDS_REVIEW
     timings: dict[str, int] = field(default_factory=dict)
+    # Of a statement or listing. That of an invoice or receipt follows from its fields.
+    confidence: float | None = None
 
 
 class ResultStore:
@@ -73,7 +76,7 @@ class ResultStore:
         self._files = files
         self._queue = queue
 
-    def complete(self, claimed: ClaimedJob, findings: Findings) -> None:
+    def complete(self, claimed: DocumentJob, findings: Findings) -> None:
         with (
             self._files.page_swap(claimed.batch_id, claimed.document_id) as swap,
             self._db.write() as session,
@@ -86,7 +89,7 @@ class ResultStore:
             if findings.pages is not None and findings.images is not None:
                 _replace_pages(session, document, findings.pages, swap.place(findings.images))
             _add_runs(session, document, findings.attempts)
-            notes = replace_records(session, document, findings)
+            notes = replace_records(session, document, findings, SYSTEM)
             document.doc_type = findings.doc_type.value
             document.status = findings.status.value
             document.error_code = document.error_message = None
@@ -94,6 +97,7 @@ class ResultStore:
             document.version += 1
             review_notes.write(document, notes)
             self._queue.succeed(session, job, document)
+            batch_data.settle(session, None, document.batch_id, [document.id])
             audit.record(
                 session,
                 AI if findings.attempts else SYSTEM,
@@ -112,7 +116,7 @@ class ResultStore:
         )
 
     def fail(
-        self, claimed: ClaimedJob, findings: Findings, code: str, message: str, *, retryable: bool
+        self, claimed: DocumentJob, findings: Findings, code: str, message: str, *, retryable: bool
     ) -> None:
         with (
             self._files.page_swap(claimed.batch_id, claimed.document_id) as swap,
@@ -157,7 +161,7 @@ def _outcome(document: Document) -> dict[str, Any]:
     return outcome
 
 
-def _job_metadata(claimed: ClaimedJob) -> dict[str, Any]:
+def _job_metadata(claimed: DocumentJob) -> dict[str, Any]:
     return {"job_id": claimed.id, "attempt": claimed.attempt}
 
 
@@ -264,14 +268,25 @@ def _add_runs(
 # --- Business data ---
 
 
-def replace_records(session: Session, document: Document, findings: Findings) -> ReviewNotes:
-    """Replace the document's business data and return the notes that go with it."""
-    repository.delete_records(session, [document.id])
+def replace_records(
+    session: Session, document: Document, findings: Findings, actor: Actor
+) -> ReviewNotes:
+    """Replace the document's business data and return the notes that go with it. Sets the
+    document's confidence as well.
+    """
+    batch_data.delete_document_records(
+        session, document.batch_id, [document.id], actor, "The document's data was replaced."
+    )
+    document.overall_confidence = None
     if findings.statement is not None:
         _add_transactions(session, document, findings.doc_type, findings.statement)
+        document.overall_confidence = findings.confidence
     if findings.record is None:
         return findings.notes
     field_issues = _add_record(session, document, findings.doc_type, findings.record)
+    document.overall_confidence = document_confidence(
+        findings.doc_type, {item.name: item.confidence for item in findings.record.fields}
+    )
     return replace(findings.notes, field_issues=field_issues)
 
 
@@ -305,6 +320,7 @@ def _add_record(
                 ai_value=_model_answer(extracted, values[spec.name]),
                 final_value=values[spec.name],
                 is_grounded=int(extracted.is_grounded) if extracted and extracted.value else None,
+                confidence=extracted.confidence if extracted else None,
                 page_number=extracted.page if extracted else None,
                 bbox_json=json.dumps(extracted.box) if extracted and extracted.box else None,
             )

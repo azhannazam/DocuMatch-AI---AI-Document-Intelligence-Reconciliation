@@ -3,6 +3,7 @@
 The agreement between backend and frontend for everything implemented in Phase 1.
 It narrows Section 7 of the specification to what exists today; later phases extend it.
 Processing, review and records are in [phase-2-contract.md](phase-2-contract.md), which wins where the two differ.
+Matching, exceptions, the batch summary and matching settings are in [phase-3-contract.md](phase-3-contract.md).
 Interactive documentation is served by the backend at `/api/v1/docs`.
 
 ## Conventions

@@ -21,6 +21,7 @@ from app.models import (
     InvoiceLineItem,
     Receipt,
 )
+from app.pipelines.confidence import document_confidence
 from app.pipelines.types import ExtractionResult, LineItem
 from app.repositories import records as repository
 from app.schemas.document import (
@@ -32,7 +33,7 @@ from app.schemas.document import (
     TransactionCorrection,
     TypeChange,
 )
-from app.services import arithmetic, audit, review_notes
+from app.services import arithmetic, audit, batch_data, review_notes
 from app.services.audit import Action, Actor, EntityType
 from app.services.document_access import EDITABLE, get_for_change
 from app.services.document_views import document_detail, optional_amount
@@ -63,6 +64,29 @@ _WITHOUT_DATA = {
     DocStatus.NEEDS_REVIEW,
 }
 _TRANSACTION_SPECS = {spec.name: spec for spec in TRANSACTION_FIELDS}
+# Values that matching looks at. Changing them removes the system's matches of the record and is
+# refused while the record is in an approved match.
+MATCHED_FIELDS = {
+    DocType.INVOICE: {
+        "invoice_number",
+        "supplier_name",
+        "invoice_date",
+        "due_date",
+        "currency",
+        "subtotal",
+        "tax",
+        "total",
+    },
+    DocType.RECEIPT: {
+        "receipt_number",
+        "payee_name",
+        "payment_date",
+        "amount",
+        "currency",
+        "referenced_invoice_number",
+    },
+}
+_CHECKED = {DocStatus.EXTRACTED, DocStatus.VERIFIED}
 
 
 class ReviewService:
@@ -112,10 +136,11 @@ class ReviewService:
             document.version += 1
             if request.doc_type in RECORD_TYPES:
                 empty = Findings(request.doc_type, record=ExtractionResult(fields=()))
-                replace_records(session, document, empty)
+                replace_records(session, document, empty, actor)
             review_notes.reset(document)
             session.flush()
             self._queue.refresh_batch(session, document.batch_id)
+            batch_data.settle(session, self._events, document.batch_id)
             audit.record(
                 session,
                 actor,
@@ -138,10 +163,14 @@ class ReviewService:
         change: Callable[[], None] = lambda: None,
     ) -> DocumentDetail:
         self._queue.require_not_running(session, document)
+        batch_data.require_not_approved(session, document)
         before = _state(document) | _corrected_values(session, document)
-        # A document has data only while its status says so. Lists and, later, matching must not
-        # use values that are about to be replaced.
-        repository.delete_records(session, [document.id])
+        # A document has data only while its status says so. Lists and matching must not use
+        # values that are about to be replaced. Rejections of its records go with them.
+        batch_data.delete_document_records(
+            session, document.batch_id, [document.id], actor, "The document is processed again."
+        )
+        document.overall_confidence = None
         repository.retire_runs(session, document.id)
         review_notes.reset(document)
         change()
@@ -161,6 +190,7 @@ class ReviewService:
             after=_state(document),
             metadata={"job_id": job.id},
         )
+        batch_data.settle(session, self._events, document.batch_id)
         return document_detail(session, document)
 
     # --- Verifying ---
@@ -212,6 +242,7 @@ class ReviewService:
                 if run
                 else None,
             )
+            batch_data.settle(session, self._events, document.batch_id)
             self._events.announce_document(session, document, 1)
             return document_detail(session, document)
 
@@ -231,6 +262,8 @@ class ReviewService:
             editor.raise_problems()
             if not editor.changes:
                 return document_detail(session, document)
+            was_checked = DocStatus(document.status) in _CHECKED
+            self._protect_matches(session, actor, document, editor)
             session.flush()
 
             notes = review_notes.read(document)
@@ -255,7 +288,10 @@ class ReviewService:
             document.verified_by = None
             document.verified_at = None
             document.version += 1
+            _update_confidence(session, document, editor.corrected_fields)
             session.flush()
+            if was_checked and document.status == DocStatus.NEEDS_REVIEW:
+                batch_data.needs_review_again(session, document, actor)
             for before, after, metadata in editor.changes:
                 audit.record(
                     session,
@@ -268,8 +304,42 @@ class ReviewService:
                     after=after,
                     metadata=metadata,
                 )
+            batch_data.settle(session, self._events, document.batch_id)
             self._events.announce_document(session, document, 1)
             return document_detail(session, document)
+
+    @staticmethod
+    def _protect_matches(
+        session: Session, actor: Actor, document: Document, editor: "_Editor"
+    ) -> None:
+        """Refuse changes to approved matches; remove the system's matches of changed records.
+
+        The corrections are not written yet: a lower amount would break the check that a
+        transaction holds no more than its amount, until its matches are gone.
+        """
+        with session.no_autoflush:
+            ReviewService._remove_matches(session, actor, document, editor)
+
+    @staticmethod
+    def _remove_matches(
+        session: Session, actor: Actor, document: Document, editor: "_Editor"
+    ) -> None:
+        batch_id = document.batch_id
+        record = _record(session, document)
+        matched = MATCHED_FIELDS.get(DocType(document.doc_type), set())
+        if record is not None and editor.corrected_fields & matched:
+            batch_data.require_not_approved(session, document)
+            kind = "invoices" if isinstance(record[1], Invoice) else "receipts"
+            batch_data.records_changed(session, batch_id, actor, **{kind: [record[1].id]})
+        # Every field of a transaction matters for matching.
+        lines = {line for line, names in editor.changed_lines.items() if names}
+        batch_data.require_lines_not_approved(session, batch_id, lines | editor.deleted_lines)
+        if lines:
+            batch_data.records_changed(session, batch_id, actor, transactions=lines)
+        if editor.deleted_lines:
+            batch_data.delete_lines(
+                session, batch_id, editor.deleted_lines, actor, "The transaction was deleted."
+            )
 
 
 def _require_possible_type(document: Document, doc_type: DocType) -> None:
@@ -340,6 +410,9 @@ class _Editor:
         self._problems: list[ErrorDetail] = []
         self.changes: list[Change] = []
         self.corrected_fields: set[str] = set()
+        # Transaction id to the names of its changed fields, and the transactions to delete.
+        self.changed_lines: dict[int, set[str]] = {}
+        self.deleted_lines: set[int] = set()
 
     def raise_problems(self) -> None:
         if self._problems:
@@ -496,6 +569,12 @@ class _Editor:
             self._update(value, new)
             before[name], after[name] = old, new
         if after:
+            self.changed_lines[row.id] = set(after)
+            if {"description", "reference"} & set(after):
+                # Derived from the old text: what the model read and the name found in it.
+                row.ai_hints_json = None
+                row.counterparty_name = None
+                row.counterparty_name_norm = None
             self.changes.append((before, after, {"transaction_id": row.id, "line_no": row.line_no}))
 
     def add_transactions(self, additions: list[NewTransaction]) -> None:
@@ -592,7 +671,7 @@ class _Editor:
                     {"transaction_id": row.id, "line_no": row.line_no},
                 )
             )
-        repository.delete_transactions(self._session, ids)
+        self.deleted_lines |= set(ids)
 
 
 def _transaction_values(row: BankTransaction) -> dict[str, str | None]:
@@ -610,3 +689,18 @@ def _line_item_values(item: LineItem) -> dict[str, Any]:
         "unit_price": optional_amount(item.unit_price_minor),
         "amount": optional_amount(item.amount_minor),
     }
+
+
+def _update_confidence(session: Session, document: Document, corrected: set[str]) -> None:
+    """A corrected value is certain; the document's confidence is worked out again."""
+    record = _record(session, document)
+    if record is None or not corrected:
+        return
+    record_type, entity = record
+    values = repository.field_values(session, record_type.kind, entity.id)
+    for name in corrected:
+        if name in values:
+            values[name].confidence = 0.0 if values[name].final_value is None else 1.0
+    document.overall_confidence = document_confidence(
+        DocType(document.doc_type), {name: value.confidence for name, value in values.items()}
+    )

@@ -54,6 +54,24 @@ REQUIRED_ROLE = {
     ("GET", "/api/v1/batches/{batch_id}/events"): "viewer",
     ("GET", "/api/v1/jobs/{job_id}"): "viewer",
     ("POST", "/api/v1/jobs/{job_id}/cancel"): "reviewer",
+    ("GET", "/api/v1/settings"): "admin",
+    ("PUT", "/api/v1/settings"): "admin",
+    ("GET", "/api/v1/batches/{batch_id}/summary"): "viewer",
+    ("POST", "/api/v1/batches/{batch_id}/matching-runs"): "reviewer",
+    ("POST", "/api/v1/batches/{batch_id}/validation-runs"): "reviewer",
+    ("GET", "/api/v1/batches/{batch_id}/matches"): "viewer",
+    ("POST", "/api/v1/batches/{batch_id}/matches"): "reviewer",
+    ("GET", "/api/v1/batches/{batch_id}/candidates"): "viewer",
+    ("GET", "/api/v1/matches/{match_id}"): "viewer",
+    ("POST", "/api/v1/matches/{match_id}/approve"): "reviewer",
+    ("POST", "/api/v1/matches/{match_id}/reject"): "reviewer",
+    ("DELETE", "/api/v1/matches/{match_id}"): "reviewer",
+    ("GET", "/api/v1/batches/{batch_id}/exceptions"): "viewer",
+    ("POST", "/api/v1/batches/{batch_id}/exceptions/decide"): "reviewer",
+    ("GET", "/api/v1/exceptions/{exception_id}"): "viewer",
+    ("POST", "/api/v1/exceptions/{exception_id}/approve"): "reviewer",
+    ("POST", "/api/v1/exceptions/{exception_id}/reject"): "reviewer",
+    ("POST", "/api/v1/exceptions/{exception_id}/reopen"): "reviewer",
 }
 RANK = {"viewer": 0, "reviewer": 1, "admin": 2}
 Route = tuple[str, str]
@@ -79,7 +97,15 @@ def test_every_route_has_a_documented_access_rule(all_routes: set[Route]) -> Non
 
 def request(client: httpx.Client, route: Route) -> httpx.Response:
     method, path = route
-    for name in ("batch_id", "document_id", "user_id", "job_id", "page_number"):
+    for name in (
+        "batch_id",
+        "document_id",
+        "user_id",
+        "job_id",
+        "page_number",
+        "match_id",
+        "exception_id",
+    ):
         path = path.replace(f"{{{name}}}", "999")
     return client.request(method, path.removeprefix(API))
 

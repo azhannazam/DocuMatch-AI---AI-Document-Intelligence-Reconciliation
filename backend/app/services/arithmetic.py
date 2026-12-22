@@ -18,7 +18,9 @@ _TOTALS = "The amounts do not add up: "
 _LINES = "The line items add up to "
 _BALANCE = "The balance does not follow from the transactions "
 _CLOSING = "The opening balance "
-_RECHECKED = (_TOTALS, _LINES, _BALANCE, _CLOSING, OTHER_CURRENCY)
+# Findings that a sum or a balance does not agree. Validation reports them (ARI-1, ARI-2).
+RECHECKED_SUMS = (_TOTALS, _LINES, _BALANCE, _CLOSING)
+_RECHECKED = (*RECHECKED_SUMS, OTHER_CURRENCY)
 
 
 def updated_issues(

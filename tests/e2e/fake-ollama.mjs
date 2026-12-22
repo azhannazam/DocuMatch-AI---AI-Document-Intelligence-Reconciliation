@@ -32,6 +32,30 @@ function answer(text) {
   };
 }
 
+// Matching asks about bank descriptions that rules cannot place ("1: TRF RENT 4471").
+// Names and references are copied from the line, as the prompt asks.
+const BANK_WORDS = new Set(["TRF", "PAYMENT", "GIRO", "CARD", "POS"]);
+function readDescriptions(text) {
+  const lines = [...text.matchAll(/^(\d+): (.*)$/gm)].map(([, line, description]) => {
+    const words = description.split(/\s+/).filter(Boolean);
+    const name = words.filter((word) => !/\d/.test(word) && !BANK_WORDS.has(word.toUpperCase()));
+    return {
+      line: Number(line),
+      counterparty: name.length > 0 ? name.join(" ") : null,
+      references: words.filter((word) => /\d/.test(word) && word.length >= 4),
+    };
+  });
+  return { lines };
+}
+
+// Matching asks which of candidates that rules cannot tell apart fits best: always the first.
+function explain() {
+  return {
+    preferred: "A",
+    explanation: "The amounts are equal and both name the supplier; candidate A was paid closer to the invoice date.",
+  };
+}
+
 createServer(async (request, response) => {
   const chunks = [];
   for await (const chunk of request) chunks.push(chunk);
@@ -39,10 +63,20 @@ createServer(async (request, response) => {
   if (request.url === "/api/tags") {
     response.end(JSON.stringify({ models: [{ name: MODEL, model: MODEL }] }));
   } else if (request.url === "/api/chat") {
-    const { messages } = JSON.parse(Buffer.concat(chunks).toString());
+    const { messages, format } = JSON.parse(Buffer.concat(chunks).toString());
     const isBroken = messages.some((message) => message.content.includes("BROKEN MODEL"));
     const text = messages.at(-1).content.replace(/<\/?document_text>/g, "\n");
-    const content = isBroken ? "Sorry, I cannot read this." : JSON.stringify(answer(text));
+    // The schema says what is asked: matching asks other questions than extraction.
+    const asked = Object.keys(format?.properties ?? {});
+    const content = isBroken
+      ? "Sorry, I cannot read this."
+      : JSON.stringify(
+          asked.includes("lines")
+            ? readDescriptions(text)
+            : asked.includes("preferred")
+              ? explain()
+              : answer(text),
+        );
     response.end(
       JSON.stringify({ model: MODEL, message: { role: "assistant", content }, done: true, done_reason: "stop" }),
     );

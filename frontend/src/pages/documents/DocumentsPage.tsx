@@ -11,6 +11,7 @@ import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { DataTable } from "../../components/DataTable";
 import {
   addedColumn,
+  confidenceColumn,
   nameColumn,
   opensInBrowser,
   pagesColumn,
@@ -32,7 +33,15 @@ import { usePermissions } from "../../components/userContext";
 import { useListParams } from "../../hooks/useListParams";
 import { docStatus, docType, entries } from "../../lib/labels";
 
-const columns = [nameColumn, typeColumn, statusColumn, pagesColumn, sizeColumn, addedColumn];
+const columns = [
+  nameColumn,
+  typeColumn,
+  statusColumn,
+  confidenceColumn,
+  pagesColumn,
+  sizeColumn,
+  addedColumn,
+];
 
 export function DocumentsPage() {
   return <BatchGate>{(batch) => <Documents batch={batch} />}</BatchGate>;

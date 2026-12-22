@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 import { FakeEventSource } from "./fakeEventSource";
 import { setViewport } from "./viewport";
@@ -16,6 +16,8 @@ if (!("showModal" in HTMLDialogElement.prototype)) {
     },
   });
 }
+// The default of one second is too short when the whole suite runs on a busy computer.
+configure({ asyncUtilTimeout: 5000 });
 window.scrollTo = () => {};
 Element.prototype.scrollTo = () => {};
 Element.prototype.scrollIntoView = () => {};

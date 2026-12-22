@@ -136,7 +136,11 @@ class BankTransaction(Base):
     reconciliation_status: Mapped[str] = mapped_column(
         Text, default=_UNMATCHED, server_default=_UNMATCHED
     )
+    # The line of the other source that stands for this payment (specification 9.5.3).
     cross_source_twin_id: Mapped[int | None] = mapped_column(ForeignKey("bank_transactions.id"))
+    # {"counterparty", "references", "model_name", "prompt_version"}: what the model read in the
+    # description. Dropped when the description or reference changes.
+    ai_hints_json: Mapped[str | None] = mapped_column(Text)
 
     document: Mapped[Document] = relationship(lazy="raise")
 

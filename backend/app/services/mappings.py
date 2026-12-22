@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.db import Database
 from app.errors import ApiError, ErrorCode, ErrorDetail, invalid_field
 from app.models import ColumnMappingProfile, DocStatus, DocType, Document
+from app.pipelines.confidence import statement_confidence
 from app.pipelines.tabular import (
     DATE_FORMATS,
     hidden_tables,
@@ -28,7 +29,7 @@ from app.pipelines.types import (
 )
 from app.repositories import profiles
 from app.schemas.mapping import MappingConfirm, MappingOut, PreviewRow
-from app.services import audit, review_notes
+from app.services import audit, batch_data, review_notes
 from app.services.audit import Action, Actor, EntityType
 from app.services.batches import get_or_404 as get_batch
 from app.services.document_access import EDITABLE, get_for_change, get_or_404
@@ -195,11 +196,17 @@ class MappingService:
         with self._db.write() as session:
             # Checked again: the document may have changed while the file was read.
             document = get_for_change(session, document_id, request.version, _MAPPABLE)
+            batch_data.require_not_approved(session, document)
             before = {"status": document.status}
             if request.save_as_profile is not None:
                 _save_profile(session, actor, request.save_as_profile, sheet, mapping)
-            findings = Findings(DocType(document.doc_type), statement=result, notes=notes)
-            review_notes.write(document, replace_records(session, document, findings))
+            findings = Findings(
+                DocType(document.doc_type),
+                statement=result,
+                notes=notes,
+                confidence=statement_confidence(result, ()),
+            )
+            review_notes.write(document, replace_records(session, document, findings, actor))
             document.status = (
                 DocStatus.NEEDS_REVIEW if notes.issues else DocStatus.EXTRACTED
             ).value
@@ -225,6 +232,7 @@ class MappingService:
                 },
                 metadata=import_metadata(result, notes),
             )
+            batch_data.settle(session, self._events, document.batch_id)
             self._events.announce_document(session, document, 1)
         logger.info(
             "mapping_confirmed", extra={"document_id": document_id, "count": len(result.rows)}

@@ -4,6 +4,7 @@ import { formatDateTime, formatSize } from "../lib/format";
 import { docType } from "../lib/labels";
 import { isRunning, isWaitingToRetry } from "../lib/processing";
 import type { Column } from "./DataTable";
+import { ConfidenceBadge } from "./ConfidenceBadge";
 import { ProgressBar } from "./ProgressBar";
 import { DocStatusChip } from "./StatusChip";
 
@@ -77,4 +78,9 @@ export const addedColumn: Column<Document> = {
       <span className="text-muted">by {document.uploaded_by.display_name}</span>
     </>
   ),
+};
+export const confidenceColumn: Column<Document> = {
+  header: "Confidence",
+  hideBelow: "lg",
+  cell: (document) => <ConfidenceBadge value={document.overall_confidence} empty="–" />,
 };

@@ -3,6 +3,7 @@ import { usePermissions, useUser } from "../../components/userContext";
 import { useShortcutsEnabled } from "../../hooks/useShortcuts";
 import { formatDateTime } from "../../lib/format";
 import { roles } from "../../lib/labels";
+import { MatchingRulesSection } from "./MatchingRulesSection";
 import { UsersSection } from "./UsersSection";
 
 export function SettingsPage() {
@@ -46,9 +47,10 @@ export function SettingsPage() {
             onChange={(event) => setShortcuts(event.target.checked)}
             className="size-4.5 shrink-0 accent-accent"
           />
-          <span>Use J and K to move between documents in this browser</span>
+          <span>Use single-key shortcuts (J, K, A, R) in this browser</span>
         </label>
       </section>
+      {can.manageUsers && <MatchingRulesSection />}
       {can.manageUsers && <UsersSection />}
     </div>
   );

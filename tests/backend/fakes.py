@@ -1,12 +1,14 @@
 """Stand-ins for OCR and the language model, which CI does not have."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
 
+from app.engines.types import AiHint
 from app.models import DocType
+from app.pipelines.assist import MatchQuestion
 from app.pipelines.types import (
     DateOrder,
     ExtractedField,
@@ -15,6 +17,7 @@ from app.pipelines.types import (
     LineItem,
     OcrEngine,
     PageText,
+    PipelineError,
     RunStatus,
     TextSource,
     Token,
@@ -133,6 +136,7 @@ class FakeExtractor:
         self.calls: list[tuple[DocType, str, DateOrder | None]] = []
         self.pages: tuple[PageText, ...] = ()
         self.before: Callable[[], None] = lambda: None
+        self.thresholds: list[float] = []
 
     def extract(
         self,
@@ -148,11 +152,45 @@ class FakeExtractor:
             raise self.failures.pop(0)
         return self.results[doc_type], self.attempts
 
-    def needs_review(self, doc_type: DocType, result: ExtractionResult) -> bool:
+    def needs_review(
+        self, doc_type: DocType, result: ExtractionResult, threshold: float = 0.8
+    ) -> bool:
+        self.thresholds.append(threshold)
         return bool(result.issues) or any(field.issue for field in result.fields)
 
     def __getattr__(self, name: str) -> Any:
         raise AssertionError(f"The test did not expect the model to be used for {name}")
+
+
+class FakeAssistant:
+    """Answers like the model would. ``down`` makes every question fail like an unreachable
+    Ollama.
+    """
+
+    def __init__(self) -> None:
+        self.hints: dict[int, AiHint] = {}
+        self.explanation: str | None = "Option A names the invoice number; the others do not."
+        self.down = False
+        self.read: list[list[tuple[int, str]]] = []
+        self.questions: list[MatchQuestion] = []
+        self.before: Callable[[], None] = lambda: None
+
+    @property
+    def model(self) -> str:
+        return "fake:1b"
+
+    def read_descriptions(self, lines: Sequence[tuple[int, str]]) -> dict[int, AiHint]:
+        self.read.append(list(lines))
+        self.before()
+        if self.down:
+            raise PipelineError("LLM_UNAVAILABLE", "The model cannot be reached.")
+        return {number: hint for number, hint in self.hints.items() if number in dict(lines)}
+
+    def explain(self, question: MatchQuestion) -> str | None:
+        self.questions.append(question)
+        if self.down:
+            raise PipelineError("LLM_UNAVAILABLE", "The model cannot be reached.")
+        return self.explanation
 
 
 def fake_engines() -> Engines:

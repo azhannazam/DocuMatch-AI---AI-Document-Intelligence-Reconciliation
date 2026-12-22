@@ -79,6 +79,7 @@ def test_each_type_is_stored_and_served(
         "uploaded_by": {"id": 2, "display_name": "Reviewer User"},
         "version": 1,
         "job": {"id": 1, "status": "QUEUED", "progress": 0, "attempts": 0, "last_error": None},
+        "overall_confidence": None,
     }
     sha256 = hashlib.sha256(content).hexdigest()
     stored = env.data_dir / "files" / str(batch) / "1" / f"{sha256}.{extension}"

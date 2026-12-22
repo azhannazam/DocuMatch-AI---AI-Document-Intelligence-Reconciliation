@@ -100,6 +100,10 @@ ADDED_COLUMNS = {
     ("documents", "version"): ("INTEGER", 1, "1", 0),
     ("documents", "issues_json"): ("TEXT", 0, "None", 0),
     ("batches", "date_order"): ("TEXT", 0, "None", 0),
+    # Phase 3 contract, section 5.
+    ("batches", "data_version"): ("INTEGER", 1, "0", 0),
+    ("bank_transactions", "ai_hints_json"): ("TEXT", 0, "None", 0),
+    ("matching_runs", "data_version"): ("INTEGER", 1, "None", 0),
 }
 ADDED_CHECKS = {"batches": ["date_orderIN('DMY','MDY')"]}
 ADDED_INDEXES = {
@@ -121,6 +125,10 @@ SPECIFIED_TABLES = (
     "bank_transactions",
     "field_values",
     "column_mapping_profiles",
+    "matching_runs",
+    "match_groups",
+    "match_group_items",
+    "exceptions",
 )
 
 
@@ -155,10 +163,18 @@ def migrate_to(database: Database, revision: str) -> None:
 
     config = Config()
     config.set_main_option("script_location", str(db_module._ALEMBIC_DIR))
-    move = command.downgrade if revision == "0001" and has_table(database) else command.upgrade
+    current = _revision(database)
+    move = command.downgrade if current is not None and current > revision else command.upgrade
     with database.connect_for_migration() as connection:
         config.attributes["connection"] = connection
         move(config, revision)
+
+
+def _revision(database: Database) -> str | None:
+    if not has_table(database, "alembic_version"):
+        return None
+    with database.read() as session:
+        return session.scalar(text("SELECT version_num FROM alembic_version"))
 
 
 def has_table(database: Database, name: str = "invoices") -> bool:
@@ -196,6 +212,12 @@ def test_upgrade_and_downgrade_keep_existing_data(tmp_path: Path) -> None:
     assert [row.pop("version") for row in after["documents"]] == [1, 1]
     assert [row.pop("issues_json") for row in after["documents"]] == [None, None]
     assert [row.pop("date_order") for row in after["batches"]] == [None, None]
+    assert [row.pop("data_version") for row in after["batches"]] == [0, 0]
+    added = [row for row in after["settings"] if row["key"] == "suspicious_rules"]
+    after["settings"] = [row for row in after["settings"] if row not in added]
+    assert [row["value_json"] for row in added] == [
+        '["SUS-1", "SUS-2", "SUS-3", "SUS-4", "SUS-5", "SUS-6", "SUS-7"]'
+    ]
     assert after == before
     with pytest.raises(IntegrityError), database.write() as session:
         session.execute(text("UPDATE batches SET date_order = 'YMD'"))
@@ -211,8 +233,50 @@ def test_upgrade_and_downgrade_keep_existing_data(tmp_path: Path) -> None:
         assert session.execute(text("PRAGMA foreign_key_check")).all() == []
     database.migrate()
     assert {table: len(contents(database, table)) for table in tables} == {
-        table: len(rows) for table, rows in before.items()
+        table: len(rows) + (table == "settings") for table, rows in before.items()
     }
+    assert chain_status(database).valid
+    database.dispose()
+
+
+def test_phase_2_data_survives_the_matching_migration(tmp_path: Path) -> None:
+    database = Database(tmp_path / "phase2.db")
+    migrate_to(database, "0002")
+    with database.write() as session:
+        for statement in (
+            "INSERT INTO users (username, display_name, password_hash, role, created_at)"
+            " VALUES ('ada', 'Ada', 'x', 'admin', 'now')",
+            "INSERT INTO batches (name, currency, status, created_by, created_at)"
+            " VALUES ('Open', 'MYR', 'OPEN', 1, 'now')",
+            "INSERT INTO documents (batch_id, original_filename, stored_path, mime_type,"
+            " file_size_bytes, sha256, uploaded_by, uploaded_at, status) VALUES (1, 'a.csv',"
+            " 'files/x', 'text/csv', 5, printf('%064d', 1), 1, 'now', 'EXTRACTED')",
+            "INSERT INTO invoices (document_id, batch_id, total_minor) VALUES (1, 1, 500)",
+            "INSERT INTO bank_transactions (document_id, batch_id, source_type, line_no,"
+            " txn_date, direction, amount_minor, currency) VALUES (1, 1, 'BANK_STATEMENT', 1,"
+            " '2026-01-05', 'DEBIT', 500, 'MYR'), (1, 1, 'BANK_STATEMENT', 2, '2026-01-06',"
+            " 'DEBIT', 70, 'MYR')",
+            "UPDATE bank_transactions SET cross_source_twin_id = 1 WHERE line_no = 2",
+        ):
+            session.execute(text(statement))
+        add_entry(session, 1)
+    tables = ("batches", "invoices", "bank_transactions", "audit_log")
+    before = {table: contents(database, table) for table in tables}
+
+    database.migrate()
+    after = {table: contents(database, table) for table in tables}
+    assert [row.pop("data_version") for row in after["batches"]] == [0]
+    assert [row.pop("ai_hints_json") for row in after["bank_transactions"]] == [None, None]
+    assert after == before
+    for table in ("matching_runs", "match_groups", "match_group_items", "exceptions"):
+        assert contents(database, table) == []
+
+    migrate_to(database, "0002")
+    assert {table: contents(database, table) for table in tables} == before
+    assert not has_table(database, "match_groups")
+    with database.read() as session:
+        assert session.execute(text("PRAGMA foreign_key_check")).all() == []
+    database.migrate()
     assert chain_status(database).valid
     database.dispose()
 
@@ -220,7 +284,7 @@ def test_upgrade_and_downgrade_keep_existing_data(tmp_path: Path) -> None:
 def test_default_settings_are_seeded(db: Database) -> None:
     with db.read() as session:
         values = {row.key: row.value_json for row in session.scalars(select(Setting))}
-    assert len(values) == 11
+    assert len(values) == 12
     assert values["review_confidence_threshold"] == "0.80"
     assert values["require_approval_for_auto_matches"] == "false"
 

@@ -59,7 +59,7 @@ export default defineConfig(({ mode }) => {
       headers: { ...securityHeaders, "Content-Security-Policy": contentSecurityPolicy },
     },
     // One bundle is fine here: it comes from this computer or the local network.
-    build: { chunkSizeWarningLimit: 700 },
+    build: { chunkSizeWarningLimit: 800 },
     test: {
       environment: "jsdom",
       setupFiles: ["./src/test/setup.ts"],

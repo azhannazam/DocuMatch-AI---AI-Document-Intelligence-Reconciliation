@@ -1,8 +1,10 @@
 """Shared builders. Every document here is generated, so no binary fixtures are needed."""
 
 import io
+import itertools
 import zipfile
 from collections.abc import Iterable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +16,8 @@ from sqlalchemy import select, text
 
 from app.config import Settings
 from app.db import Database
-from app.models import AuditEntry
+from app.models import AuditEntry, BankTransaction, Document, Invoice
+from app.pipelines.normalise import identifier, party_name
 from app.services.audit import ChainStatus, verify_chain
 
 API = "/api/v1"
@@ -192,3 +195,143 @@ def row_counts(db: Database) -> dict[str, int]:
             name: session.scalar(text(f"SELECT count(*) FROM {name}")) or 0
             for name in RESULT_TABLES
         }
+
+
+# --- Reconciliation ---
+
+SUPPLIER = "Northwind Supplies Ltd."
+
+
+@dataclass(frozen=True, slots=True)
+class NewInvoice:
+    number: str | None = "INV-1001"
+    total: int | None = 100_000
+    supplier: str | None = SUPPLIER
+    day: str | None = "2026-01-05"
+    due: str | None = "2026-01-20"
+    currency: str | None = "MYR"
+    status: str = "EXTRACTED"
+
+
+@dataclass(frozen=True, slots=True)
+class NewLine:
+    amount: int = 100_000
+    description: str = "TRF NORTHWIND SUPPLIES"
+    reference: str | None = None
+    day: str = "2026-01-10"
+    direction: str = "DEBIT"
+    currency: str = "MYR"
+
+
+@dataclass(frozen=True, slots=True)
+class Seeded:
+    invoices: list[int]
+    lines: list[int]
+    statement: int | None
+
+
+def seed(
+    db: Database,
+    batch_id: int,
+    invoices: Iterable[NewInvoice] = (),
+    lines: Iterable[NewLine] = (),
+    *,
+    source: str = "BANK_STATEMENT",
+    statement_status: str = "EXTRACTED",
+) -> Seeded:
+    """Documents with their data, as if they had been processed. Faster than uploading."""
+    wanted_invoices = list(invoices)
+    wanted_lines = list(lines)
+    with db.write() as session:
+        numbers = itertools.count((session.scalar(text("SELECT max(id) FROM documents")) or 0) + 1)
+
+        def document(name: str, doc_type: str, status: str) -> Document:
+            number = next(numbers)
+            row = Document(
+                batch_id=batch_id,
+                doc_type=doc_type,
+                original_filename=name,
+                stored_path=f"files/{batch_id}/{number}/x",
+                mime_type="application/pdf",
+                file_size_bytes=1,
+                sha256=f"{number:064d}",
+                status=status,
+                uploaded_by=1,
+                uploaded_at="2026-01-31T00:00:00Z",
+            )
+            session.add(row)
+            session.flush()
+            return row
+
+        invoice_rows = []
+        for item in wanted_invoices:
+            doc = document(f"{item.number}.pdf", "INVOICE", item.status)
+            row = Invoice(
+                document_id=doc.id,
+                batch_id=batch_id,
+                invoice_number=item.number,
+                invoice_number_norm=identifier(item.number),
+                supplier_name=item.supplier,
+                supplier_name_norm=party_name(item.supplier),
+                invoice_date=item.day,
+                due_date=item.due,
+                currency=item.currency,
+                total_minor=item.total,
+            )
+            session.add(row)
+            invoice_rows.append(row)
+        statement = None
+        line_rows = []
+        if wanted_lines:
+            statement = document("statement.csv", source, statement_status)
+            for number, item in enumerate(wanted_lines, 1):
+                line = BankTransaction(
+                    document_id=statement.id,
+                    batch_id=batch_id,
+                    source_type=source,
+                    line_no=number,
+                    txn_date=item.day,
+                    description=item.description,
+                    reference=item.reference,
+                    reference_norm=identifier(item.reference),
+                    direction=item.direction,
+                    amount_minor=item.amount,
+                    currency=item.currency,
+                )
+                session.add(line)
+                line_rows.append(line)
+        session.flush()
+        return Seeded(
+            [row.id for row in invoice_rows],
+            [row.id for row in line_rows],
+            statement.id if statement else None,
+        )
+
+
+def run_matching(env: Any, batch_id: int, client: TestClient | None = None) -> dict[str, Any]:
+    response = (client or env.reviewer).post(f"/batches/{batch_id}/matching-runs")
+    assert response.status_code == 202, response.text
+    env.run_jobs()
+    job: dict[str, Any] = env.viewer.get(f"/jobs/{response.json()['id']}").json()
+    return job
+
+
+def matches(client: TestClient, batch_id: int, **params: Any) -> list[dict[str, Any]]:
+    response = client.get(f"/batches/{batch_id}/matches", params={"page_size": 200} | params)
+    assert response.status_code == 200, response.text
+    found: list[dict[str, Any]] = response.json()["items"]
+    return found
+
+
+def summary(client: TestClient, batch_id: int) -> dict[str, Any]:
+    response = client.get(f"/batches/{batch_id}/summary")
+    assert response.status_code == 200, response.text
+    body: dict[str, Any] = response.json()
+    return body
+
+
+def listed(client: TestClient, path: str, **params: Any) -> list[dict[str, Any]]:
+    response = client.get(path, params={"page_size": 200} | params)
+    assert response.status_code == 200, response.text
+    found: list[dict[str, Any]] = response.json()["items"]
+    return found
