@@ -313,6 +313,14 @@ Node 20.
 optional (A2) and not used: supplier similarity uses RapidFuzz alone. The setting stays in `.env.example` and the
 Docker image sets it, so nothing would download if such a model were added later.
 
+**D66 – Code layout.** The spec's example tree (section 14) is a suggestion; the code differs where a flatter layout
+was clearer. The engines are single modules (`engines/matching.py`, `duplicates.py`, `suspicious.py`, `validation.py`,
+`twins.py`) instead of `matching/` and `validation/` folders. The job worker is `services/worker.py` with
+`services/job_queue.py`, not `app/jobs/`. The evaluation metrics and runner are in `backend/app/evaluation/`, so the
+app's Evaluation page and `evaluation/run_eval.py` share them; the invoice templates are written in code in
+`evaluation/generate_dataset.py`, so there is no `evaluation/templates/`. [architecture.md](architecture.md) shows the
+actual layout.
+
 ## Deferred items
 
 | Item | Phase | Reason |

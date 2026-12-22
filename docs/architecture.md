@@ -4,7 +4,7 @@ DocuMatch AI reads invoices, receipts and bank statements, extracts structured d
 local LLM, reconciles invoices against payments with deterministic rules, and sends anything uncertain
 to a person. It runs entirely on one computer and is used from browsers on the same network.
 
-**Status:** Phase 5 (deployment and documentation) in progress; Phases 1 to 4 are complete. See
+**Status:** Phases 1 to 5 are built and tested; release 1.0 waits for the owner's checks. See
 [Phase 5 status](#phase-5-status) below. Progress is tracked in [development-progress.md](development-progress.md).
 
 ## System overview
@@ -285,11 +285,10 @@ must outlive the rows it describes. Migration 0003 (Phase 3) added `matching_run
 Phase 5 adds no new application features. It makes the app installable with Docker, checks every page on a phone, and
 documents the system.
 
-
 | Item | State |
 |---|---|
 | Docker images for the backend and frontend, `docker-compose.yml`, optional `ollama` profile | Done; tested on Windows 11 with Docker Desktop. The `ollama` profile is configured but not run |
-| Docker build and Compose smoke test in GitHub Actions | Done; the same commands passed locally |
+| Docker build and Compose smoke test in GitHub Actions | Done; first run on GitHub with the release push |
 | `scripts/seed_demo.py`: loads `sample-data/` into a "Demo" batch | Done, tested natively and in the container |
 | Installation guide, [installation.md](installation.md) | Written |
 | Phone browser pass: every page at 360 to 430 px wide, Playwright checks | Done: every route at 360 and 430 px, the core flow at 360 px |

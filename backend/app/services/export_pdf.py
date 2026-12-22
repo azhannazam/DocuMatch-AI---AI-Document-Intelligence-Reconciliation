@@ -42,7 +42,9 @@ MISSING_NOTE = "Some characters cannot be shown in this PDF; the Excel export ha
 _STYLES = getSampleStyleSheet()
 _BODY = ParagraphStyle("body", parent=_STYLES["BodyText"], fontName=_FONT)
 _TITLE = ParagraphStyle("title", parent=_STYLES["Title"], fontName=_BOLD)
-_HEADING = ParagraphStyle("heading", parent=_STYLES["Heading2"], fontName=_BOLD)
+# A heading and its counts stay on the page of their table.
+_HEADING = ParagraphStyle("heading", parent=_STYLES["Heading2"], fontName=_BOLD, keepWithNext=1)
+_LEAD = ParagraphStyle("lead", parent=_BODY, keepWithNext=1, spaceAfter=6)
 _CELL = ParagraphStyle("cell", parent=_BODY, fontSize=8, leading=10)
 _HEAD = ParagraphStyle("head", parent=_CELL, fontName=_BOLD)
 _NUMBER = ParagraphStyle("number", parent=_CELL, alignment=TA_RIGHT)
@@ -214,7 +216,7 @@ def _section(text: _Text, title: str, table: Table | None, counts: str = "") -> 
     """``counts`` breaks the number in the title down, in the words of the tiles."""
     found: list[Any] = [Paragraph(text(title), _HEADING)]
     if counts and table is not None:
-        found.append(Paragraph(text(counts), _BODY))
+        found.append(Paragraph(text(counts), _LEAD))
     found.append(table if table is not None else Paragraph("None.", _CELL))
     return found
 

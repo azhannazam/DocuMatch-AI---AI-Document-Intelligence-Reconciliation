@@ -7,8 +7,8 @@ language model that runs on your own computer, matches payments to invoices with
 attention, and leaves every uncertain case to a person. No cloud service or paid API is used; documents never leave
 the computer.
 
-> **Status: Phase 5 of 5 (deployment and documentation).** The application is complete; Docker, the phone layout and
-> the documentation are being finished for release 1.0. See [docs/development-progress.md](docs/development-progress.md).
+> **Status: all five phases are built and tested.** Release 1.0 waits for the owner's last checks on a real phone, with
+> the internet disconnected and on a clean machine. See [docs/development-progress.md](docs/development-progress.md).
 
 **Contents:** [1 Problem](#1-what-problem-does-it-solve) ·
 [2 Why it is an AI application](#2-what-makes-it-an-ai-application) · [3 Architecture](#3-architecture) ·

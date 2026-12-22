@@ -1,6 +1,6 @@
 # Development progress
 
-Updated 2026-12-22. Phases follow section 16 of the specification.
+Updated 2026-12-23. Phases follow section 16 of the specification.
 
 | Phase | Milestone | State |
 |---|---|---|
@@ -8,7 +8,7 @@ Updated 2026-12-22. Phases follow section 16 of the specification.
 | 2 AI integration | M2 | **Complete** |
 | 3 Intelligent processing | M3 | **Complete** |
 | 4 Engineering quality | M4 | **Complete** |
-| 5 Deployment and documentation | M5 | Not started |
+| 5 Deployment and documentation | M5 | Built and tested; waiting for the owner's checks |
 
 # Phase 1
 
@@ -303,7 +303,92 @@ exported files, tampered with copies of the database and ran accessibility scans
 - The PDF report cannot show Chinese, Japanese or Korean text; the Excel report can.
 - The audit chain check cannot detect removal of the newest entries unless the newest hash was noted.
 
+# Phase 5
+
+The shared plan is [phase-5-contract.md](phase-5-contract.md). Decisions D59–D66 are in
+[technical-design.md](technical-design.md).
+
+## M5 checklist
+
+"All acceptance criteria in Section 17 pass." Checked one by one by the acceptance tester on 2026-12-23.
+
+| Criteria | Result | Evidence |
+|---|---|---|
+| AC-1 to AC-12 | Pass | Uploads accepted and refused, the sample scenario with one column confirmation, schema-valid extractions, confidence on every field, rule checks and AI rationale, the database constraint on automatic matches, every exception kind, roles and mandatory notes, the audit chain, export figures equal to the dashboard, the stored evaluation run |
+| AC-13 Phone | Waiting for the owner | Browser tests at 360, 390 and 430 px, including the core flow at 360 px; a real phone on Wi-Fi is still to be tried |
+| AC-14 Offline | Waiting for the owner | No request leaves the app's own address (browser test); the Docker backend started and read a scan with no network; a real disconnect of the whole flow is still to be done |
+| AC-15 No paid or cloud service | Pass | No such dependency or reference in the code or configuration |
+| AC-16 Ollama stopped | Pass | Tested with an unreachable Ollama address: the app loads, shows "Limited", uploads queue and finish once Ollama answers |
+| AC-20 Docker on a clean machine | Waiting for the owner | `docker compose up` worked twice on this machine from a fresh clone, following the guide literally |
+| AC-21 GitHub Actions | See below | All jobs green locally; the new `docker` job runs on GitHub with the push |
+| AC-22 Coverage | Pass | 97 % of backend lines; engines 98 %, `normalise.py` 97 %, `confidence.py` 98 % |
+| AC-23 to AC-27 | Pass | Required files; README sections in order with real screenshots and figures; architecture and design documents; demo video and screenshots linked; gitleaks over the full history found nothing, and the repository holds synthetic data only |
+
+## Phase 5 tasks
+
+Done: Docker images and Compose (named data volume, optional `ollama` profile, OCR models inside the image), CI image
+build and smoke test, gitleaks as a pinned container; `scripts/seed_demo.py`, `make seed` and `make eval`;
+[installation.md](installation.md); phone pass at 360 and 430 px with layout fixes; README in the order of spec 14.1;
+[evaluation.md](evaluation.md); deployment view in [architecture.md](architecture.md); 19 screenshots and a 2 min 50 s
+recording of the real app.
+
+## Docker, measured on this machine
+
+Windows 11, Docker Desktop 29.10 (WSL 2), 16 CPUs. A first build took 3 to 3.5 minutes; the backend image is 2.59 GB
+(773 MB without PaddleOCR) and the frontend image 94 MB. The stack is healthy about 15 s after `up`. A text PDF and a
+scan were read through the host's Ollama; data survived `restart` and `down`/`up`; backup and restore were run as the
+guide writes them.
+
+## Test results
+
+| Suite | Result |
+|---|---|
+| Backend (pytest) | 1,520 passed; 4 tests that need Ollama run separately |
+| Frontend (Vitest) | 339 passed |
+| Browser (Playwright) | 69 passed: desktop, and phones at 360, 390 and 430 px |
+| Lint, format, type checks | Clean |
+
+## Independent QA of Phase 5
+
+**Deployment.** A tester cloned the repository fresh and followed the installation guide literally with Docker: GO.
+
+| Finding | Severity | State |
+|---|---|---|
+| `check_env.py` in the container reported Node.js missing | Low | Fixed |
+| A too-short `SESSION_SECRET` was repeated in the error log | Low | Fixed, tested |
+| Backups pulled an extra image and named the volume | Low | Fixed: the backend image is used; tested |
+| A missing built file returned the app page; with the backend down the API returned HTML | Low | Fixed (D63) |
+| A `HOST` variable in the shell overrides `.env` | Low | Documented, with a check |
+| `make setup` picked the Python path too early | Low | Fixed |
+| Guide gaps: placeholder clone address, Docker and Ollama must run, `check_env.py` per platform | Low | Fixed |
+| Nginx master process runs as root (workers do not) | Low | Accepted: the standard Nginx image |
+| PaddleOCR writes plain lines into the JSON logs | Low | Accepted |
+
+**Acceptance.** A second tester checked AC-1 to AC-27 with a running instance, the tests and the documents: GO, on
+the condition that the status text is updated, CI runs on GitHub, and the owner does the checks below.
+
+| Finding | Severity | State |
+|---|---|---|
+| Status text still said Phase 5 was unfinished | Medium | Fixed |
+| CI had not run on the release commits | Medium | Pushed; see the CI result |
+| The code layout differs from the spec's example tree | Low | Documented (D66) |
+| A PDF section heading could end a page with its table on the next | Low | Fixed: headings stay with their table |
+| `make dev-backend` ignored `BACKEND_PORT` | Low | Fixed |
+| The showcase screenshot shows an AI explanation that is partly wrong | Low | Accepted: it is labelled as AI and decides nothing |
+
+Before QA, small display fixes from the screenshots: values in the evaluation errors with a slashed zero and the
+differing characters marked; failed rules worded as what failed; one score rounding everywhere; short identifiers kept
+on one line; system entries in the audit log without an empty name.
+
+## Known limits
+
+- macOS and Linux, and the `ollama` Compose profile, were not run (D59, D62).
+- The Docker path has not been tried from a phone.
+- The demo video is silent, with captions.
+
 # Open points
 
-- Docker Desktop is now installed on the development machine; the Docker files are tested in Phase 5.
+- The owner's checks: AC-13 on a real phone, AC-14 with the internet disconnected, AC-20 on a clean machine if one
+  is available. Then tag `v1.0.0`.
+- Spec 14.2: the repository name (`documatch-ai`), description and topics on GitHub.
 - Not tested: Safari, Firefox, a real phone camera, a screen reader.

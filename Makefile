@@ -1,6 +1,9 @@
 # Shortcuts for macOS, Linux and Git Bash. Windows users: see scripts/*.ps1.
 PY = $(if $(wildcard backend/.venv/Scripts/python.exe),.venv/Scripts/python.exe,.venv/bin/python)
 
+# The port the frontend's proxy also reads from .env.
+BACKEND_PORT ?= $(or $(shell sed -n 's/^BACKEND_PORT=//p' .env 2>/dev/null),8000)
+
 .PHONY: setup dev-backend dev-frontend lint test e2e seed eval
 
 setup:
@@ -12,7 +15,7 @@ setup:
 	cd tests/e2e && npm ci
 
 dev-backend:
-	cd backend && $(PY) -m alembic upgrade head && $(PY) -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+	cd backend && $(PY) -m alembic upgrade head && $(PY) -m uvicorn app.main:app --reload --host 127.0.0.1 --port $(BACKEND_PORT)
 
 dev-frontend:
 	cd frontend && npm run dev

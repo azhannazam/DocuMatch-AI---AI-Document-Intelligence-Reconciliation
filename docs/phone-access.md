@@ -27,7 +27,8 @@ The app runs on the laptop. A phone on the same Wi-Fi opens it in its browser, l
 
 ## Option 2: Docker
 
-<!-- CHECK: the Docker path was not yet tried from a phone. -->
+This path has been checked on the computer only (the port opens on every network interface); it has not yet been
+tried from a phone.
 
 1. In `.env` in the repository folder, set:
 
