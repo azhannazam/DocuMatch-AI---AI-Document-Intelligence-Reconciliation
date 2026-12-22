@@ -224,7 +224,7 @@ findings were fixed with regression tests; the second check, which also attacked
 |---|---|---|
 | Coverage target (80 %) | Pass | 96 % line and branch coverage of the backend; engines 97 % |
 | Real evaluation run stored | Pass | Run of 2026-12-22 on commit `967eb09`: [evaluation/results/20261222-122301-qwen2.5-7b.md](../evaluation/results/20261222-122301-qwen2.5-7b.md) and `.json`, summarised in the README |
-| Run visible on the Evaluation page | Waiting for the owner | The page shows runs stored in the app's own database. The run above was made with `--no-store`, so that the owner's data was not touched; a run started from the page, or `run_eval.py` without `--no-store`, stores one |
+| Run visible on the Evaluation page | Pass | The owner started a run from the Evaluation page on 2026-12-22 (run #1, qwen2.5:7b, stored in the app's database). It gave the same figures as the command-line run: invoice number 99/100, total 100/100, date 100/100, supplier 99/100, duplicate precision 9/9, recall 9/10, matching 86/100, review 2/122 |
 | Exports work | Pass | Excel and PDF downloaded in browser tests on both layouts; their figures equal the API and the dashboard (integration tests, and checked by QA) |
 | Audit log page and chain check | Pass | Browser tests; tampering found in tests and by QA on database copies |
 | Spec 13.2, 13.3, 13.5 and 11.1 covered | Pass | Every item has a named test: [test-coverage.md](test-coverage.md) |

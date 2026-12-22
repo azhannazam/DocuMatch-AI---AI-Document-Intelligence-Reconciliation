@@ -1,5 +1,6 @@
 # Runtime data: database, uploads, exports, logs, secret key
 /data/
+/data-backup*/
 /backend/data/
 *.db
 *.db-shm
