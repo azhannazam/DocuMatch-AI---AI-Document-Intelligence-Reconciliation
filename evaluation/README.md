@@ -5,7 +5,7 @@ figure published anywhere in this repository comes from a run of this harness; n
 
 | Path | What it is |
 |---|---|
-| `generate_dataset.py` | Writes the dataset. Seeded: the same command writes byte-identical files |
+| `generate_dataset.py` | Writes the dataset. Seeded: the same command writes byte-identical files on the same platform and library versions (the committed set was made on Windows; Linux writes other bytes for the same content). `manifest.json` identifies the committed files |
 | `dataset/v1/` | 100 invoices, a bank statement, a transaction listing, 20 receipts, `ground_truth.json`, `manifest.json`; see its [README](dataset/v1/README.md) |
 | `run_eval.py` | Runs the evaluation and writes `results/<run-id>.json` and `.md` |
 | `results/` | Results of real runs, committed |

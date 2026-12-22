@@ -264,6 +264,11 @@ columns, so that they can be filtered.
 document type, status, model and prompt; the values themselves are kept with the extraction run (raw answer and
 per-field AI value). Every later change to a value is audited with its before and after value.
 
+**D58 – The dataset is reproducible per platform.** The generator writes byte-identical files on every run, but the
+compression libraries of Linux write other bytes for the same content, so the committed set (made on Windows) is
+identified by the SHA-256 values in `manifest.json`, not by regenerating it. Tests check run-to-run identity everywhere
+and identity with the committed files on Windows.
+
 ## Deferred items
 
 | Item | Phase | Reason |
